@@ -2,7 +2,7 @@
   "fill-specializations" : [
     {
       "value" : {
-        "automatic-gradient" : "display-p3:0.20784,0.42353,0.93725,1.00000"
+        "automatic-gradient" : "display-p3:0.05882,0.43922,0.40000,1.00000"
       }
     },
     {
@@ -24,7 +24,7 @@
             {
               "appearance" : "dark",
               "value" : {
-                "automatic-gradient" : "display-p3:0.20784,0.42353,0.93725,1.00000"
+                "automatic-gradient" : "display-p3:0.05882,0.43922,0.40000,1.00000"
               }
             },
             {
