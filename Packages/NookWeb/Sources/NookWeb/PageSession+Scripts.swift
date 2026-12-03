@@ -314,6 +314,8 @@ extension PageSession: WKScriptMessageHandler {
         switch message.name {
         case "linkHover":
             let href = message.body as? String
+            // 留一份给鼠标中键用（见 AppDelegate 的 openHoveredLinkInNewTab）。
+            self.currentHoveredLink = href
             self.onLinkHover?(href)
 
         case "commandHover":

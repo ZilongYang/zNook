@@ -214,6 +214,13 @@ public final class PageSession: NSObject, Identifiable {
     @ObservationIgnored public var isOptionKeyDown: Bool = false
     @ObservationIgnored public var onLinkHover: ((String?) -> Void)? = nil
     @ObservationIgnored public var onCommandHover: ((String?) -> Void)? = nil
+    /// 最近一次鼠标悬停到的链接（由页面内的 hover 脚本上报，每次悬停变化都会更新）。
+    ///
+    /// 供鼠标中键使用：中键点击时直接用这个值开新标签，不必再为了取链接做一次
+    /// 坐标换算 + `elementFromPoint` 异步求值，也不会漏掉 JS 动态生成的链接。
+    /// 标 `@ObservationIgnored` 是必须的 —— `PageSession` 是 `@Observable`，否则每次
+    /// 鼠标划过链接都会触发整页重渲染。
+    @ObservationIgnored public var currentHoveredLink: String? = nil
     @ObservationIgnored public var pendingContextMenuPayload: WebContextMenuPayload?
 
     // MARK: - OAuth Flow State

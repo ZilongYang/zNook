@@ -138,6 +138,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
                   let manager = self.browserManager,
                   let registry = self.windowRegistry else { return event }
 
+            // 中键在网页上成功开了新标签时必须吞掉这次点击，否则页面会再自己跳转一次。
+            var consumedByMiddleClick = false
+
             // Mouse events are delivered on the main thread, so we can safely assume main actor isolation
             MainActor.assumeIsolated {
                 let eventWindowState = registry.windows.values.first(where: { $0.window === event.window })
@@ -151,9 +154,13 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
                         // the reopen history.
                         manager.tabs.close(hoveredId)
                     } else if Self.isOverWebContent(event) {
-                        // The page's own auxclick handler opens the link, if there is one.
-                        // Claiming the click here would open the palette on top of it.
-                        break
+                        // 中键落在网页上：光标下若是链接，就在后台开一个新标签并吃掉这次点击。
+                        // 原来这里是把事件留给页面自己的 auxclick 处理器 —— 但普通 <a> 没有
+                        // 处理器，WebKit 于是当成普通点击，在当前标签里打开。
+                        consumedByMiddleClick = Self.openHoveredLinkInNewTab(
+                            manager: manager,
+                            registry: registry
+                        )
                     } else {
                         registry.activeWindow?.commandPalette?.open()
                     }
@@ -185,8 +192,31 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
                     break
                 }
             }
-            return event
+            return consumedByMiddleClick ? nil : event
         }
+    }
+
+    /// 中键落在网页内容上时：光标下若是 http(s) 链接，就在后台开一个新标签。
+    ///
+    /// 链接来自 `PageSession.currentHoveredLink`（页面内 hover 脚本持续上报），
+    /// 所以这里不需要坐标换算，也不需要异步求值 —— 事件处理可以同步决定要不要吞掉点击。
+    ///
+    /// - Returns: 事件是否已被消费。`true` 表示调用方应返回 `nil` 吞掉这次点击。
+    @MainActor
+    private static func openHoveredLinkInNewTab(
+        manager: BrowserManager,
+        registry: WindowRegistry
+    ) -> Bool {
+        guard let windowState = registry.activeWindow,
+              let session = manager.tabs.controllableSession(in: windowState),
+              let href = session.currentHoveredLink,
+              let url = URL(string: href),
+              let scheme = url.scheme?.lowercased(),
+              scheme == "http" || scheme == "https"
+        else { return false }
+
+        session.openInNewTab(url)
+        return true
     }
 
     /// Whether a mouse event landed inside page content rather than Nook's own chrome.

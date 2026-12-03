@@ -147,3 +147,6 @@ build-ios/
 CLAUDE.md
 Nook/Managers/ExtensionManager/CLAUDE.md
 ASSESSMENT.md
+
+# 本地构建用（不进上游）
+local/

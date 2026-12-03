@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+	  本地自用构建的 entitlements。
+
+	  与上游 Nook/Nook.entitlements 的差别：去掉了两项需要开发团队 provisioning profile
+	  才能签名的能力，否则 ad-hoc / Developer ID 签名会直接报
+	  "entitlements that require signing with a development certificate"：
+
+	    com.apple.developer.aps-environment                                  （推送）
+	    com.apple.developer.authentication-services.autofill-credential-provider（自动填充凭据）
+
+	  推送对自编译版本无意义；自动填充凭据提供者只有作为系统级密码管理器注册时才用得上。
+	  其余（Apple 事件自动化、麦克风、摄像头、PIPAgent 的 mach-lookup 例外）保留，
+	  因为截屏/视频浮窗等功能可能依赖。
+
+	  这个文件只用于本机构建，不提交上游。
+	-->
+	<key>com.apple.security.automation.apple-events</key>
+	<true/>
+	<key>com.apple.security.device.audio-input</key>
+	<true/>
+	<key>com.apple.security.device.camera</key>
+	<true/>
+	<key>com.apple.security.temporary-exception.mach-lookup.global-name</key>
+	<array>
+		<string>com.apple.PIPAgent</string>
+	</array>
+</dict>
+</plist>
