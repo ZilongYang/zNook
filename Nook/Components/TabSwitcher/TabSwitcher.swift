@@ -105,21 +105,45 @@ enum TabSwitcher {
 }
 
 /// The card: a row of recent tabs, each its page's picture over its icon and title.
+///
+/// The chosen tile is the only one at full strength: an accent ring, an accent-tinted fill and a
+/// card a touch larger than its neighbours. The tint comes from the space's accent, as the window
+/// chrome does. A plain `nookRowSelection` would not do here: it fills the selection with
+/// `Surface.raised`, and the card itself is `Surface.raised`, so the chosen tile looked like every
+/// other one and the hairline was the only cue — invisible over a page picture.
 struct TabSwitcherOverlay: View {
     @Environment(BrowserWindowState.self) private var windowState
     @Environment(TabsController.self) private var tabs
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private let tileWidth: CGFloat = 180
     private let pictureHeight: CGFloat = 112
+    /// The chosen tile's edge: thick enough to read over a page picture.
+    private let ringWidth: CGFloat = 2.5
+    /// How far the tiles that are not chosen step back, and how much their pictures dim.
+    private let restingScale: CGFloat = 0.94
+    private let restingOpacity: Double = 0.5
+
+    /// The space's accent, as the window chrome uses it; a private window keeps the neutral one.
+    private var accent: Color {
+        if windowState.isIncognito { return SpaceGradient.incognito.primaryColor }
+        guard let spaceID = windowState.spaceID,
+              let hex = tabs.space(spaceID)?.accentHex
+        else { return SpaceGradient.default.primaryColor }
+        return SpaceGradient.accent(hex: hex).primaryColor
+    }
 
     var body: some View {
         if let state = windowState.tabSwitcher, state.isPresented {
-            HStack(spacing: NookDesign.Spacing.sm) {
-                ForEach(Array(state.items.enumerated()), id: \.element) { index, itemID in
-                    if let item = tabs.item(itemID) {
-                        tile(item, selected: index == state.index)
+            VStack(spacing: NookDesign.Spacing.sm) {
+                HStack(spacing: NookDesign.Spacing.sm) {
+                    ForEach(Array(state.items.enumerated()), id: \.element) { index, itemID in
+                        if let item = tabs.item(itemID) {
+                            tile(item, selected: index == state.index)
+                        }
                     }
                 }
+                hint
             }
             .padding(NookDesign.Spacing.md)
             .nookFloatingSurface(in: NookDesign.Radius.shape(NookDesign.Radius.xl))
@@ -128,8 +152,31 @@ struct TabSwitcherOverlay: View {
         }
     }
 
+    /// Which key does what, so the card reads as a chooser rather than as part of the page.
+    private var hint: some View {
+        HStack(spacing: NookDesign.Spacing.lg) {
+            hintPart("Tab", "切换")
+            hintPart("⌃", "松开即打开")
+            hintPart("Esc", "取消")
+        }
+    }
+
+    private func hintPart(_ key: String, _ what: String) -> some View {
+        HStack(spacing: NookDesign.Spacing.xs) {
+            Text(key)
+                .font(NookDesign.Font.captionStrong)
+                .padding(.horizontal, 5)
+                .padding(.vertical, 2)
+                .background(NookDesign.Radius.shape(NookDesign.Radius.xs).fill(NookDesign.Surface.fill))
+            Text(what)
+                .font(NookDesign.Font.caption)
+        }
+        .foregroundStyle(.secondary)
+    }
+
     private func tile(_ item: Item, selected: Bool) -> some View {
         let session = tabs.session(for: item.id)
+        let shape = NookDesign.Radius.shape(NookDesign.Radius.lg)
         return VStack(alignment: .leading, spacing: NookDesign.Spacing.sm) {
             Group {
                 if let picture = session?.switcherSnapshot {
@@ -147,6 +194,7 @@ struct TabSwitcherOverlay: View {
             .frame(width: tileWidth - NookDesign.Spacing.md, height: pictureHeight)
             .clipShape(NookDesign.Radius.shape(NookDesign.Radius.md))
             .overlay(NookDesign.Radius.shape(NookDesign.Radius.md).strokeBorder(NookDesign.Surface.hairline))
+            .opacity(selected ? 1 : restingOpacity)
 
             HStack(spacing: NookDesign.Spacing.sm) {
                 ItemFavicon(item: item, session: session)
@@ -155,11 +203,16 @@ struct TabSwitcherOverlay: View {
                     .font(NookDesign.Font.body)
                     .lineLimit(1)
             }
+            .opacity(selected ? 1 : restingOpacity)
         }
         .padding(NookDesign.Spacing.sm)
         .frame(width: tileWidth)
-        .nookRowSelection(selected, radius: NookDesign.Radius.lg)
-        .contentShape(NookDesign.Radius.shape(NookDesign.Radius.lg))
+        .background(shape.fill(selected ? accent.opacity(NookDesign.Surface.tintOpacity) : .clear))
+        .overlay(shape.strokeBorder(selected ? accent : NookDesign.Surface.hairline,
+                                    lineWidth: selected ? ringWidth : NookDesign.Size.hairlineWidth))
+        .scaleEffect(selected || reduceMotion ? 1 : restingScale)
+        .animation(reduceMotion ? nil : NookDesign.Motion.quick, value: selected)
+        .contentShape(shape)
         .onTapGesture { TabSwitcher.commit(windowState, tabs: tabs, to: item.id) }
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
