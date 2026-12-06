@@ -18,6 +18,9 @@ extension TabsController {
     /// window's selected tab (`newTabPosition`). `.newTab` selects it, `.background` leaves
     /// selection alone and loads nothing, `.replaceCurrent` loads `url` in the selected page.
     /// `title` stands in for the page title until the page loads.
+    ///
+    /// A `.background` tab joins its space's recent list (`recordRecentOpen`) so Control-Tab,
+    /// which lists recent items only, can reach a tab nobody has visited yet.
     @discardableResult
     public func open(url: URL, in window: BrowserWindowState, placement: Placement, parent: Parent? = nil, from opener: UUID? = nil, title: String? = nil) -> UUID? {
         if placement == .replaceCurrent, let selected = window.selectedItemID, let session = ensureSession(for: selected) {
@@ -36,9 +39,28 @@ extension TabsController {
         guard created != nil else { return nil }
         inheritGuard(id, from: opener)
         if opener != nil { revealTrail(position.0) }
-        if placement != .background { select(id, in: window) }
-        else if let opener { noteBackgroundOpen(id, opener: opener, in: window) }
+        if placement != .background {
+            select(id, in: window)
+        } else {
+            if let opener { noteBackgroundOpen(id, opener: opener, in: window) }
+            recordRecentOpen(id, after: opener, in: window)
+        }
         return id
+    }
+
+    /// Puts a tab opened in the background into its space's recent list, just behind the selected
+    /// tab (`TabRecency`). The Control-Tab card lists recent items only, and `select` is what
+    /// normally fills that list, so a bare background open would otherwise be unreachable from
+    /// the card until someone visited the tab in the sidebar.
+    private func recordRecentOpen(_ id: UUID, after opener: UUID?, in window: BrowserWindowState) {
+        guard let spaceID = tree(owner(of: window)).spaceID(of: id) else { return }
+        window.recentItemsBySpace[spaceID] = TabRecency.recording(
+            id,
+            openedFrom: opener,
+            selected: window.selectedItemID,
+            in: window.recentItemsBySpace[spaceID, default: []],
+            limit: Self.recentLimit
+        )
     }
 
     /// Feeds the "Opened in background" toast when the sidebar is hidden; gone after 2 s.
