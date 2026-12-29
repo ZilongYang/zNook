@@ -72,7 +72,7 @@ struct SidebarMenu: View {
                 SidebarMenuTab(
                     image: "clock",
                     activeImage: "clock.fill",
-                    title: "History",
+                    title: String(localized: "History"),
                     isActive: windowState.sidebarMenuSelectedTab == .history,
                     action: {
                         windowState.sidebarMenuSelectedTab = .history
@@ -82,7 +82,7 @@ struct SidebarMenu: View {
                 SidebarMenuTab(
                     image: "archivebox",
                     activeImage: "archivebox.fill",
-                    title: "Archive",
+                    title: String(localized: "Archive"),
                     isActive: windowState.sidebarMenuSelectedTab == .archive,
                     action: {
                         windowState.sidebarMenuSelectedTab = .archive
@@ -92,7 +92,7 @@ struct SidebarMenu: View {
                 SidebarMenuTab(
                     image: "square.on.square",
                     activeImage: "square.fill.on.square.fill",
-                    title: "Spaces",
+                    title: String(localized: "Spaces"),
                     isActive: windowState.sidebarMenuSelectedTab == .spaces,
                     action: {
                         windowState.sidebarMenuSelectedTab = .spaces
@@ -101,7 +101,7 @@ struct SidebarMenu: View {
                 SidebarMenuTab(
                     image: "arrow.down.circle",
                     activeImage: "arrow.down.circle.fill",
-                    title: "Downloads",
+                    title: String(localized: "Downloads"),
                     isActive: windowState.sidebarMenuSelectedTab == .downloads,
                     action: {
                         windowState.sidebarMenuSelectedTab = .downloads

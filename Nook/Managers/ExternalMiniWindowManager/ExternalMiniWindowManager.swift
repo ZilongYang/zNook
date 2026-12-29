@@ -43,7 +43,7 @@ final class ExternalMiniWindowManager {
             ?? tabs.orderedSpaces.first
         let controller = MiniBrowserWindowController(
             page: page,
-            targetSpaceName: target?.name ?? "Current Space",
+            targetSpaceName: target?.name ?? String(localized: "Current Space"),
             otherSpaces: tabs.orderedSpaces.filter { $0.id != target?.id }.map { ($0.id, $0.name) },
             adoptAction: { [weak self] spaceID in
                 self?.adopt(page, in: spaceID, originalSpaceID: target?.id)
@@ -176,7 +176,7 @@ final class MiniBrowserWindowController: NSWindowController, NSWindowDelegate {
         window.delegate = self
         window.openInSpaceAction = { adoptAction(nil) }
         window.page = page
-        window.subtitle = page.profile?.name ?? "Default"
+        window.subtitle = page.profile?.name ?? String(localized: "Default")
         installToolbar(on: window)
         observeNavigationState(for: window)
     }
@@ -243,7 +243,7 @@ extension MiniBrowserWindowController: NSToolbarDelegate {
         case .miniShare:
             let item = NSSharingServicePickerToolbarItem(itemIdentifier: itemIdentifier)
             item.delegate = self
-            item.toolTip = "Share"
+            item.toolTip = String(localized: "Share")
             return item
         case .miniOpenInSpace:
             // A split button when there are other spaces: the button opens here, its menu elsewhere.
@@ -254,7 +254,7 @@ extension MiniBrowserWindowController: NSToolbarDelegate {
                 let menuItem = NSMenuToolbarItem(itemIdentifier: itemIdentifier)
                 let menu = NSMenu()
                 for space in otherSpaces {
-                    let entry = NSMenuItem(title: "Open in \(space.name)", action: #selector(openInOtherSpace(_:)), keyEquivalent: "")
+                    let entry = NSMenuItem(title: String(localized: "Open in \(space.name)"), action: #selector(openInOtherSpace(_:)), keyEquivalent: "")
                     entry.target = self
                     entry.representedObject = space.id
                     menu.addItem(entry)
@@ -262,8 +262,8 @@ extension MiniBrowserWindowController: NSToolbarDelegate {
                 menuItem.menu = menu
                 item = menuItem
             }
-            item.title = "Open in \(targetSpaceName)"
-            item.toolTip = "Open this page as a tab in \(targetSpaceName) (⌘O)"
+            item.title = String(localized: "Open in \(targetSpaceName)")
+            item.toolTip = String(localized: "Open this page as a tab in \(targetSpaceName) (⌘O)")
             item.isBordered = true
             item.target = self
             item.action = #selector(openInSpace(_:))
