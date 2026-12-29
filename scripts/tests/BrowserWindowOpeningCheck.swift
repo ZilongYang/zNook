@@ -122,10 +122,10 @@ struct BrowserWindowOpeningCheck {
         let stickyMini = app.windows.compactMap { $0 as? MiniBrowserWindow }.first { $0.isVisible }!
         let openItem = stickyMini.toolbar!.items.first { $0.itemIdentifier.rawValue == "com.nook.miniwindow.openInSpace" }!
 
-        precondition(openItem.title == "Open in \(originalSpaceName)")
+        precondition(openItem.title == String(localized: "Open in \(originalSpaceName)"))
         manager.tabs.setSpace(otherSpace, in: source)
         precondition(source.spaceID == otherSpace)
-        precondition(openItem.title == "Open in \(originalSpaceName)")
+        precondition(openItem.title == String(localized: "Open in \(originalSpaceName)"))
         stickyMini.openInSpaceAction!()
 
         let stickyTabs = manager.tabs.tree.items.values.filter { $0.url == stickyURL }
