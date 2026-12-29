@@ -15,7 +15,7 @@ extension PageSession {
     var messageHandlerNames: [String] {
         ["mediaStateChange_\(itemID.uuidString)", "backgroundColor_\(itemID.uuidString)",
          "historyStateDidChange", "nookShortcutDetect",
-         "nookSponsorBlock"]
+         "nookSponsorBlock", BackgroundAutoplayScript.handlerName]
     }
 
     /// Per-document observers. Each script guards against a second install in the same document.
@@ -398,6 +398,9 @@ extension PageSession: WKScriptMessageHandler {
                     break
                 }
             }
+
+        case BackgroundAutoplayScript.handlerName:
+            retryBackgroundAutoplay(message)
 
         default:
             break

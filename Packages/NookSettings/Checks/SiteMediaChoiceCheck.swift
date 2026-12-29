@@ -57,6 +57,11 @@ struct SiteMediaChoiceCheck {
         precondition(try! JSONDecoder().decode([String: OldRecord].self, from: saved)["b.com"]?.host == "b.com")
 
         precondition(SiteAutoplay.allCases.map(\.label) == ["Allow All Auto-Play", "Stop Media with Sound", "Never Auto-Play"])
+        // Only Allow All lets Nook help a background tab's refused play() start; the other
+        // choices must leave the policy to WebKit.
+        precondition(SiteAutoplay.allowAll.allowsBackgroundAutoplayRetry)
+        precondition(!SiteAutoplay.stopMediaWithSound.allowsBackgroundAutoplayRetry)
+        precondition(!SiteAutoplay.never.allowsBackgroundAutoplayRetry)
         print("SiteMediaChoiceCheck passed")
     }
 }

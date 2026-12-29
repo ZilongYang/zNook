@@ -5,17 +5,28 @@
 //  A page loaded in a background tab is hidden, so WebKit refuses its audible play() calls.
 //  The shipped script remembers those calls and retries them when the page is shown. Runs the
 //  real source in a web view with a fake play() and fake document.hidden so the test is quick
-//  and needs no audio or network.
+//  and needs no audio or network. Also covers the second retry native runs for a page refused
+//  even while visible (WebKit wants a user gesture for audible video).
 
 import AppKit
 import WebKit
+
+@MainActor
+final class AssistRecorder: NSObject, WKScriptMessageHandler {
+    var messages = 0
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        messages += 1
+    }
+}
 
 @main
 struct BackgroundAutoplayCheck {
     @MainActor static func main() async {
         _ = NSApplication.shared
+        let recorder = AssistRecorder()
         let config = WKWebViewConfiguration()
         config.mediaTypesRequiringUserActionForPlayback = []
+        config.userContentController.add(recorder, name: BackgroundAutoplayScript.handlerName)
         let web = WKWebView(frame: NSRect(x: 0, y: 0, width: 400, height: 300), configuration: config)
         // An off-screen window keeps the web view running without taking focus.
         let window = NSWindow(contentRect: NSRect(x: -6000, y: -6000, width: 400, height: 300), styleMask: [.titled], backing: .buffered, defer: false)
@@ -44,23 +55,31 @@ struct BackgroundAutoplayCheck {
             let state = await js("return JSON.stringify({playCalls, playing, fakeHidden, fakePolicy, delayPlay})") ?? ""
             preconditionFailure("\(what): \(state)")
         }
+        func waitFor(_ what: String, _ condition: () -> Bool, within seconds: Double = 3) async {
+            let deadline = Date().addingTimeInterval(seconds)
+            while Date() < deadline {
+                if condition() { return }
+                try? await Task.sleep(nanoseconds: 50_000_000)
+            }
+            precondition(condition(), what)
+        }
         func settle() async { try? await Task.sleep(nanoseconds: 80_000_000) }
 
         // Fake hidden page and a play() that rejects while hidden or when a policy blocks it.
         await js("""
             window.fakeHidden = true;
             Object.defineProperty(document, 'hidden', { get: () => window.fakeHidden, configurable: true });
-            window.playCalls = 0; window.playing = 0; window.fakePolicy = false; window.delayPlay = false; window.delayed = [];
+            window.playCalls = 0; window.playing = 0; window.fakePolicy = false; window.fakeErrorName = 'NotAllowedError'; window.delayPlay = false; window.delayed = [];
             HTMLMediaElement.prototype.play = function() {
                 window.playCalls++;
                 if (window.delayPlay) return new Promise((resolve, reject) => window.delayed.push({resolve, reject}));
-                if (window.fakeHidden || window.fakePolicy) return Promise.reject(new DOMException('blocked', 'NotAllowedError'));
+                if (window.fakeHidden || window.fakePolicy) return Promise.reject(new DOMException('blocked', window.fakeErrorName));
                 window.playing++;
                 return Promise.resolve();
             };
             window.setHidden = h => { window.fakeHidden = h; document.dispatchEvent(new Event('visibilitychange')); };
             window.makeAudio = () => { const el = document.createElement('audio'); document.body.appendChild(el); return el; };
-            window.reset = () => { playCalls = 0; playing = 0; fakePolicy = false; delayPlay = false; delayed = []; };
+            window.reset = () => { playCalls = 0; playing = 0; fakePolicy = false; fakeErrorName = 'NotAllowedError'; delayPlay = false; delayed = []; };
             """)
 
         // Install the shipped script; a second install must be ignored.
@@ -76,6 +95,8 @@ struct BackgroundAutoplayCheck {
         precondition(refused == true, "hidden play is refused")
         await js("setHidden(false)")
         await expect("playing === 1 && playCalls === 2", "showing the page retries the refused play once")
+        let noAssist = recorder.messages
+        precondition(noAssist == 0, "a retry that starts playback asks native for nothing")
 
         // Several hidden attempts for one element retry once when the page is shown.
         await js("reset(); setHidden(true); el.play(); el.play(); el.play(); return true")
@@ -92,6 +113,9 @@ struct BackgroundAutoplayCheck {
         await settle()
         let policy = await js("return playCalls === 1 && playing === 0") as? Bool
         precondition(policy == true, "a visible policy refusal is left alone")
+        // The page started hidden in this test, so that refusal is a gesture candidate for
+        // native; native skips it for sites whose Auto-Play policy does not allow all.
+        precondition(recorder.messages == 1, "a visible refusal on a background-loaded page asks native once")
 
         // A rejection that arrives after the page became visible is retried at once.
         await js("reset(); setHidden(true); delayPlay = true; el.play(); return true")
@@ -112,6 +136,49 @@ struct BackgroundAutoplayCheck {
         // A visible play still passes straight through.
         await js("reset(); setHidden(false); el.play(); return true")
         await expect("playing === 1 && playCalls === 1", "a visible play works as before")
+
+        recorder.messages = 0
+
+        // An abort from the page pausing or replacing media is not an autoplay refusal.
+        await js("reset(); setHidden(true); fakeErrorName = 'AbortError'; aborted = makeAudio(); aborted.play(); return true")
+        await settle()
+        await js("setHidden(false); return true")
+        await settle()
+        let aborted = await js("return playCalls === 1 && playing === 0") as? Bool
+        precondition(aborted == true, "an aborted play is not retried")
+        precondition(recorder.messages == 0, "an aborted play asks native for nothing")
+
+        // Showing the page retries, but the retry is refused too (no user gesture for audible
+        // video): the script asks native once. Native's retry hook, called from
+        // evaluateJavaScript, then starts the media once.
+        await js("reset(); setHidden(true); el.play(); return true")
+        await settle()
+        let hiddenOnce = await js("return playCalls === 1 && playing === 0") as? Bool
+        precondition(hiddenOnce == true, "hidden play is refused before the assist case")
+        await js("fakePolicy = true; setHidden(false); return true")
+        await settle()
+        await waitFor("native is asked to retry when the page's own retry is refused") { recorder.messages == 1 }
+        let stillPaused = await js("return playCalls === 2 && playing === 0") as? Bool
+        precondition(stillPaused == true, "showing the page tried once and the refusal is recorded")
+        await js("fakePolicy = false; window.__nookBackgroundAutoplayRetry(); return true")
+        await expect("playing === 1 && playCalls === 3", "native's retry plays the refused media once")
+        await js("window.__nookBackgroundAutoplayRetry(); return true")
+        await settle()
+        let once = await js("return playCalls === 3 && playing === 1") as? Bool
+        precondition(once == true, "native's retry runs only once")
+
+        // A background-loaded page that is already visible when it first asks to play is
+        // also refused without a gesture and gets the same native retry.
+        recorder.messages = 0
+        await js("reset(); el2 = makeAudio(); fakePolicy = true; el2.play(); return true")
+        await settle()
+        await waitFor("a visible refusal on a background-loaded page asks native") { recorder.messages == 1 }
+        await js("fakePolicy = false; window.__nookBackgroundAutoplayRetry(); return true")
+        await expect("playing === 1 && playCalls === 2", "native's retry starts a page that was already visible")
+        await js("window.__nookBackgroundAutoplayRetry(); return true")
+        await settle()
+        let onceVisible = await js("return playCalls === 2 && playing === 1") as? Bool
+        precondition(onceVisible == true, "native's retry runs once for an already visible page")
 
         print("BackgroundAutoplayCheck passed")
         exit(0)
