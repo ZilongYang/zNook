@@ -16,7 +16,18 @@ struct DevConsoleView: View {
     let capture: DevCapture?
     let session: PageSession?
 
-    enum Filter: String, CaseIterable { case all = "All", errors = "Errors", warnings = "Warnings", logs = "Logs" }
+    enum Filter: String, CaseIterable {
+        case all = "All", errors = "Errors", warnings = "Warnings", logs = "Logs"
+
+        var displayName: String {
+            switch self {
+            case .all: return String(localized: "All")
+            case .errors: return String(localized: "Errors")
+            case .warnings: return String(localized: "Warnings")
+            case .logs: return String(localized: "Logs")
+            }
+        }
+    }
 
     @EnvironmentObject var browserManager: BrowserManager
     @State private var filter: Filter = .all
@@ -38,7 +49,7 @@ struct DevConsoleView: View {
     private func toolbar(_ capture: DevCapture) -> some View {
         HStack(spacing: NookDesign.Spacing.sm) {
             Picker("", selection: $filter) {
-                ForEach(Filter.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+                ForEach(Filter.allCases, id: \.self) { Text($0.displayName).tag($0) }
             }
             .labelsHidden()
             .fixedSize()

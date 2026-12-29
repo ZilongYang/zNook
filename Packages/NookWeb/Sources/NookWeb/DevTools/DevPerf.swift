@@ -101,29 +101,29 @@ public struct DevPerf: Equatable {
         func ms(_ v: Double) -> String { "\(Int(v.rounded())) ms" }
         var lines: [String] = []
         if let ttfb, ttfbRating != .good {
-            lines.append("The server took \(ms(ttfb)) to start answering. Look at server time, redirects, and cache or CDN misses.")
+            lines.append(String(localized: "The server took \(ms(ttfb)) to start answering. Look at server time, redirects, and cache or CDN misses."))
         }
         if let fcp, fcpRating != .good {
             lines.append(ttfbRating == .good
-                ? "Nothing drew until \(ms(fcp)). Stylesheets, scripts or web fonts in the head usually hold the first paint."
-                : "Nothing drew until \(ms(fcp)), much of it waiting on the first byte.")
+                ? String(localized: "Nothing drew until \(ms(fcp)). Stylesheets, scripts or web fonts in the head usually hold the first paint.")
+                : String(localized: "Nothing drew until \(ms(fcp)), much of it waiting on the first byte."))
         }
         if let lcp, lcpRating != .good {
             if let lcpURL {
-                lines.append("The largest element, an image (\(lcpURL)), drew at \(ms(lcp)). Preload it or give it fetchpriority=\"high\", and serve it smaller.")
+                lines.append(String(localized: "The largest element, an image (\(lcpURL)), drew at \(ms(lcp)). Preload it or give it fetchpriority=\"high\", and serve it smaller."))
             } else {
-                lines.append("The largest element, \(lcpTarget ?? "a text block"), drew at \(ms(lcp)). It is waiting on fonts, stylesheets or the script that renders it.")
+                lines.append(String(localized: "The largest element, \(lcpTarget ?? String(localized: "a text block")), drew at \(ms(lcp)). It is waiting on fonts, stylesheets or the script that renders it."))
             }
         }
         if let worst = inp, inpRating != .good {
             let parts = [worst.inputDelay, worst.processing, worst.presentationDelay]
             switch parts.firstIndex(of: parts.max()!) {
-            case 0: lines.append("The page was busy with other work for \(ms(worst.inputDelay)) before the \(worst.name) handlers ran. Break up long tasks on the main thread.")
-            case 1: lines.append("The \(worst.name) handlers on \(worst.target) ran for \(ms(worst.processing)). Move work out of the handler, or yield before the slow part.")
-            default: lines.append("Drawing after the \(worst.name) handlers took \(ms(worst.presentationDelay)). A large DOM change or the layout it causes is the usual reason.")
+            case 0: lines.append(String(localized: "The page was busy with other work for \(ms(worst.inputDelay)) before the \(worst.name) handlers ran. Break up long tasks on the main thread."))
+            case 1: lines.append(String(localized: "The \(worst.name) handlers on \(worst.target) ran for \(ms(worst.processing)). Move work out of the handler, or yield before the slow part."))
+            default: lines.append(String(localized: "Drawing after the \(worst.name) handlers took \(ms(worst.presentationDelay)). A large DOM change or the layout it causes is the usual reason."))
             }
         }
-        if lines.isEmpty, ttfb != nil || lcp != nil || inp != nil { lines.append("Every measured number is good.") }
+        if lines.isEmpty, ttfb != nil || lcp != nil || inp != nil { lines.append(String(localized: "Every measured number is good.")) }
         return lines
     }
 

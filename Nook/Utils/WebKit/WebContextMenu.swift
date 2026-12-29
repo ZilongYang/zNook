@@ -127,24 +127,24 @@ enum WebContextMenuItem {
     @MainActor
     private func title(on webView: FocusableWKWebView) -> String? {
         switch self {
-        case .pageBack: return "Back"
-        case .pageForward: return "Forward"
-        case .pageReload: return "Reload Page"
-        case .pageCopyAddress: return "Copy Page Address"
-        case .pageTranslate: return webView.owningSession?.isTranslated == true ? "Show Original" : "Translate Page"
-        case .pagePrint: return "Print…"
-        case .pageViewSource: return "View Page Source"
-        case .linkOpenInNewTab: return "Open Link in New Tab"
+        case .pageBack: return String(localized: "Back")
+        case .pageForward: return String(localized: "Forward")
+        case .pageReload: return String(localized: "Reload Page")
+        case .pageCopyAddress: return String(localized: "Copy Page Address")
+        case .pageTranslate: return webView.owningSession?.isTranslated == true ? String(localized: "Show Original") : String(localized: "Translate Page")
+        case .pagePrint: return String(localized: "Print…")
+        case .pageViewSource: return String(localized: "View Page Source")
+        case .linkOpenInNewTab: return String(localized: "Open Link in New Tab")
         // A new window is a regular one, so a private page leaves it out.
-        case .linkOpenInNewWindow: return webView.owningSession?.isPrivate == true ? nil : "Open Link in New Window"
-        case .linkOpenInSplitView: return "Open Link in Split View"
-        case .linkSaveAs: return "Save Link As…"
-        case .linkCopy: return "Copy Link"
-        case .imageOpenInNewTab: return "Open Image in New Tab"
-        case .imageSaveToDownloads: return "Save Image to Downloads"
-        case .imageSaveAs: return "Save Image As…"
-        case .imageCopyAddress: return "Copy Image Address"
-        case .textCopy: return "Copy"
+        case .linkOpenInNewWindow: return webView.owningSession?.isPrivate == true ? nil : String(localized: "Open Link in New Window")
+        case .linkOpenInSplitView: return String(localized: "Open Link in Split View")
+        case .linkSaveAs: return String(localized: "Save Link As…")
+        case .linkCopy: return String(localized: "Copy Link")
+        case .imageOpenInNewTab: return String(localized: "Open Image in New Tab")
+        case .imageSaveToDownloads: return String(localized: "Save Image to Downloads")
+        case .imageSaveAs: return String(localized: "Save Image As…")
+        case .imageCopyAddress: return String(localized: "Copy Image Address")
+        case .textCopy: return String(localized: "Copy")
         case .separator, .systemLookUp, .systemTranslate, .systemShare, .systemInspect, .systemImageCopy:
             return nil
         }

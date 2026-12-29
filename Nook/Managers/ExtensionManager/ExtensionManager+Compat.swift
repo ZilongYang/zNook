@@ -85,7 +85,7 @@ extension ExtensionManager {
             self.presentPermissionPrompt(
                 requestedPermissions: [.nativeMessaging], optionalPermissions: [],
                 requestedMatches: [], optionalMatches: [],
-                extensionDisplayName: context.webExtension.displayName ?? "Extension",
+                extensionDisplayName: context.webExtension.displayName ?? String(localized: "Extension"),
                 isRuntimeRequest: true,
                 onDecision: { _, _ in done(true) },
                 onCancel: { done(false) },

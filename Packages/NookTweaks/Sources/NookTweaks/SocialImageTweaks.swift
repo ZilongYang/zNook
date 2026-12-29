@@ -59,7 +59,15 @@ public enum SocialImageTweaks {
 
         var wanted: String?
         if let script, !domains.isEmpty {
-            wanted = "\(marker)\nconst NOOK_DOWNLOAD_SITES = \(jsArray(domains));\n\(script)"
+            let labels = ["download": String(localized: "Download")]
+            let labelsJSON: String
+            if let data = try? JSONSerialization.data(withJSONObject: labels, options: .sortedKeys),
+               let json = String(data: data, encoding: .utf8) {
+                labelsJSON = json
+            } else {
+                labelsJSON = "{}"
+            }
+            wanted = "\(marker)\nconst NOOK_DOWNLOAD_SITES = \(jsArray(domains));\nconst NOOK_SOCIAL_LABELS = \(labelsJSON);\n\(script)"
         }
         guard wanted != current else { return }
 

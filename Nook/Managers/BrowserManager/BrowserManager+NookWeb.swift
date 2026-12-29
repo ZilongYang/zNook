@@ -278,12 +278,12 @@ extension BrowserManager: AlertPresenter {
     /// around it. `suppressible` adds the checkbox that ends an endless run of them.
     private func pageDialog(host: String, fallbackTitle: String, message: String, suppressible: Bool) -> NSAlert {
         let alert = NSAlert()
-        alert.messageText = host.isEmpty ? fallbackTitle : "\(host) says"
+        alert.messageText = host.isEmpty ? fallbackTitle : String(localized: "\(host) says")
         alert.informativeText = message
-        alert.addButton(withTitle: "OK")
+        alert.addButton(withTitle: String(localized: "OK"))
         if suppressible {
             alert.showsSuppressionButton = true
-            alert.suppressionButton?.title = "Don't allow more dialogs from this page"
+            alert.suppressionButton?.title = String(localized: "Don't allow more dialogs from this page")
         }
         return alert
     }
@@ -300,7 +300,7 @@ extension BrowserManager: AlertPresenter {
         onSuppress: (() -> Void)?, completion: @escaping () -> Void
     ) {
         let alert = pageDialog(
-            host: host, fallbackTitle: "JavaScript Alert", message: message, suppressible: onSuppress != nil)
+            host: host, fallbackTitle: String(localized: "JavaScript Alert"), message: message, suppressible: onSuppress != nil)
         whenShown(webView, orDrop: { completion() }) { window in
             alert.beginSheetModal(for: window) { _ in
                 if alert.suppressionButton?.state == .on { onSuppress?() }
@@ -314,8 +314,8 @@ extension BrowserManager: AlertPresenter {
         onSuppress: (() -> Void)?, completion: @escaping (Bool) -> Void
     ) {
         let alert = pageDialog(
-            host: host, fallbackTitle: "JavaScript Confirm", message: message, suppressible: onSuppress != nil)
-        alert.addButton(withTitle: "Cancel")
+            host: host, fallbackTitle: String(localized: "JavaScript Confirm"), message: message, suppressible: onSuppress != nil)
+        alert.addButton(withTitle: String(localized: "Cancel"))
         whenShown(webView, orDrop: { completion(false) }) { window in
             alert.beginSheetModal(for: window) {
                 if alert.suppressionButton?.state == .on { onSuppress?() }
@@ -343,8 +343,8 @@ extension BrowserManager: AlertPresenter {
         onSuppress: (() -> Void)?, completion: @escaping (String?) -> Void
     ) {
         let alert = pageDialog(
-            host: host, fallbackTitle: "JavaScript Prompt", message: prompt, suppressible: onSuppress != nil)
-        alert.addButton(withTitle: "Cancel")
+            host: host, fallbackTitle: String(localized: "JavaScript Prompt"), message: prompt, suppressible: onSuppress != nil)
+        alert.addButton(withTitle: String(localized: "Cancel"))
         let textField = NSTextField(frame: NSRect(x: 0, y: 0, width: 300, height: 24))
         textField.stringValue = defaultText ?? ""
         alert.accessoryView = textField
@@ -365,8 +365,8 @@ extension BrowserManager: AlertPresenter {
         openPanel.canChooseDirectories = allowsDirectories
         openPanel.canChooseFiles = true
         openPanel.resolvesAliases = true
-        openPanel.title = "Choose File"
-        openPanel.prompt = "Choose"
+        openPanel.title = String(localized: "Choose File")
+        openPanel.prompt = String(localized: "Choose")
         DispatchQueue.main.async {
             let finish: (NSApplication.ModalResponse) -> Void = { response in
                 completion(response == .OK ? openPanel.urls : nil)

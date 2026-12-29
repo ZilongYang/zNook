@@ -118,10 +118,10 @@ private struct DevNetworkDetail: View {
                         NSPasteboard.general.setString(entry.curl, forType: .string)
                     }
                     .buttonStyle(RectNavButtonStyle())
-                    headers("Request Headers", entry.requestHeaders)
-                    body("Request Body", entry.requestBody)
-                    headers("Response Headers", entry.responseHeaders)
-                    body("Response Body", entry.responseBody)
+                    headers(String(localized: "Request Headers"), entry.requestHeaders)
+                    body(String(localized: "Request Body"), entry.requestBody)
+                    headers(String(localized: "Response Headers"), entry.responseHeaders)
+                    body(String(localized: "Response Body"), entry.responseBody)
                 } else {
                     Text("Loads started by the page's HTML carry no headers here. Use Web Inspector.")
                         .font(NookDesign.Font.caption)

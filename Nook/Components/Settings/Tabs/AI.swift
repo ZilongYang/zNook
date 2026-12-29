@@ -282,7 +282,7 @@ struct SettingsAITab: View {
                 if configService.activeProviderType == .openRouter {
                     DisclosureGroup("Fetch from OpenRouter", isExpanded: $showFetchedModels) {
                         HStack {
-                            TextField("Search models...", text: $openRouterSearch)
+                            TextField("Search models…", text: $openRouterSearch)
                                 .textFieldStyle(.roundedBorder)
                                 .font(NookDesign.Font.secondary)
                             Button("Fetch") {
@@ -298,7 +298,7 @@ struct SettingsAITab: View {
                         if configService.isFetchingModels {
                             HStack {
                                 ProgressView().scaleEffect(0.7)
-                                Text("Loading models...")
+                                Text("Loading models…")
                                     .font(NookDesign.Font.secondary)
                                     .foregroundStyle(.secondary)
                             }
@@ -322,7 +322,7 @@ struct SettingsAITab: View {
                         if configService.isFetchingModels {
                             HStack {
                                 ProgressView().scaleEffect(0.7)
-                                Text("Loading models...")
+                                Text("Loading models…")
                                     .font(NookDesign.Font.secondary)
                                     .foregroundStyle(.secondary)
                             }

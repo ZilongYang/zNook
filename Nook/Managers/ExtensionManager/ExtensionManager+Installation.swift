@@ -264,7 +264,7 @@ extension ExtensionManager {
             try await extractZip(from: sourceURL, to: tempDir)
         case "crx":
             guard let zip = WebStoreDownloader.convertCRXtoZIP(try Data(contentsOf: sourceURL)) else {
-                throw ExtensionError.installationFailed("Not a valid CRX file")
+                throw ExtensionError.installationFailed(String(localized: "Not a valid CRX file"))
             }
             let zipURL = extensionsDir.appendingPathComponent("temp_\(UUID().uuidString).zip")
             defer { try? fm.removeItem(at: zipURL) }
@@ -293,7 +293,7 @@ extension ExtensionManager {
         guard !extensionId.isEmpty, extensionId != ".", extensionId != "..",
               extensionId.allSatisfy({ $0.isASCII && ($0.isLetter || $0.isNumber || "._-".contains($0)) })
         else {
-            throw ExtensionError.installationFailed("Invalid extension identifier")
+            throw ExtensionError.installationFailed(String(localized: "Invalid extension identifier"))
         }
         // Whatever the package ships under Nook's own file names goes first: one of them says what the consent sheet hides.
         ExtensionCompatPatcher.disown(packageAt: tempDir)
@@ -301,7 +301,7 @@ extension ExtensionManager {
         patchManifestForWebKit(at: manifestURL, extensionId: extensionId, store: store)
 
         let staged = try await WKWebExtension(resourceBaseURL: tempDir)
-        let name = staged.displayName ?? manifest["name"] as? String ?? "Unknown Extension"
+        let name = staged.displayName ?? manifest["name"] as? String ?? String(localized: "Unknown Extension")
         let version = manifest["version"] as? String ?? "1.0"
         let source: ExtensionSource = if let store {
             .store(store)
@@ -313,7 +313,7 @@ extension ExtensionManager {
 
         // This function suspends, and a second install of the same id would start from the same state.
         guard installingIDs.insert(extensionId).inserted else {
-            throw ExtensionError.installationFailed("\(extensionId) is already being installed")
+            throw ExtensionError.installationFailed(String(localized: "\(extensionId) is already being installed"))
         }
         defer { installingIDs.remove(extensionId) }
 
@@ -334,7 +334,7 @@ extension ExtensionManager {
         }
         let carriedID = carry == nil ? nil : legacyCopy?.id
         if migrating != nil, carriedID == nil {
-            throw ExtensionError.installationFailed("Nothing to migrate to \(extensionId)")
+            throw ExtensionError.installationFailed(String(localized: "Nothing to migrate to \(extensionId)"))
         }
         // The same extension from the other kind of source. A migration replaces only its own copy.
         let replaced = existing == nil && migrating == nil
@@ -342,11 +342,11 @@ extension ExtensionManager {
             : nil
         if let existing {
             guard existing.version != version else {
-                throw ExtensionError.installationFailed("\(name) v\(version) is already installed")
+                throw ExtensionError.installationFailed(String(localized: "\(name) v\(version) is already installed"))
             }
         } else if legacyCopy == nil, replaced == nil,
                   installedExtensions.contains(where: { $0.name == name && $0.version == version }) {
-            throw ExtensionError.installationFailed("\(name) v\(version) is already installed")
+            throw ExtensionError.installationFailed(String(localized: "\(name) v\(version) is already installed"))
         }
 
         // STEP 3: Consent. Fresh installs always ask; updates ask only when permissions grow.
@@ -623,7 +623,7 @@ extension ExtensionManager {
               let serviceWorker = background["service_worker"] as? String
         else { return }
         if !FileManager.default.fileExists(atPath: baseURL.appendingPathComponent(serviceWorker).path) {
-            throw ExtensionError.installationFailed("MV3 service worker not found: \(serviceWorker)")
+            throw ExtensionError.installationFailed(String(localized: "MV3 service worker not found: \(serviceWorker)"))
         }
     }
 
@@ -642,7 +642,7 @@ extension ExtensionManager {
             }
         }
         if status != 0 {
-            throw ExtensionError.installationFailed("Failed to extract ZIP file")
+            throw ExtensionError.installationFailed(String(localized: "Failed to extract ZIP file"))
         }
     }
 
@@ -651,7 +651,7 @@ extension ExtensionManager {
     private func rejectSymbolicLinks(in directory: URL) throws {
         let keys: Set<URLResourceKey> = [.isSymbolicLinkKey]
         if (try? directory.resourceValues(forKeys: keys))?.isSymbolicLink == true {
-            throw ExtensionError.installationFailed("Extension package is a symbolic link")
+            throw ExtensionError.installationFailed(String(localized: "Extension package is a symbolic link"))
         }
         guard let enumerator = FileManager.default.enumerator(
             at: directory, includingPropertiesForKeys: Array(keys)
@@ -659,7 +659,7 @@ extension ExtensionManager {
         for case let url as URL in enumerator
         where (try? url.resourceValues(forKeys: keys))?.isSymbolicLink == true {
             throw ExtensionError.installationFailed(
-                "Extension package contains a symbolic link (\(url.lastPathComponent)), which is not allowed"
+                String(localized: "Extension package contains a symbolic link (\(url.lastPathComponent)), which is not allowed")
             )
         }
     }
@@ -675,7 +675,7 @@ extension ExtensionManager {
         switch bundleURL.pathExtension.lowercased() {
         case "appex":
             guard hasManifest(bundleURL) else {
-                throw ExtensionError.installationFailed("No manifest.json found in .appex bundle at Contents/Resources")
+                throw ExtensionError.installationFailed(String(localized: "No manifest.json found in .appex bundle at Contents/Resources"))
             }
             return bundleURL
         case "app":
@@ -684,13 +684,13 @@ extension ExtensionManager {
             )) ?? []
             guard let appex = plugIns.first(where: { $0.pathExtension.lowercased() == "appex" && hasManifest($0) }) else {
                 throw ExtensionError.installationFailed(
-                    "No Safari Web Extension found in app bundle. Check Contents/PlugIns/ for .appex with manifest.json"
+                    String(localized: "No Safari Web Extension found in app bundle. Check Contents/PlugIns/ for .appex with manifest.json")
                 )
             }
             Self.logger.info("Found Safari extension in \(appex.lastPathComponent, privacy: .public)")
             return appex
         case let ext:
-            throw ExtensionError.installationFailed("Unsupported bundle format: .\(ext)")
+            throw ExtensionError.installationFailed(String(localized: "Unsupported bundle format: .\(ext)"))
         }
     }
 
@@ -1039,8 +1039,8 @@ extension ExtensionManager {
 
     func showExtensionInstallDialog(presenter: InstallConsentPresenter? = nil) {
         let openPanel = NSOpenPanel()
-        openPanel.title = "Install Extension"
-        openPanel.message = "Select an extension folder, ZIP, XPI or CRX file, or Safari extension (.app/.appex)"
+        openPanel.title = String(localized: "Install Extension")
+        openPanel.message = String(localized: "Select an extension folder, ZIP, XPI or CRX file, or Safari extension (.app/.appex)")
         openPanel.canChooseFiles = true
         openPanel.canChooseDirectories = true
         openPanel.allowsMultipleSelection = false
@@ -1072,10 +1072,10 @@ extension ExtensionManager {
 
     private func showErrorAlert(details: String) {
         let alert = NSAlert()
-        alert.messageText = "Extension Installation Failed"
+        alert.messageText = String(localized: "Extension Installation Failed")
         alert.informativeText = details
         alert.alertStyle = .warning
-        alert.addButton(withTitle: "OK")
+        alert.addButton(withTitle: String(localized: "OK"))
         alert.runModal()
     }
 

@@ -105,7 +105,7 @@ public struct TabContextMenu: View {
         }
 
         Button {
-            if let folder = tabs.createFolder(title: "New Folder", holding: group) {
+            if let folder = tabs.createFolder(title: String(localized: "New Folder"), holding: group) {
                 windowState.multiSelection.clear()
                 SidebarRenameState.shared.itemID = folder
             }

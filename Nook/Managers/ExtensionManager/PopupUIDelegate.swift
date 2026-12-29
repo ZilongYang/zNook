@@ -121,7 +121,7 @@ class PopupUIDelegate: NSObject, WKUIDelegate {
     #if os(macOS)
     func webView(_ webView: WKWebView, contextMenu: NSMenu) -> NSMenu {
         let reloadItem = NSMenuItem(
-            title: "Reload Extension Popup",
+            title: String(localized: "Reload Extension Popup"),
             action: #selector(reloadPopup),
             keyEquivalent: "r"
         )

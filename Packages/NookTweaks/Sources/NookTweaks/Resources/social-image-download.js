@@ -5,6 +5,8 @@
 // found by what is under the pointer, not by selector or event target. Any https media
 // counts: a whitelisted site may serve from any CDN.
 (function () {
+    const LABELS = typeof NOOK_SOCIAL_LABELS !== 'undefined' && NOOK_SOCIAL_LABELS ? NOOK_SOCIAL_LABELS : {};
+    const DOWNLOAD_LABEL = LABELS.download || 'Download';
     const HOST = location.hostname.toLowerCase();
     if (!NOOK_DOWNLOAD_SITES.some(d => HOST === d || HOST.endsWith('.' + d))) return;
 
@@ -122,8 +124,8 @@
             svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }`;
         button = document.createElement('button');
         button.type = 'button';
-        button.title = 'Download';
-        button.setAttribute('aria-label', 'Download');
+        button.title = DOWNLOAD_LABEL;
+        button.setAttribute('aria-label', DOWNLOAD_LABEL);
         const svg = document.createElementNS(SVG, 'svg');
         svg.setAttribute('viewBox', '0 0 16 16');
         icon = document.createElementNS(SVG, 'path');

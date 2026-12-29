@@ -1,70 +1,6 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "3": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "3"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "3"
-          }
-        }
-      }
-    },
-    "5": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "5"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "5"
-          }
-        }
-      }
-    },
-    "10": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "10"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "10"
-          }
-        }
-      }
-    },
-    "4096": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "4096"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "4096"
-          }
-        }
-      }
-    },
     " Scripts are imported turned off.": {
       "localizations": {
         "en": {
@@ -129,6 +65,22 @@
         }
       }
     },
+    "%@ (%lld interactions)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (%lld interactions)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@（%lld 次交互）"
+          }
+        }
+      }
+    },
     "%@ (off)": {
       "localizations": {
         "en": {
@@ -177,6 +129,38 @@
         }
       }
     },
+    "%@ has %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ has %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 提供 %@。"
+          }
+        }
+      }
+    },
+    "%@ has no %@. Open times: %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ has no %@. Open times: %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 没有 %@。可选时段：%@。"
+          }
+        }
+      }
+    },
     "%@ hasn't finished loading. Try again in a moment.": {
       "localizations": {
         "en": {
@@ -189,6 +173,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 尚未完成加载，请稍后再试。"
+          }
+        }
+      }
+    },
+    "%@ is already being installed": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is already being installed"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在安装 %@"
+          }
+        }
+      }
+    },
+    "%@ is not supported by this provider": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is not supported by this provider"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此提供商不支持 %@"
           }
         }
       }
@@ -273,6 +289,38 @@
         }
       }
     },
+    "%@ says": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ says"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 显示"
+          }
+        }
+      }
+    },
+    "%@ v%@ is already installed": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ v%@ is already installed"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ v%@ 已安装"
+          }
+        }
+      }
+    },
     "%@ · %@": {
       "localizations": {
         "en": {
@@ -317,6 +365,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ · 运行脚本"
+          }
+        }
+      }
+    },
+    "%@ – Options": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ – Options"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ – 选项"
           }
         }
       }
@@ -1217,6 +1281,22 @@
         }
       }
     },
+    "10": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10"
+          }
+        }
+      }
+    },
     "12 hours": {
       "localizations": {
         "en": {
@@ -1249,6 +1329,22 @@
         }
       }
     },
+    "3": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3"
+          }
+        }
+      }
+    },
     "30 days": {
       "localizations": {
         "en": {
@@ -1261,6 +1357,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "30 天"
+          }
+        }
+      }
+    },
+    "4096": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4096"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4096"
+          }
+        }
+      }
+    },
+    "5": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5"
           }
         }
       }
@@ -1457,6 +1585,22 @@
         }
       }
     },
+    "AI Tool Request": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI Tool Request"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 工具请求"
+          }
+        }
+      }
+    },
     "AI couldn’t refine this search.": {
       "localizations": {
         "en": {
@@ -1517,6 +1661,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "需要 API 密钥"
+          }
+        }
+      }
+    },
+    "API request failed. Make sure Ollama is running.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API request failed. Make sure Ollama is running."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 请求失败。请确认 Ollama 正在运行。"
           }
         }
       }
@@ -1969,6 +2129,23 @@
         }
       }
     },
+    "Add Search Engine…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Search Engine…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加搜索引擎…"
+          }
+        }
+      }
+    },
     "Add Server": {
       "localizations": {
         "en": {
@@ -2401,6 +2578,22 @@
         }
       }
     },
+    "All": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部"
+          }
+        }
+      }
+    },
     "All Boosts": {
       "localizations": {
         "en": {
@@ -2593,6 +2786,22 @@
         }
       }
     },
+    "Allow %@ to download multiple files?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow %@ to download multiple files?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允许 %@ 下载多个文件吗？"
+          }
+        }
+      }
+    },
     "Allow All Auto-Play": {
       "localizations": {
         "en": {
@@ -2605,6 +2814,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "允许所有自动播放"
+          }
+        }
+      }
+    },
+    "Allow All This Chat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow All This Chat"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在此对话中全部允许"
           }
         }
       }
@@ -2813,6 +3038,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apple Intelligence"
+          }
+        }
+      }
+    },
+    "Apple Intelligence can't answer questions about this content.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence can't answer questions about this content."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence 无法回答有关此内容的问题。"
           }
         }
       }
@@ -3329,6 +3570,22 @@
         }
       }
     },
+    "Blocker": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blocker"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拦截"
+          }
+        }
+      }
+    },
     "Blue": {
       "localizations": {
         "en": {
@@ -3565,6 +3822,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "按域名"
+          }
+        }
+      }
+    },
+    "CPU": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU"
           }
         }
       }
@@ -4001,6 +4274,38 @@
         }
       }
     },
+    "Choose": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择"
+          }
+        }
+      }
+    },
+    "Choose File": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose File"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择文件"
+          }
+        }
+      }
+    },
     "Choose Folder": {
       "localizations": {
         "en": {
@@ -4077,6 +4382,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "选择要导出的内容"
+          }
+        }
+      }
+    },
+    "Choose where to save the image": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose where to save the image"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择图像保存位置"
           }
         }
       }
@@ -5041,6 +5362,22 @@
         }
       }
     },
+    "Command path does not exist or is not executable": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Command path does not exist or is not executable"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "命令路径不存在或不可执行"
+          }
+        }
+      }
+    },
     "Communicate with cooperating native applications": {
       "localizations": {
         "en": {
@@ -5133,6 +5470,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "与 %@ 冲突"
+          }
+        }
+      }
+    },
+    "Connected": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已连接"
+          }
+        }
+      }
+    },
+    "Connecting…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecting…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在连接…"
           }
         }
       }
@@ -5361,6 +5730,22 @@
         }
       }
     },
+    "Cookies blocked": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cookies blocked"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已拦截 Cookie"
+          }
+        }
+      }
+    },
     "Cookies, caches and stored data for this site are removed, and you will be signed out.": {
       "localizations": {
         "en": {
@@ -5473,6 +5858,22 @@
         }
       }
     },
+    "Copy Image Address": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy Image Address"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拷贝图像地址"
+          }
+        }
+      }
+    },
     "Copy Link": {
       "localizations": {
         "en": {
@@ -5505,6 +5906,22 @@
         }
       }
     },
+    "Copy Page Address": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy Page Address"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拷贝页面地址"
+          }
+        }
+      }
+    },
     "Copy Page URL": {
       "localizations": {
         "en": {
@@ -5517,6 +5934,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "拷贝页面 URL"
+          }
+        }
+      }
+    },
+    "Copy Screenshot": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy Screenshot"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拷贝截图"
           }
         }
       }
@@ -5745,6 +6178,22 @@
         }
       }
     },
+    "Couldn't save the capture": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't save the capture"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法保存截图"
+          }
+        }
+      }
+    },
     "Couldn’t start Look It Up. Check Settings > AI.": {
       "localizations": {
         "en": {
@@ -5953,6 +6402,22 @@
         }
       }
     },
+    "Custom provider URL must use HTTPS for non-local connections: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom provider URL must use HTTPS for non-local connections: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自定义提供商 URL 用于非本地连接时必须使用 HTTPS：%@"
+          }
+        }
+      }
+    },
     "Customize your Nook experience": {
       "localizations": {
         "en": {
@@ -5981,6 +6446,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "切换噪点纹理"
+          }
+        }
+      }
+    },
+    "DOMContentLoaded": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DOMContentLoaded"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DOMContentLoaded"
           }
         }
       }
@@ -6225,6 +6706,22 @@
         }
       }
     },
+    "Deny": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deny"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拒绝"
+          }
+        }
+      }
+    },
     "Descending": {
       "localizations": {
         "en": {
@@ -6429,6 +6926,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "已停用"
+          }
+        }
+      }
+    },
+    "Disconnected": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnected"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已断开"
+          }
+        }
+      }
+    },
+    "Disconnected from MCP server": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnected from MCP server"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已与 MCP 服务器断开连接"
           }
         }
       }
@@ -6641,6 +7170,38 @@
         }
       }
     },
+    "Don't Allow": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Don't Allow"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不允许"
+          }
+        }
+      }
+    },
+    "Don't allow more dialogs from this page": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Don't allow more dialogs from this page"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不再允许此页面显示对话框"
+          }
+        }
+      }
+    },
     "Done": {
       "localizations": {
         "en": {
@@ -6765,6 +7326,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "拖动以添加收藏"
+          }
+        }
+      }
+    },
+    "Drawing after the %@ handlers took %@. A large DOM change or the layout it causes is the usual reason.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drawing after the %@ handlers took %@. A large DOM change or the layout it causes is the usual reason."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 %@ 处理程序之后绘制耗时 %@。常见原因是 DOM 发生了大幅变更或由此引发的布局。"
           }
         }
       }
@@ -6909,6 +7486,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "编辑主题颜色…"
+          }
+        }
+      }
+    },
+    "Element copied": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Element copied"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已拷贝元素"
           }
         }
       }
@@ -7185,6 +7778,54 @@
         }
       }
     },
+    "Error: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "错误：%@"
+          }
+        }
+      }
+    },
+    "Errors": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Errors"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "错误"
+          }
+        }
+      }
+    },
+    "Every measured number is good.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every measured number is good."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有测量数值均良好。"
+          }
+        }
+      }
+    },
     "Exa": {
       "localizations": {
         "en": {
@@ -7393,6 +8034,86 @@
         }
       }
     },
+    "Extension Installation Failed": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extension Installation Failed"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "扩展安装失败"
+          }
+        }
+      }
+    },
+    "Extension package contains a symbolic link (%@), which is not allowed": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extension package contains a symbolic link (%@), which is not allowed"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "扩展包包含符号链接（%@），这是不允许的"
+          }
+        }
+      }
+    },
+    "Extension package is a symbolic link": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extension package is a symbolic link"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "扩展包是符号链接"
+          }
+        }
+      }
+    },
+    "Extension storage could not be located": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extension storage could not be located"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到扩展存储位置"
+          }
+        }
+      }
+    },
+    "Extension storage could not be moved: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extension storage could not be moved: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法移动扩展存储：%@"
+          }
+        }
+      }
+    },
     "Extension unavailable": {
       "localizations": {
         "en": {
@@ -7441,6 +8162,22 @@
         }
       }
     },
+    "Extensions require iOS 18.5+ or macOS 15.5+": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extensions require iOS 18.5+ or macOS 15.5+"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "扩展需要 iOS 18.5+ 或 macOS 15.5+"
+          }
+        }
+      }
+    },
     "Facebook": {
       "localizations": {
         "en": {
@@ -7469,6 +8206,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "失败"
+          }
+        }
+      }
+    },
+    "Failed to convert CRX to ZIP format": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to convert CRX to ZIP format"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法将 CRX 转换为 ZIP 格式"
+          }
+        }
+      }
+    },
+    "Failed to extract ZIP file": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to extract ZIP file"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法解压 ZIP 文件"
+          }
+        }
+      }
+    },
+    "Failed to parse response": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to parse response"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法解析响应"
+          }
+        }
+      }
+    },
+    "Failed to send message": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to send message"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法发送消息"
           }
         }
       }
@@ -7837,6 +8638,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "指纹保护"
+          }
+        }
+      }
+    },
+    "First contentful paint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First contentful paint"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "首次内容绘制"
           }
         }
       }
@@ -8641,12 +9458,12 @@
         }
       }
     },
-    "Go to... (prefix key)": {
+    "Go to… (prefix key)": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Go to... (prefix key)"
+            "value": "Go to… (prefix key)"
           }
         },
         "zh-Hans": {
@@ -8765,6 +9582,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "分组"
+          }
+        }
+      }
+    },
+    "HTTP %lld: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HTTP %lld: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HTTP %lld：%@"
           }
         }
       }
@@ -9105,6 +9938,22 @@
         }
       }
     },
+    "Image Saved": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image Saved"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图像已保存"
+          }
+        }
+      }
+    },
     "Import": {
       "localizations": {
         "en": {
@@ -9265,12 +10114,12 @@
         }
       }
     },
-    "Importing data...": {
+    "Importing data…": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Importing data..."
+            "value": "Importing data…"
           }
         },
         "zh-Hans": {
@@ -9373,6 +10222,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "向网页注入脚本"
+          }
+        }
+      }
+    },
+    "Input delay": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Input delay"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入延迟"
           }
         }
       }
@@ -9521,6 +10386,54 @@
         }
       }
     },
+    "Installation Failed": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installation Failed"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安装失败"
+          }
+        }
+      }
+    },
+    "Installation cancelled": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installation cancelled"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安装已取消"
+          }
+        }
+      }
+    },
+    "Installation failed: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installation failed: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安装失败：%@"
+          }
+        }
+      }
+    },
     "Installed": {
       "localizations": {
         "en": {
@@ -9633,6 +10546,118 @@
         }
       }
     },
+    "Invalid CRX file format": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid CRX file format"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无效的 CRX 文件格式"
+          }
+        }
+      }
+    },
+    "Invalid JSON structure": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid JSON structure"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无效的 JSON 结构"
+          }
+        }
+      }
+    },
+    "Invalid URL": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid URL"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无效的 URL"
+          }
+        }
+      }
+    },
+    "Invalid extension identifier": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid extension identifier"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无效的扩展标识符"
+          }
+        }
+      }
+    },
+    "Invalid extension store URL or extension ID": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid extension store URL or extension ID"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无效的扩展商店 URL 或扩展 ID"
+          }
+        }
+      }
+    },
+    "Invalid manifest.json: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid manifest.json: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无效的 manifest.json：%@"
+          }
+        }
+      }
+    },
+    "Invalid or missing API key": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid or missing API key"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 密钥无效或缺失"
+          }
+        }
+      }
+    },
     "It can:": {
       "localizations": {
         "en": {
@@ -9677,6 +10702,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "它在 Nook 中的数据（例如登录状态和设置）将被删除。"
+          }
+        }
+      }
+    },
+    "JavaScript Alert": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JavaScript Alert"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JavaScript 提示"
+          }
+        }
+      }
+    },
+    "JavaScript Confirm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JavaScript Confirm"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JavaScript 确认"
+          }
+        }
+      }
+    },
+    "JavaScript Prompt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JavaScript Prompt"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JavaScript 输入"
           }
         }
       }
@@ -9805,6 +10878,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "缓存占用最大的域名：%@（%@）"
+          }
+        }
+      }
+    },
+    "Largest contentful paint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Largest contentful paint"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最大内容绘制"
           }
         }
       }
@@ -10193,12 +11282,12 @@
         }
       }
     },
-    "Loading cache data...": {
+    "Loading cache data…": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Loading cache data..."
+            "value": "Loading cache data…"
           }
         },
         "zh-Hans": {
@@ -10209,12 +11298,12 @@
         }
       }
     },
-    "Loading cookies...": {
+    "Loading cookies…": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Loading cookies..."
+            "value": "Loading cookies…"
           }
         },
         "zh-Hans": {
@@ -10225,12 +11314,12 @@
         }
       }
     },
-    "Loading history...": {
+    "Loading history…": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Loading history..."
+            "value": "Loading history…"
           }
         },
         "zh-Hans": {
@@ -10241,12 +11330,12 @@
         }
       }
     },
-    "Loading models...": {
+    "Loading models…": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Loading models..."
+            "value": "Loading models…"
           }
         },
         "zh-Hans": {
@@ -10257,12 +11346,12 @@
         }
       }
     },
-    "Loading more...": {
+    "Loading more…": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Loading more..."
+            "value": "Loading more…"
           }
         },
         "zh-Hans": {
@@ -10333,6 +11422,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "位置"
+          }
+        }
+      }
+    },
+    "Logs": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Logs"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日志"
           }
         }
       }
@@ -10429,6 +11534,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "MCP 服务器"
+          }
+        }
+      }
+    },
+    "MCP request timed out": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MCP request timed out"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MCP 请求超时"
+          }
+        }
+      }
+    },
+    "MCP server error: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MCP server error: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MCP 服务器错误：%@"
+          }
+        }
+      }
+    },
+    "MV3 service worker not found: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MV3 service worker not found: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到 MV3 Service Worker：%@"
+          }
+        }
+      }
+    },
+    "Made HTTPS": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Made HTTPS"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已升级为 HTTPS"
           }
         }
       }
@@ -10769,6 +11938,22 @@
         }
       }
     },
+    "Message exceeds maximum allowed size": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message exceeds maximum allowed size"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "消息超过允许的最大大小"
+          }
+        }
+      }
+    },
     "Messages": {
       "localizations": {
         "en": {
@@ -10845,6 +12030,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "迷你窗口"
+          }
+        }
+      }
+    },
+    "Missing manifest_version": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missing manifest_version"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缺少 manifest_version"
+          }
+        }
+      }
+    },
+    "Missing name": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missing name"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缺少名称"
+          }
+        }
+      }
+    },
+    "Missing version": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missing version"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缺少版本"
           }
         }
       }
@@ -11245,6 +12478,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "嵌套显示从链接打开的标签页"
+          }
+        }
+      }
+    },
+    "Network": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Network"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "网络"
+          }
+        }
+      }
+    },
+    "Network error: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Network error: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "网络错误：%@"
           }
         }
       }
@@ -11937,6 +13202,22 @@
         }
       }
     },
+    "No Safari Web Extension found in app bundle. Check Contents/PlugIns/ for .appex with manifest.json": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Safari Web Extension found in app bundle. Check Contents/PlugIns/ for .appex with manifest.json"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在应用包中未找到 Safari Web 扩展。请检查 Contents/PlugIns/ 中是否有包含 manifest.json 的 .appex"
+          }
+        }
+      }
+    },
     "No Space Available": {
       "localizations": {
         "en": {
@@ -12093,6 +13374,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "暂无交互记录。"
+          }
+        }
+      }
+    },
+    "No manifest.json found in .appex bundle at Contents/Resources": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No manifest.json found in .appex bundle at Contents/Resources"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ".appex 包的 Contents/Resources 中未找到 manifest.json"
           }
         }
       }
@@ -12353,6 +13650,22 @@
         }
       }
     },
+    "Nook cannot confirm that this is really %@. Someone on your network could be answering in its place. Continue only if you expect this device to use a self-signed certificate.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nook cannot confirm that this is really %@. Someone on your network could be answering in its place. Continue only if you expect this device to use a self-signed certificate."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nook 无法确认这确实是 %@。你网络中的其他人可能会冒充它应答。仅当你预期此设备使用自签名证书时才继续。"
+          }
+        }
+      }
+    },
     "Nook couldn't find %@. Check the address for typos.": {
       "localizations": {
         "en": {
@@ -12433,6 +13746,22 @@
         }
       }
     },
+    "Nook is running without saving tab changes because %@. The files are in %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nook is running without saving tab changes because %@. The files are in %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "由于%@，Nook 当前运行不会保存标签页更改。文件位于 %@。"
+          }
+        }
+      }
+    },
     "Normal Text": {
       "localizations": {
         "en": {
@@ -12481,6 +13810,22 @@
         }
       }
     },
+    "Not a valid CRX file": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not a valid CRX file"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不是有效的 CRX 文件"
+          }
+        }
+      }
+    },
     "Not a valid Safari export folder.": {
       "localizations": {
         "en": {
@@ -12509,6 +13854,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "此页面未拦截：已登录或已临时关闭。"
+          }
+        }
+      }
+    },
+    "Not connected to MCP server": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not connected to MCP server"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未连接到 MCP 服务器"
           }
         }
       }
@@ -12561,6 +13922,54 @@
         }
       }
     },
+    "Nothing came back for this.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing came back for this."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有返回任何结果。"
+          }
+        }
+      }
+    },
+    "Nothing drew until %@, much of it waiting on the first byte.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing drew until %@, much of it waiting on the first byte."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直到 %@ 才开始绘制，其中大部分时间在等待首字节。"
+          }
+        }
+      }
+    },
+    "Nothing drew until %@. Stylesheets, scripts or web fonts in the head usually hold the first paint.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing drew until %@. Stylesheets, scripts or web fonts in the head usually hold the first paint."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直到 %@ 才开始绘制。head 中的样式表、脚本或网页字体通常会延迟首次绘制。"
+          }
+        }
+      }
+    },
     "Nothing found in tabs or history.": {
       "localizations": {
         "en": {
@@ -12589,6 +13998,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "没有新内容可导入"
+          }
+        }
+      }
+    },
+    "Nothing to migrate to %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing to migrate to %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有可迁移到 %@ 的内容"
           }
         }
       }
@@ -12785,6 +14210,38 @@
         }
       }
     },
+    "On-Device": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On-Device"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本机模型"
+          }
+        }
+      }
+    },
+    "On-device chat requires macOS 26 or later and Apple Intelligence": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On-device chat requires macOS 26 or later and Apple Intelligence"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本机聊天需要 macOS 26 或更高版本以及 Apple Intelligence"
+          }
+        }
+      }
+    },
     "Only your last open tab is loaded. Other tabs load when selected.": {
       "localizations": {
         "en": {
@@ -12945,6 +14402,70 @@
         }
       }
     },
+    "Open Image in New Tab": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Image in New Tab"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在新标签页中打开图像"
+          }
+        }
+      }
+    },
+    "Open Link in New Tab": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Link in New Tab"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在新标签页中打开链接"
+          }
+        }
+      }
+    },
+    "Open Link in New Window": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Link in New Window"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在新窗口中打开链接"
+          }
+        }
+      }
+    },
+    "Open Link in Split View": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Link in Split View"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在分屏视图中打开链接"
+          }
+        }
+      }
+    },
     "Open Popup Console": {
       "localizations": {
         "en": {
@@ -13021,6 +14542,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "打开讨论串"
+          }
+        }
+      }
+    },
+    "Open Web Inspector": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Web Inspector"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开 Web 检查器"
           }
         }
       }
@@ -13165,6 +14702,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "无论链接来自其他应用还是 Nook 中的页面，都将匹配的网站打开到所选空间中。"
+          }
+        }
+      }
+    },
+    "Open on %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open on %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 %@ 上打开"
+          }
+        }
+      }
+    },
+    "Open this link in %@?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open this link in %@?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要在 %@ 中打开此链接吗？"
+          }
+        }
+      }
+    },
+    "Open this link in another app?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open this link in another app?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要在其他应用中打开此链接吗？"
           }
         }
       }
@@ -13425,6 +15010,22 @@
         }
       }
     },
+    "Pages Read": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pages Read"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已读页面"
+          }
+        }
+      }
+    },
     "Paid promotion, paid referral, or direct advertisement": {
       "localizations": {
         "en": {
@@ -13569,6 +15170,22 @@
         }
       }
     },
+    "Perf": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perf"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "性能"
+          }
+        }
+      }
+    },
     "Performance": {
       "localizations": {
         "en": {
@@ -13581,6 +15198,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "性能"
+          }
+        }
+      }
+    },
+    "Permission denied": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permission denied"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "权限被拒绝"
           }
         }
       }
@@ -13661,6 +15294,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "个人数据"
+          }
+        }
+      }
+    },
+    "Pick %@ for Me": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick %@ for Me"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "为我选择 %@"
           }
         }
       }
@@ -13949,6 +15598,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "省电"
+          }
+        }
+      }
+    },
+    "Presentation delay": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Presentation delay"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "呈现延迟"
           }
         }
       }
@@ -14289,6 +15954,22 @@
         }
       }
     },
+    "Private - Nook": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private - Nook"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无痕浏览 - Nook"
+          }
+        }
+      }
+    },
     "Process": {
       "localizations": {
         "en": {
@@ -14301,6 +15982,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "进程"
+          }
+        }
+      }
+    },
+    "Process is not running": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Process is not running"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "进程未运行"
+          }
+        }
+      }
+    },
+    "Processing": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Processing"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "处理"
           }
         }
       }
@@ -14561,6 +16274,38 @@
         }
       }
     },
+    "Rapid-MLX (Local)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rapid-MLX (Local)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rapid-MLX（本地）"
+          }
+        }
+      }
+    },
+    "Rate limit exceeded. Please try again later.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rate limit exceeded. Please try again later."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请求过于频繁，请稍后重试。"
+          }
+        }
+      }
+    },
     "Read and change all your data on all websites": {
       "localizations": {
         "en": {
@@ -14705,6 +16450,38 @@
         }
       }
     },
+    "Redirect skipped": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redirect skipped"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已跳过重定向"
+          }
+        }
+      }
+    },
+    "Redirected": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redirected"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已重定向"
+          }
+        }
+      }
+    },
     "Redo": {
       "localizations": {
         "en": {
@@ -14797,6 +16574,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "重新加载"
+          }
+        }
+      }
+    },
+    "Reload Extension Popup": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reload Extension Popup"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新加载扩展弹出窗口"
           }
         }
       }
@@ -15233,6 +17026,38 @@
         }
       }
     },
+    "Request Body": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Request Body"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请求体"
+          }
+        }
+      }
+    },
+    "Request Headers": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Request Headers"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请求标头"
+          }
+        }
+      }
+    },
     "Reset": {
       "localizations": {
         "en": {
@@ -15373,6 +17198,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "恢复网站原本外观"
+          }
+        }
+      }
+    },
+    "Response Body": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Response Body"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "响应体"
+          }
+        }
+      }
+    },
+    "Response Headers": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Response Headers"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "响应标头"
           }
         }
       }
@@ -15745,6 +17602,86 @@
         }
       }
     },
+    "Save Failed": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save Failed"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存失败"
+          }
+        }
+      }
+    },
+    "Save Image": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save Image"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存储图像"
+          }
+        }
+      }
+    },
+    "Save Image As…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save Image As…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图像另存为…"
+          }
+        }
+      }
+    },
+    "Save Image to Downloads": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save Image to Downloads"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将图像保存到“下载”"
+          }
+        }
+      }
+    },
+    "Save Link As…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save Link As…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "链接另存为…"
+          }
+        }
+      }
+    },
     "Save PDF": {
       "localizations": {
         "en": {
@@ -15789,6 +17726,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "将 zip 文件保存到 Mac 上的任意位置"
+          }
+        }
+      }
+    },
+    "Saved to %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved to %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存到 %@"
+          }
+        }
+      }
+    },
+    "Saved to Downloads": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved to Downloads"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存到“下载”"
           }
         }
       }
@@ -15857,6 +17826,22 @@
         }
       }
     },
+    "Screenshot copied": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshot copied"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已拷贝截图"
+          }
+        }
+      }
+    },
     "Script": {
       "localizations": {
         "en": {
@@ -15869,6 +17854,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "脚本"
+          }
+        }
+      }
+    },
+    "Scriptlets: ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scriptlets: "
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "脚本片段："
           }
         }
       }
@@ -15985,12 +17986,12 @@
         }
       }
     },
-    "Search cache...": {
+    "Search cache…": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search cache..."
+            "value": "Search cache…"
           }
         },
         "zh-Hans": {
@@ -16001,12 +18002,12 @@
         }
       }
     },
-    "Search cookies...": {
+    "Search cookies…": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search cookies..."
+            "value": "Search cookies…"
           }
         },
         "zh-Hans": {
@@ -16097,12 +18098,12 @@
         }
       }
     },
-    "Search models...": {
+    "Search models…": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search models..."
+            "value": "Search models…"
           }
         },
         "zh-Hans": {
@@ -16189,6 +18190,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "搜索快捷键…"
+          }
+        }
+      }
+    },
+    "Search the Web Instead": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search the Web Instead"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "改为搜索网页"
           }
         }
       }
@@ -16381,6 +18398,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "选择空间"
+          }
+        }
+      }
+    },
+    "Select an extension folder, ZIP, XPI or CRX file, or Safari extension (.app/.appex)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select an extension folder, ZIP, XPI or CRX file, or Safari extension (.app/.appex)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择扩展文件夹、ZIP、XPI 或 CRX 文件，或 Safari 扩展（.app/.appex）"
           }
         }
       }
@@ -17249,6 +19282,22 @@
         }
       }
     },
+    "Skipped": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skipped"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已跳过"
+          }
+        }
+      }
+    },
     "Small": {
       "localizations": {
         "en": {
@@ -17277,6 +19326,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "社交"
+          }
+        }
+      }
+    },
+    "Sorry, I encountered an error: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorry, I encountered an error: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "抱歉，我遇到了一个错误：%@"
           }
         }
       }
@@ -18161,6 +20226,22 @@
         }
       }
     },
+    "Tabs could not be loaded": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabs could not be loaded"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法加载标签页"
+          }
+        }
+      }
+    },
     "Tabs you close show up here for 30 days.": {
       "localizations": {
         "en": {
@@ -18289,6 +20370,118 @@
         }
       }
     },
+    "The %@ handlers on %@ ran for %@. Move work out of the handler, or yield before the slow part.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The %@ handlers on %@ ran for %@. Move work out of the handler, or yield before the slow part."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 处理程序在 %@ 上运行了 %@。请将工作移出处理程序，或在耗时部分之前让出执行权。"
+          }
+        }
+      }
+    },
+    "The AI wants to call '%@' on the MCP server '%@' with the parameters below.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The AI wants to call '%@' on the MCP server '%@' with the parameters below."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 想要调用“%@”（MCP 服务器：“%@”），参数如下。"
+          }
+        }
+      }
+    },
+    "The AI wants to execute '%@' on %@ with the parameters below.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The AI wants to execute '%@' on %@ with the parameters below."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 想要执行“%@”（位于 %@），参数如下。"
+          }
+        }
+      }
+    },
+    "The Agent space's tab has no page": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Agent space's tab has no page"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "智能体空间的标签页没有页面"
+          }
+        }
+      }
+    },
+    "The certificate for %@ cannot be verified": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The certificate for %@ cannot be verified"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法验证 %@ 的证书"
+          }
+        }
+      }
+    },
+    "The certificate has CHANGED since it was last accepted. A reset or replaced device does that, and so does someone intercepting the connection.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The certificate has CHANGED since it was last accepted. A reset or replaced device does that, and so does someone intercepting the connection."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该证书自上次接受后已发生变更。设备重置或更换可能导致这种情况，有人拦截连接也会。"
+          }
+        }
+      }
+    },
+    "The extension store did not return the extension": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The extension store did not return the extension"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "扩展商店未返回该扩展"
+          }
+        }
+      }
+    },
     "The file could not be read.": {
       "localizations": {
         "en": {
@@ -18337,6 +20530,38 @@
         }
       }
     },
+    "The largest element, %@, drew at %@. It is waiting on fonts, stylesheets or the script that renders it.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The largest element, %@, drew at %@. It is waiting on fonts, stylesheets or the script that renders it."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最大元素 %@ 在 %@ 时绘制。它在等待字体、样式表或渲染它的脚本。"
+          }
+        }
+      }
+    },
+    "The largest element, an image (%@), drew at %@. Preload it or give it fetchpriority=\"high\", and serve it smaller.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The largest element, an image (%@), drew at %@. Preload it or give it fetchpriority=\"high\", and serve it smaller."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最大元素（图像，%@）在 %@ 时绘制。请预加载它或为其设置 fetchpriority=\"high\"，并缩小提供尺寸。"
+          }
+        }
+      }
+    },
     "The most important point of the video": {
       "localizations": {
         "en": {
@@ -18369,6 +20594,38 @@
         }
       }
     },
+    "The on-device model doesn't support this page's language.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The on-device model doesn't support this page's language."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本机模型不支持此页面的语言。"
+          }
+        }
+      }
+    },
+    "The page is downloading another file you didn't click.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The page is downloading another file you didn't click."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此页面正在下载另一个你未点击的文件。"
+          }
+        }
+      }
+    },
     "The page this tab opens after you close it or reset it.": {
       "localizations": {
         "en": {
@@ -18381,6 +20638,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "关闭或重置此标签页后将打开的页面。"
+          }
+        }
+      }
+    },
+    "The page was busy with other work for %@ before the %@ handlers ran. Break up long tasks on the main thread.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The page was busy with other work for %@ before the %@ handlers ran. Break up long tasks on the main thread."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "页面忙于其他工作达 %1$@，之后才运行 %2$@ 处理程序。请拆分主线程上的长任务。"
           }
         }
       }
@@ -18429,6 +20702,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "服务器 %@ 正在请求凭据。"
+          }
+        }
+      }
+    },
+    "The server took %@ to start answering. Look at server time, redirects, and cache or CDN misses.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server took %@ to start answering. Look at server time, redirects, and cache or CDN misses."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器用了 %@ 才开始响应。请检查服务器处理时间、重定向以及缓存或 CDN 未命中。"
           }
         }
       }
@@ -18657,6 +20946,22 @@
         }
       }
     },
+    "This page is too long for the on-device model.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This page is too long for the on-device model."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此页面对本机模型来说过长。"
+          }
+        }
+      }
+    },
     "This page wandered off": {
       "localizations": {
         "en": {
@@ -18685,6 +20990,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "这个书架是空的"
+          }
+        }
+      }
+    },
+    "This site would not load in the background.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This site would not load in the background."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此网站无法在后台加载。"
           }
         }
       }
@@ -18733,6 +21054,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "整理下载"
+          }
+        }
+      }
+    },
+    "Time to first byte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time to first byte"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "首字节时间"
+          }
+        }
+      }
+    },
+    "To open the Web Inspector:\n\n1. Right-click on the page and select 'Inspect Element'\n\nOr enable the Develop menu in Safari Settings → Advanced, then use Develop → [Your App]": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To open the Web Inspector:\n\n1. Right-click on the page and select 'Inspect Element'\n\nOr enable the Develop menu in Safari Settings → Advanced, then use Develop → [Your App]"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要打开 Web 检查器：\n\n1. 右键点击页面并选择“检查元素”\n\n或在 Safari 设置的“高级”中启用“开发”菜单，然后使用“开发” → [你的应用]"
           }
         }
       }
@@ -19025,6 +21378,22 @@
         }
       }
     },
+    "Tracking removed": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tracking removed"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已移除跟踪参数"
+          }
+        }
+      }
+    },
     "Transition to zNook": {
       "localizations": {
         "en": {
@@ -19101,6 +21470,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "半透明空间主题"
+          }
+        }
+      }
+    },
+    "Transport not connected": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transport not connected"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "传输未连接"
           }
         }
       }
@@ -19329,6 +21714,22 @@
         }
       }
     },
+    "Unknown Extension": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown Extension"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知扩展"
+          }
+        }
+      }
+    },
     "Unload": {
       "localizations": {
         "en": {
@@ -19473,6 +21874,22 @@
         }
       }
     },
+    "Unsupported bundle format: .%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unsupported bundle format: .%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不支持的包格式：.%@"
+          }
+        }
+      }
+    },
     "Untitled": {
       "localizations": {
         "en": {
@@ -19521,12 +21938,12 @@
         }
       }
     },
-    "Updating filter lists...": {
+    "Updating filter lists…": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Updating filter lists..."
+            "value": "Updating filter lists…"
           }
         },
         "zh-Hans": {
@@ -19809,6 +22226,22 @@
         }
       }
     },
+    "View Page Source": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View Page Source"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看页面源代码"
+          }
+        }
+      }
+    },
     "Violet": {
       "localizations": {
         "en": {
@@ -19901,6 +22334,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "退出 Nook 前提醒"
+          }
+        }
+      }
+    },
+    "Warnings": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warnings"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "警告"
           }
         }
       }
@@ -20061,6 +22510,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "欢迎使用"
+          }
+        }
+      }
+    },
+    "What Each Page Says": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What Each Page Says"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "各页面内容"
           }
         }
       }
@@ -20461,6 +22926,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "缩放到 100%"
+          }
+        }
+      }
+    },
+    "a text block": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a text block"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文本块"
           }
         }
       }

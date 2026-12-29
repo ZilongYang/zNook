@@ -325,12 +325,12 @@ enum MCPTransportError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .notConnected: return "Transport not connected"
-        case .invalidURL: return "Invalid URL"
-        case .sendFailed: return "Failed to send message"
-        case .processNotRunning: return "Process is not running"
-        case .invalidCommandPath: return "Command path does not exist or is not executable"
-        case .messageTooLarge: return "Message exceeds maximum allowed size"
+        case .notConnected: return String(localized: "Transport not connected")
+        case .invalidURL: return String(localized: "Invalid URL")
+        case .sendFailed: return String(localized: "Failed to send message")
+        case .processNotRunning: return String(localized: "Process is not running")
+        case .invalidCommandPath: return String(localized: "Command path does not exist or is not executable")
+        case .messageTooLarge: return String(localized: "Message exceeds maximum allowed size")
         }
     }
 }

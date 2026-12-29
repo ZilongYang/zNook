@@ -17,9 +17,9 @@ extension TabsController {
         let show = { @MainActor in
             let alert = NSAlert()
             alert.alertStyle = .warning
-            alert.messageText = "Tabs could not be loaded"
-            alert.informativeText = "Nook is running without saving tab changes because \(reason). The files are in \(directory.path)."
-            alert.addButton(withTitle: "OK")
+            alert.messageText = String(localized: "Tabs could not be loaded")
+            alert.informativeText = String(localized: "Nook is running without saving tab changes because \(reason). The files are in \(directory.path).")
+            alert.addButton(withTitle: String(localized: "OK"))
             alert.runModal()
         }
         if NSRunningApplication.current.isFinishedLaunching {

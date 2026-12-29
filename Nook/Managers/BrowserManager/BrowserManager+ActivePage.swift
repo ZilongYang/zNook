@@ -190,10 +190,10 @@ extension BrowserManager {
 
     private func showWebInspectorAlert() {
         let alert = NSAlert()
-        alert.messageText = "Open Web Inspector"
-        alert.informativeText = "To open the Web Inspector:\n\n1. Right-click on the page and select 'Inspect Element'\n\nOr enable the Develop menu in Safari Settings → Advanced, then use Develop → [Your App]"
+        alert.messageText = String(localized: "Open Web Inspector")
+        alert.informativeText = String(localized: "To open the Web Inspector:\n\n1. Right-click on the page and select 'Inspect Element'\n\nOr enable the Develop menu in Safari Settings → Advanced, then use Develop → [Your App]")
         alert.alertStyle = .informational
-        alert.addButton(withTitle: "OK")
+        alert.addButton(withTitle: String(localized: "OK"))
         alert.runModal()
     }
 

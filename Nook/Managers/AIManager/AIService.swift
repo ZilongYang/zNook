@@ -275,7 +275,7 @@ class AIService {
             currentToolName = nil
             let errorMessage = ChatMessage(
                 role: .assistant,
-                content: "Sorry, I encountered an error: \(error.localizedDescription)",
+                content: String(localized: "Sorry, I encountered an error: \(error.localizedDescription)"),
                 timestamp: Date()
             )
             messages.append(errorMessage)
@@ -457,16 +457,16 @@ class AIService {
     /// Shows an NSAlert asking the user to approve a mutating browser tool or MCP tool call.
     private func requestToolApproval(toolName: String, args: [String: Any], mcpServerId: String? = nil, offerAllowAll: Bool = true) async -> ToolApprovalResult {
         let alert = NSAlert()
-        alert.messageText = "AI Tool Request"
+        alert.messageText = String(localized: "AI Tool Request")
         if let mcpServerId {
-            alert.informativeText = "The AI wants to call '\(toolName)' on the MCP server '\(mcpServerId)' with the parameters below."
+            alert.informativeText = String(localized: "The AI wants to call '\(toolName)' on the MCP server '\(mcpServerId)' with the parameters below.")
         } else {
             var host = "the current tab"
             if let windowState = browserToolExecutor?.windowState,
                let pageHost = browserManager?.tabs.selectedSession(in: windowState)?.url.host {
                 host = pageHost
             }
-            alert.informativeText = "The AI wants to execute '\(toolName)' on \(host) with the parameters below."
+            alert.informativeText = String(localized: "The AI wants to execute '\(toolName)' on \(host) with the parameters below.")
         }
         alert.alertStyle = .warning
 
@@ -484,10 +484,10 @@ class AIService {
 
         // Deny goes first: NSAlert makes the first button the Return-key default, and the
         // dialog can appear while the user is typing in the chat field. Allow gets no key.
-        alert.addButton(withTitle: "Deny")
-        alert.addButton(withTitle: "Allow")
+        alert.addButton(withTitle: String(localized: "Deny"))
+        alert.addButton(withTitle: String(localized: "Allow"))
         if offerAllowAll {
-            alert.addButton(withTitle: "Allow All This Chat")
+            alert.addButton(withTitle: String(localized: "Allow All This Chat"))
         }
 
         let response = alert.runModal()

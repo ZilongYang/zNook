@@ -203,11 +203,11 @@ struct PortraitCaptureView: View {
         guard let captured, let tiff = captured.tiffRepresentation,
               let png = NSBitmapImageRep(data: tiff)?.representation(using: .png, properties: [:]) else { return }
         let title = session.title.trimmingCharacters(in: .whitespacesAndNewlines)
-        let name = title.isEmpty ? (session.url.host ?? "Capture") : title
+        let name = title.isEmpty ? (session.url.host ?? String(localized: "Capture")) : title
         let saved = browserManager.downloadManager.saveCompletedFile(
             png, suggestedFilename: name + ".png", originalURL: session.url, from: NSApp.keyWindow,
             origin: DownloadOrigin(session: session))
-        browserManager.showWindowToast(saved == nil ? "Couldn't save the capture" : "Saved to Downloads", in: windowState)
+        browserManager.showWindowToast(saved == nil ? String(localized: "Couldn't save the capture") : String(localized: "Saved to Downloads"), in: windowState)
         if saved != nil { close() }
     }
 

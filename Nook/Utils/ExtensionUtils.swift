@@ -34,20 +34,20 @@ struct ExtensionUtils {
     static func validateManifest(at url: URL) throws -> [String: Any] {
         let data = try Data(contentsOf: url)
         guard let manifest = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
-            throw ExtensionError.invalidManifest("Invalid JSON structure")
+            throw ExtensionError.invalidManifest(String(localized: "Invalid JSON structure"))
         }
         
         // Basic manifest validation
         guard let _ = manifest["manifest_version"] as? Int else {
-            throw ExtensionError.invalidManifest("Missing manifest_version")
+            throw ExtensionError.invalidManifest(String(localized: "Missing manifest_version"))
         }
         
         guard let _ = manifest["name"] as? String else {
-            throw ExtensionError.invalidManifest("Missing name")
+            throw ExtensionError.invalidManifest(String(localized: "Missing name"))
         }
         
         guard let _ = manifest["version"] as? String else {
-            throw ExtensionError.invalidManifest("Missing version")
+            throw ExtensionError.invalidManifest(String(localized: "Missing version"))
         }
         
         return manifest
@@ -70,15 +70,15 @@ enum ExtensionError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .unsupportedOS:
-            return "Extensions require iOS 18.5+ or macOS 15.5+"
+            return String(localized: "Extensions require iOS 18.5+ or macOS 15.5+")
         case .invalidManifest(let reason):
-            return "Invalid manifest.json: \(reason)"
+            return String(localized: "Invalid manifest.json: \(reason)")
         case .installationFailed(let reason):
-            return "Installation failed: \(reason)"
+            return String(localized: "Installation failed: \(reason)")
         case .permissionDenied:
-            return "Permission denied"
+            return String(localized: "Permission denied")
         case .cancelled:
-            return "Installation cancelled"
+            return String(localized: "Installation cancelled")
         }
     }
 }

@@ -143,7 +143,7 @@ extension ExtensionManager {
     /// its new address. Returns how to undo both.
     func takeStorage(ofLegacyCopy legacyID: String, for newID: String) async throws -> () async -> Void {
         guard let root = storageRoot, let legacy = fetchEntity(id: legacyID) else {
-            throw ExtensionError.installationFailed("Extension storage could not be located")
+            throw ExtensionError.installationFailed(String(localized: "Extension storage could not be located"))
         }
         let from = root.appendingPathComponent(legacyID), to = root.appendingPathComponent(newID)
         let package = URL(fileURLWithPath: legacy.packagePath), wasLoaded = extensionContexts[legacyID] != nil
@@ -170,7 +170,7 @@ extension ExtensionManager {
             try fm.moveItem(at: from, to: to)
         } catch {
             await reload()
-            throw ExtensionError.installationFailed("Extension storage could not be moved: \(error.localizedDescription)")
+            throw ExtensionError.installationFailed(String(localized: "Extension storage could not be moved: \(error.localizedDescription)"))
         }
         return {
             try? fm.moveItem(at: to, to: from)

@@ -28,7 +28,7 @@ struct StageFooter: View {
 
     var primaryText: String {
         if isLoading {
-            return String(localized: "Importing data...")
+            return String(localized: "Importing data…")
         } else if currentStage == totalStages - 1 {
             return String(localized: "Start browsing")
         } else {

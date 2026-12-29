@@ -158,13 +158,13 @@ final class AuthenticationManager: NSObject {
 
         let alert = NSAlert()
         alert.alertStyle = .warning
-        alert.messageText = "The certificate for \(key) cannot be verified"
+        alert.messageText = String(localized: "The certificate for \(key) cannot be verified")
         alert.informativeText = known == nil
-            ? "Nook cannot confirm that this is really \(space.host). Someone on your network could be answering in its place. Continue only if you expect this device to use a self-signed certificate."
-            : "The certificate has CHANGED since it was last accepted. A reset or replaced device does that, and so does someone intercepting the connection."
+            ? String(localized: "Nook cannot confirm that this is really \(space.host). Someone on your network could be answering in its place. Continue only if you expect this device to use a self-signed certificate.")
+            : String(localized: "The certificate has CHANGED since it was last accepted. A reset or replaced device does that, and so does someone intercepting the connection.")
         // Cancel first, so Return takes the safe choice.
-        alert.addButton(withTitle: "Cancel")
-        alert.addButton(withTitle: "Continue")
+        alert.addButton(withTitle: String(localized: "Cancel"))
+        alert.addButton(withTitle: String(localized: "Continue"))
 
         let finish: (NSApplication.ModalResponse) -> Void = { [weak self] response in
             guard let self else { return completion(false) }

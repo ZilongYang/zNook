@@ -33,7 +33,7 @@ extension BrowserManager {
         let markdown = DevHandoff.markdown(element: element, errors: context.errors,
                                            failed: context.failed, imagePath: imagePath)
         handOff(DevPick(markdown: markdown, imagePath: imagePath), from: session)
-        showDevToast("Element copied")
+        showDevToast(String(localized: "Element copied"))
     }
 
     /// Clipboard, DevMCP `selection`, and the Agent tab's compose box.

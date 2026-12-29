@@ -84,11 +84,11 @@ struct DevPanelColumn: View {
 private extension DevPanelTab {
     var title: String {
         switch self {
-        case .agent: return "Agent"
-        case .console: return "Console"
-        case .network: return "Network"
-        case .blocker: return "Blocker"
-        case .perf: return "Perf"
+        case .agent: return String(localized: "Agent")
+        case .console: return String(localized: "Console")
+        case .network: return String(localized: "Network")
+        case .blocker: return String(localized: "Blocker")
+        case .perf: return String(localized: "Perf")
         }
     }
 }

@@ -198,7 +198,7 @@ extension WebsiteShortcutProfile {
                 .init(key: "p", modifiers: [.command, .shift], description: String(localized: "Command Palette (VS Code in Codespaces)")),
                 .init(key: "/", modifiers: [], description: String(localized: "Focus Search")),
                 .init(key: "s", modifiers: [], description: String(localized: "Focus Search")),
-                .init(key: "g", modifiers: [], description: String(localized: "Go to... (prefix key)")),
+                .init(key: "g", modifiers: [], description: String(localized: "Go to… (prefix key)")),
                 .init(key: "?", modifiers: [.shift], description: String(localized: "Show Keyboard Shortcuts")),
             ],
             icon: "chevron.left.forwardslash.chevron.right"

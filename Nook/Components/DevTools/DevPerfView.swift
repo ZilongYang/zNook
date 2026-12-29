@@ -22,28 +22,28 @@ struct DevPerfView: View {
         if let capture, let session {
             List {
                 Section("Load") {
-                    metric("Time to first byte", capture.perf.ttfb)
-                    metric("First contentful paint", capture.perf.fcp)
-                    metric("Largest contentful paint", capture.perf.lcp, target: capture.perf.lcpTarget,
+                    metric(String(localized: "Time to first byte"), capture.perf.ttfb)
+                    metric(String(localized: "First contentful paint"), capture.perf.fcp)
+                    metric(String(localized: "Largest contentful paint"), capture.perf.lcp, target: capture.perf.lcpTarget,
                            path: capture.perf.lcpPath, session: session)
-                    metric("DOMContentLoaded", capture.perf.domContentLoaded)
-                    metric("Load", capture.perf.load)
+                    metric(String(localized: "DOMContentLoaded"), capture.perf.domContentLoaded)
+                    metric(String(localized: "Load"), capture.perf.load)
                 }
                 Section("Interaction to Next Paint") {
                     if let worst = capture.perf.inp {
-                        metric("\(worst.name) (\(capture.perf.interactionCount) interactions)", worst.duration,
+                        metric(String(localized: "\(worst.name) (\(capture.perf.interactionCount) interactions)"), worst.duration,
                                target: worst.target, path: worst.path, session: session)
-                        metric("Input delay", worst.inputDelay)
-                        metric("Processing", worst.processing)
-                        metric("Presentation delay", worst.presentationDelay)
+                        metric(String(localized: "Input delay"), worst.inputDelay)
+                        metric(String(localized: "Processing"), worst.processing)
+                        metric(String(localized: "Presentation delay"), worst.presentationDelay)
                     } else {
                         Text("No interactions yet.").font(NookDesign.Font.caption).foregroundStyle(.secondary)
                     }
                 }
                 Section("Process") {
                     if let process {
-                        row("Memory", Self.megabytes(process.footprint))
-                        row("CPU", process.cpuPercent.map { String(format: "%.0f%%", $0) } ?? "…")
+                        row(String(localized: "Memory"), Self.megabytes(process.footprint))
+                        row(String(localized: "CPU"), process.cpuPercent.map { String(format: "%.0f%%", $0) } ?? "…")
                     } else {
                         Text("Not running.").font(NookDesign.Font.caption).foregroundStyle(.secondary)
                     }
@@ -78,7 +78,7 @@ struct DevPerfView: View {
                 Button("Show", systemImage: "scope") { session.devHighlight(path) }
                     .nookIconButtons()
             }
-            Text(value.map { "\(Int($0.rounded())) ms" } ?? "–")
+            Text(value.map { String(localized: "\(Int($0.rounded())) ms") } ?? "–")
                 .font(NookDesign.Font.secondary.monospacedDigit())
                 .foregroundStyle(.secondary)
         }

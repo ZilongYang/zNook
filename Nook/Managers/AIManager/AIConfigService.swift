@@ -191,7 +191,7 @@ class AIConfigService {
     }
 
     static let rapidMLX = AIProviderConfig(
-        id: "rapid-mlx", displayName: "Rapid-MLX (Local)", providerType: .openAICompatible, baseURL: "http://localhost:8000/v1")
+        id: "rapid-mlx", displayName: String(localized: "Rapid-MLX (Local)"), providerType: .openAICompatible, baseURL: "http://localhost:8000/v1")
 
     /// Known servers the Add Provider menu offers, less the ones already added.
     var addableProviders: [AIProviderConfig] {
@@ -387,7 +387,7 @@ class AIConfigService {
         )
         let ollamaProvider = AIProviderConfig(
             id: "ollama",
-            displayName: "Ollama (Local)",
+            displayName: String(localized: "Ollama (Local)"),
             providerType: .ollama,
             baseURL: "http://localhost:11434"
         )
@@ -415,7 +415,7 @@ class AIConfigService {
             changed = true
         }
         if !config.models.contains(where: { $0.id == AppleIntelligenceProvider.modelId }) {
-            config.models.append(AIModelConfig(id: AppleIntelligenceProvider.modelId, displayName: "On-Device", providerId: id, capabilities: AIModelCapabilities(toolCalling: true)))
+            config.models.append(AIModelConfig(id: AppleIntelligenceProvider.modelId, displayName: String(localized: "On-Device"), providerId: id, capabilities: AIModelCapabilities(toolCalling: true)))
             changed = true
         }
         let usable = config.activeModelId != nil && activeProvider.map { !$0.providerType.requiresAPIKey || !$0.apiKey.isEmpty } == true

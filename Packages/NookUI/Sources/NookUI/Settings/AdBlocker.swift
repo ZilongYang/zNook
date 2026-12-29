@@ -37,7 +37,7 @@ public struct SettingsAdBlockerTab: View {
                         if isUpdatingFilters {
                             ProgressView()
                                 .controlSize(.small)
-                            Text("Updating filter lists...")
+                            Text("Updating filter lists…")
                                 .foregroundStyle(.secondary)
                         } else {
                             if let lastUpdate = nookSettings.adBlockerLastUpdate {

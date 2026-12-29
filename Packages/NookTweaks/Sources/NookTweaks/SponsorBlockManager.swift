@@ -70,7 +70,20 @@ public final class SponsorBlockManager {
         let ucc = webView.configuration.userContentController
 
         let marker = Self.scriptMarker
-        let markedSource = "\(marker)\n\(script)"
+        let labels: [String: Any] = [
+            "skip": String(localized: "Skip"),
+            "skipped": String(localized: "Skipped"),
+            "undo": String(localized: "Undo"),
+            "categories": Dictionary(uniqueKeysWithValues: SponsorBlockCategory.allCases.map { ($0.rawValue, $0.displayName) }),
+        ]
+        let labelsJSON: String
+        if let data = try? JSONSerialization.data(withJSONObject: labels, options: .sortedKeys),
+           let json = String(data: data, encoding: .utf8) {
+            labelsJSON = json
+        } else {
+            labelsJSON = "{}"
+        }
+        let markedSource = "\(marker)\nconst NOOK_SB_LABELS = \(labelsJSON);\n\(script)"
 
         // Read everything off the lazily bridged array before removeAllUserScripts().
         let all = ucc.userScripts

@@ -231,13 +231,13 @@ enum WebStoreError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidURL:
-            return "Invalid extension store URL or extension ID"
+            return String(localized: "Invalid extension store URL or extension ID")
         case .noData:
-            return "The extension store did not return the extension"
+            return String(localized: "The extension store did not return the extension")
         case .conversionFailed:
-            return "Failed to convert CRX to ZIP format"
+            return String(localized: "Failed to convert CRX to ZIP format")
         case .invalidCRX:
-            return "Invalid CRX file format"
+            return String(localized: "Invalid CRX file format")
         }
     }
 }

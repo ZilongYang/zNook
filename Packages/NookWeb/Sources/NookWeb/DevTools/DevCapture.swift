@@ -71,7 +71,7 @@ public final class DevCapture {
             if entry.action == .blocked {
                 var row = DevNetworkEntry(key: nil, kind: "blocked", method: "GET", url: entry.url)
                 row.state = .failed
-                row.error = "Blocked"
+                row.error = String(localized: "Blocked")
                 network.append(row)
             }
         }
@@ -162,7 +162,7 @@ public final class DevCapture {
             network.update(key: id) { e in
                 e.state = .failed
                 e.duration = duration
-                e.error = m["err"] as? String ?? "Failed"
+                e.error = m["err"] as? String ?? String(localized: "Failed")
             }
             errorCount += 1
         default:

@@ -99,7 +99,7 @@ extension BrowserManager {
 
 enum AgentPageError: LocalizedError {
     case noPage
-    var errorDescription: String? { "The Agent space's tab has no page" }
+    var errorDescription: String? { String(localized: "The Agent space's tab has no page") }
 }
 
 /// Holds the agent's page out of sight: transparent, outside the content area, never the target

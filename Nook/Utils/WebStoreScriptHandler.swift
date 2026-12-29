@@ -85,10 +85,10 @@ final class WebStoreScriptHandler: NSObject, WKScriptMessageHandler {
 
     private func showErrorNotification(error: Error) {
         let alert = NSAlert()
-        alert.messageText = "Installation Failed"
+        alert.messageText = String(localized: "Installation Failed")
         alert.informativeText = error.localizedDescription
         alert.alertStyle = .warning
-        alert.addButton(withTitle: "OK")
+        alert.addButton(withTitle: String(localized: "OK"))
         if let window = NSApp.keyWindow {
             alert.beginSheetModal(for: window)
         } else {

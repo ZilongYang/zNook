@@ -24,7 +24,7 @@ final class SidebarRenameState {
 extension TabsController {
     /// Creates a "New Folder" under `parent` after `after` and starts renaming it inline.
     public func createFolderForRename(in parent: Parent, after: UUID?) {
-        guard let folderID = createFolder(title: "New Folder", in: parent, after: after) else { return }
+        guard let folderID = createFolder(title: String(localized: "New Folder"), in: parent, after: after) else { return }
         if case .folder(let outer) = parent { openFolder(outer) }
         SidebarRenameState.shared.itemID = folderID
     }

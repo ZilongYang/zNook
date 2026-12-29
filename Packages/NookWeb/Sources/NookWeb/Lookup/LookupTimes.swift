@@ -47,11 +47,11 @@ public enum LookupTimes {
     /// has not and which it has. Nil with no time asked, or no time on the page.
     public static func line(place: String, asked: String?, times: [String]) -> String? {
         guard let asked, let shown = display(asked), let wanted = minutes(of24: asked), !times.isEmpty else { return nil }
-        if times.contains(shown) { return "\(place) has \(shown)." }
+        if times.contains(shown) { return String(localized: "\(place) has \(shown).") }
         let nearest = times.compactMap { time in minutes(ofShown: time).map { (time, $0) } }
             .sorted { abs($0.1 - wanted) < abs($1.1 - wanted) }.prefix(maxListed)
             .sorted { $0.1 < $1.1 }.map(\.0)
-        return "\(place) has no \(shown). Open times: \(nearest.joined(separator: ", "))."
+        return String(localized: "\(place) has no \(shown). Open times: \(nearest.joined(separator: String(localized: ", "))).")
     }
 
     /// The booking as a task for the chat, said the way the person asked it. What they did not

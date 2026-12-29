@@ -41,7 +41,7 @@ struct DevBlockerView: View {
                 if let rules = capture.pageRules, !rules.scriptlets.isEmpty || !rules.procedural.isEmpty {
                     Section("Page Rules") {
                         if !rules.scriptlets.isEmpty {
-                            Text("Scriptlets: " + rules.scriptlets.joined(separator: ", "))
+                            Text(String(localized: "Scriptlets: ") + rules.scriptlets.joined(separator: ", "))
                                 .font(NookDesign.Font.caption.monospaced())
                                 .textSelection(.enabled)
                         }
@@ -92,12 +92,12 @@ private struct DevBlockRow: View {
 
     private var label: String {
         switch entry.action {
-        case .blocked: return "Blocked"
-        case .cookiesBlocked: return "Cookies blocked"
-        case .madeHTTPS: return "Made HTTPS"
-        case .redirected: return "Redirected"
-        case .strippedParams: return "Tracking removed"
-        case .skippedRedirect: return "Redirect skipped"
+        case .blocked: return String(localized: "Blocked")
+        case .cookiesBlocked: return String(localized: "Cookies blocked")
+        case .madeHTTPS: return String(localized: "Made HTTPS")
+        case .redirected: return String(localized: "Redirected")
+        case .strippedParams: return String(localized: "Tracking removed")
+        case .skippedRedirect: return String(localized: "Redirect skipped")
         }
     }
 

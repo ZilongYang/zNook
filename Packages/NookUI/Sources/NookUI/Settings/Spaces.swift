@@ -212,7 +212,7 @@ public struct SpacesSettingsView: View {
     private func showCreateDialog() {
         actions?.presentSpaceCreation { name, accentHex in
             tabs.createSpace(
-                name: name.isEmpty ? "New Space" : name,
+                name: name.isEmpty ? String(localized: "New Space") : name,
                 icon: "",
                 accentHex: accentHex,
                 after: tabs.orderedSpaces.last?.id,

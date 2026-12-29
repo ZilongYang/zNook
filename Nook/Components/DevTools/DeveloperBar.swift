@@ -58,7 +58,7 @@ struct DeveloperBar: View {
             Spacer(minLength: NookDesign.Spacing.lg)
 
             HStack(spacing: NookDesign.Spacing.xxs) {
-                tool(copied ? "checkmark" : "link", "Copy Link") {
+                tool(copied ? "checkmark" : "link", String(localized: "Copy Link")) {
                     NSPasteboard.general.clearContents()
                     NSPasteboard.general.setString(session.url.absoluteString, forType: .string)
                     withAnimation(NookDesign.Motion.quick) { copied = true }
@@ -68,20 +68,20 @@ struct DeveloperBar: View {
                     }
                 }
                 separator
-                tool("photo.on.rectangle.angled", "Capture in Portrait Mode", isOn: windowState.isPortraitCaptureVisible) {
+                tool("photo.on.rectangle.angled", String(localized: "Capture in Portrait Mode"), isOn: windowState.isPortraitCaptureVisible) {
                     withAnimation(NookDesign.Motion.spring) { windowState.isPortraitCaptureVisible.toggle() }
                 }
-                tool("camera", "Copy Screenshot", action: copyScreenshot)
+                tool("camera", String(localized: "Copy Screenshot"), action: copyScreenshot)
                 separator
                 Group {
-                    tool("terminal", "Console", isOn: devTabShowing(.console)) { browserManager.toggleDevPanel(.console) }
-                    tool("network", "Network", isOn: devTabShowing(.network)) { browserManager.toggleDevPanel(.network) }
-                    tool("scope", "Pick Element") { browserManager.startElementPicker() }
+                    tool("terminal", String(localized: "Console"), isOn: devTabShowing(.console)) { browserManager.toggleDevPanel(.console) }
+                    tool("network", String(localized: "Network"), isOn: devTabShowing(.network)) { browserManager.toggleDevPanel(.network) }
+                    tool("scope", String(localized: "Pick Element")) { browserManager.startElementPicker() }
                 }
                 .disabled(!captureOn)
                 separator
-                tool("hammer", "Web Inspector") { browserManager.openWebInspector() }
-                tool("gauge.with.needle", "Performance", isOn: devTabShowing(.perf)) { browserManager.toggleDevPanel(.perf) }
+                tool("hammer", String(localized: "Web Inspector")) { browserManager.openWebInspector() }
+                tool("gauge.with.needle", String(localized: "Performance"), isOn: devTabShowing(.perf)) { browserManager.toggleDevPanel(.perf) }
                     .disabled(!captureOn)
             }
         }
@@ -122,7 +122,7 @@ struct DeveloperBar: View {
             guard let image else { return }
             NSPasteboard.general.clearContents()
             NSPasteboard.general.writeObjects([image])
-            browserManager.showWindowToast("Screenshot copied", in: windowState)
+            browserManager.showWindowToast(String(localized: "Screenshot copied"), in: windowState)
         }
     }
 }

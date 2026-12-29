@@ -26,7 +26,8 @@
   var CATEGORY_OPACITY = { filler: '0.9' };
   var DEFAULT_OPACITY = '0.7';
 
-  var CATEGORY_NAMES = {
+  var NOOK_LABELS = (typeof NOOK_SB_LABELS !== 'undefined' && NOOK_SB_LABELS) ? NOOK_SB_LABELS : {};
+  var DEFAULT_CATEGORY_NAMES = {
     sponsor: 'sponsor',
     selfpromo: 'self-promotion',
     exclusive_access: 'exclusive access',
@@ -38,6 +39,10 @@
     music_offtopic: 'non-music',
     poi_highlight: 'highlight'
   };
+  var CATEGORY_NAMES = Object.assign({}, DEFAULT_CATEGORY_NAMES, NOOK_LABELS.categories || {});
+  function localizedLabel(key, fallback) {
+    return NOOK_LABELS[key] || fallback;
+  }
 
   // === State ===
   var currentVideoID = null;
@@ -361,7 +366,7 @@
     ].join('; ');
 
     var text = document.createElement('span');
-    text.textContent = 'Skip ' + categoryName;
+    text.textContent = localizedLabel('skip', 'Skip') + ' ' + categoryName;
 
     manualSkipContainer.appendChild(text);
 
@@ -422,10 +427,10 @@
     dot.style.cssText = 'width:8px;height:8px;border-radius:50%;flex-shrink:0;background:' + color;
 
     var text = document.createElement('span');
-    text.textContent = 'Skipped ' + categoryName + ' (' + formatTime(seg.segment[0]) + ' \u2192 ' + formatTime(seg.segment[1]) + ')';
+    text.textContent = localizedLabel('skipped', 'Skipped') + ' ' + categoryName + ' (' + formatTime(seg.segment[0]) + ' \u2192 ' + formatTime(seg.segment[1]) + ')';
 
     var undoBtn = document.createElement('button');
-    undoBtn.textContent = 'Undo';
+    undoBtn.textContent = localizedLabel('undo', 'Undo');
     undoBtn.style.cssText = [
       'background: rgba(255,255,255,0.2)',
       'border: none',

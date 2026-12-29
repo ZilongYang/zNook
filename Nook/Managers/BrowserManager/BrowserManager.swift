@@ -1168,7 +1168,7 @@ class BrowserManager: ObservableObject {
         windowRegistry.register(windowState)
         tabs.open(url: TabsController.homeURL, in: windowState, placement: .newTab)
 
-        let newWindow = makeBrowserNSWindow(title: "Private - Nook")
+        let newWindow = makeBrowserNSWindow(title: String(localized: "Private - Nook"))
         let contentView = windowContent(ContentView(windowState: windowState), windowRegistry: windowRegistry, webViewCoordinator: webViewCoordinator)
         newWindow.contentView = NSHostingView(rootView: contentView)
         newWindow.center()

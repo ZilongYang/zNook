@@ -293,8 +293,8 @@ final class FocusableWKWebView: WKWebView, SessionWebView {
         savePanel.allowedContentTypes = allowedContentTypes
 
         // Set the title and message
-        savePanel.title = "Save Image"
-        savePanel.message = "Choose where to save the image"
+        savePanel.title = String(localized: "Save Image")
+        savePanel.message = String(localized: "Choose where to save the image")
 
         // Show the save dialog
         savePanel.begin { [weak self] result in
@@ -317,14 +317,14 @@ final class FocusableWKWebView: WKWebView, SessionWebView {
 
     private func showSaveSuccessNotification(for url: URL) {
         postUserNotification(
-            title: "Image Saved",
-            message: "Saved to \(url.lastPathComponent)"
+            title: String(localized: "Image Saved"),
+            message: String(localized: "Saved to \(url.lastPathComponent)")
         )
     }
 
     private func showSaveErrorNotification(error: Error) {
         postUserNotification(
-            title: "Save Failed",
+            title: String(localized: "Save Failed"),
             message: error.localizedDescription
         )
     }

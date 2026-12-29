@@ -210,7 +210,7 @@ extension ExtensionManager {
             @escaping (Set<WKWebExtension.Permission>, Date?) -> Void
     ) {
         let displayName =
-            extensionContext.webExtension.displayName ?? "Extension"
+            extensionContext.webExtension.displayName ?? String(localized: "Extension")
         presentPermissionPrompt(
             requestedPermissions: permissions,
             optionalPermissions: [],
@@ -382,7 +382,7 @@ extension ExtensionManager {
             url: url,
             frame: frame,
             configuration: webConfig,
-            title: extensionContext.webExtension.displayName ?? "Extension",
+            title: extensionContext.webExtension.displayName ?? String(localized: "Extension"),
             controller: controller,
             onClose: { [weak self] window in
                 self?.extensionPopupWindows.removeAll { $0 === window }
@@ -711,7 +711,7 @@ extension ExtensionManager {
         completionHandler: @escaping (Error?) -> Void
     ) {
         let displayName =
-            extensionContext.webExtension.displayName ?? "Extension"
+            extensionContext.webExtension.displayName ?? String(localized: "Extension")
         Self.logger.debug("   Extension: \(displayName)")
 
         // Resolve the options page URL. Prefer the SDK property when available.
@@ -849,7 +849,7 @@ extension ExtensionManager {
             defer: false
         )
         window.setUpAsPageWindow()
-        window.title = "\(displayName) – Options"
+        window.title = String(localized: "\(displayName) – Options")
 
         let container = NSView(frame: window.contentView?.bounds ?? .zero)
         container.translatesAutoresizingMaskIntoConstraints = false
@@ -958,7 +958,7 @@ extension ExtensionManager {
             @escaping (Set<WKWebExtension.MatchPattern>, Date?) -> Void
     ) {
         let displayName =
-            extensionContext.webExtension.displayName ?? "Extension"
+            extensionContext.webExtension.displayName ?? String(localized: "Extension")
         presentPermissionPrompt(
             requestedPermissions: [],
             optionalPermissions: [],
@@ -1032,7 +1032,7 @@ extension ExtensionManager {
 
         // Prompt only for URLs not covered by existing permissions
         let displayName =
-            extensionContext.webExtension.displayName ?? "Extension"
+            extensionContext.webExtension.displayName ?? String(localized: "Extension")
 
         guard let bm = browserManagerRef else {
             // No UI available — grant what we can, deny the rest

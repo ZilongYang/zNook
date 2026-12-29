@@ -116,7 +116,7 @@ struct SidebarMenuHistoryTab: View {
                 HStack {
                     ProgressView()
                         .controlSize(.small)
-                    Text("Loading history...")
+                    Text("Loading history…")
                         .font(NookDesign.Font.secondary)
                         .foregroundStyle(.secondary)
                 }
@@ -173,7 +173,7 @@ struct SidebarMenuHistoryTab: View {
                     HStack {
                         ProgressView()
                             .controlSize(.small)
-                        Text("Loading more...")
+                        Text("Loading more…")
                             .font(NookDesign.Font.secondary)
                             .foregroundStyle(.secondary)
                     }

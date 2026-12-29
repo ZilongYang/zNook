@@ -157,13 +157,13 @@ enum AIProviderError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .invalidAPIKey: return "Invalid or missing API key"
-        case .invalidResponse: return "Failed to parse response"
-        case .httpError(let code, let msg): return "HTTP \(code): \(msg)"
-        case .rateLimited: return "Rate limit exceeded. Please try again later."
-        case .networkError(let err): return "Network error: \(err.localizedDescription)"
-        case .unsupportedFeature(let feature): return "\(feature) is not supported by this provider"
-        case .insecureURL(let url): return "Custom provider URL must use HTTPS for non-local connections: \(url)"
+        case .invalidAPIKey: return String(localized: "Invalid or missing API key")
+        case .invalidResponse: return String(localized: "Failed to parse response")
+        case .httpError(let code, let msg): return String(localized: "HTTP \(code): \(msg)")
+        case .rateLimited: return String(localized: "Rate limit exceeded. Please try again later.")
+        case .networkError(let err): return String(localized: "Network error: \(err.localizedDescription)")
+        case .unsupportedFeature(let feature): return String(localized: "\(feature) is not supported by this provider")
+        case .insecureURL(let url): return String(localized: "Custom provider URL must use HTTPS for non-local connections: \(url)")
         }
     }
 }

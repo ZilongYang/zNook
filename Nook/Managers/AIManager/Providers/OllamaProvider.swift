@@ -110,7 +110,7 @@ struct OllamaProvider: AIProviderProtocol {
               httpResponse.statusCode == 200 else {
             throw AIProviderError.httpError(
                 (response as? HTTPURLResponse)?.statusCode ?? -1,
-                "API request failed. Make sure Ollama is running."
+                String(localized: "API request failed. Make sure Ollama is running.")
             )
         }
 

@@ -285,10 +285,10 @@ enum MCPClientError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .notConnected: return "Not connected to MCP server"
-        case .disconnected: return "Disconnected from MCP server"
-        case .serverError(let msg): return "MCP server error: \(msg)"
-        case .timeout: return "MCP request timed out"
+        case .notConnected: return String(localized: "Not connected to MCP server")
+        case .disconnected: return String(localized: "Disconnected from MCP server")
+        case .serverError(let msg): return String(localized: "MCP server error: \(msg)")
+        case .timeout: return String(localized: "MCP request timed out")
         }
     }
 }

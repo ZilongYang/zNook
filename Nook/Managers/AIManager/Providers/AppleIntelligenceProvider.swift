@@ -90,7 +90,7 @@ struct AppleIntelligenceProvider: AIProviderProtocol {
         onStream: @escaping @Sendable (String) -> Void
     ) async throws -> AIResponse {
         guard #available(macOS 26, *) else {
-            throw AIProviderError.unsupportedFeature("On-device chat requires macOS 26 or later and Apple Intelligence")
+            throw AIProviderError.unsupportedFeature(String(localized: "On-device chat requires macOS 26 or later and Apple Intelligence"))
         }
         return try await sendOnDeviceMessage(messages: messages, config: config, tools: tools, onStream: onStream)
     }
@@ -205,9 +205,9 @@ private enum OnDeviceError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .pageTooLong: return "This page is too long for the on-device model."
-        case .unsupportedLanguage: return "The on-device model doesn't support this page's language."
-        case .declined: return "Apple Intelligence can't answer questions about this content."
+        case .pageTooLong: return String(localized: "This page is too long for the on-device model.")
+        case .unsupportedLanguage: return String(localized: "The on-device model doesn't support this page's language.")
+        case .declined: return String(localized: "Apple Intelligence can't answer questions about this content.")
         }
     }
 }

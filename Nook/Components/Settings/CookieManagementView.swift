@@ -76,7 +76,7 @@ struct CookieManagementView: View {
         if cookieManager.isLoading {
             VStack(spacing: NookDesign.Spacing.md) {
                 ProgressView()
-                Text("Loading cookies...")
+                Text("Loading cookies…")
                     .font(NookDesign.Font.caption)
                     .foregroundStyle(.secondary)
             }
@@ -153,7 +153,7 @@ struct CookieManagementView: View {
 
     private var filterSection: some View {
         Section("Filter") {
-            TextField("Search", text: $searchText, prompt: Text("Search cookies..."))
+            TextField("Search", text: $searchText, prompt: Text("Search cookies…"))
 
             Picker("View", selection: $viewMode) {
                 ForEach(ViewMode.allCases, id: \.self) { mode in

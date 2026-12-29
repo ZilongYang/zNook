@@ -76,7 +76,7 @@ struct CacheManagementView: View {
         if cacheManager.isLoading {
             VStack(spacing: NookDesign.Spacing.md) {
                 ProgressView()
-                Text("Loading cache data...")
+                Text("Loading cache data…")
                     .font(NookDesign.Font.caption)
                     .foregroundStyle(.secondary)
             }
@@ -157,7 +157,7 @@ struct CacheManagementView: View {
 
     private var filterSection: some View {
         Section("Filter") {
-            TextField("Search", text: $searchText, prompt: Text("Search cache..."))
+            TextField("Search", text: $searchText, prompt: Text("Search cache…"))
 
             Picker("View", selection: $viewMode) {
                 ForEach(ViewMode.allCases, id: \.self) { mode in

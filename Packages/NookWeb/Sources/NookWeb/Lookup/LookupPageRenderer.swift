@@ -75,7 +75,7 @@ public enum LookupPageRenderer {
         var spare = glyphs(for: zip(options, pictures).filter { $1 == nil }.map(\.0.name)).makeIterator()
         return zip(options, zip(sources, pictures)).map { option, found in
             let open = found.0.flatMap { source in
-                link(source.hit.url).map { "<a class=\"open\" href=\"\($0)\">Open on \(escaped(host(source.hit.url)))</a>" }
+                link(source.hit.url).map { "<a class=\"open\" href=\"\($0)\">\(escaped(String(localized: "Open on \(host(source.hit.url))")))</a>" }
             } ?? ""
             return "<article class=\"card\">\(found.1 ?? tile(spare.next() ?? "", class: "pic"))<div><h3>\(escaped(option.name))</h3>"
                 + "<p>\(escaped(option.detail))</p>\(open)</div></article>"
@@ -99,15 +99,15 @@ public enum LookupPageRenderer {
         let about = source.about.isEmpty ? "" : "<p>\(escaped(source.about))</p>"
         let times: String
         if source.prefilledURL != nil, !source.wasRead {
-            times = "<p class=\"times\">\(tile("🙈"))This site would not load in the background.</p>"
+            times = "<p class=\"times\">\(tile("🙈"))\(escaped(String(localized: "This site would not load in the background.")))</p>"
         } else {
             times = LookupTimes.line(place: name, asked: record.booking?.time, times: source.times).map { "<p class=\"times\">\(tile("🕘"))\(escaped($0))</p>" } ?? ""
         }
-        let open = href.map { "<a class=\"open\" href=\"\($0)\">Open on \(escaped(host(target)))</a>" } ?? ""
+        let open = href.map { "<a class=\"open\" href=\"\($0)\">\(escaped(String(localized: "Open on \(host(target))")))</a>" } ?? ""
         var pick = ""
         if source.prefilledURL != nil, source.wasRead, let asked = record.booking?.time, LookupTimes.offers(asked, in: source.times),
            let shown = LookupTimes.display(asked) {
-            pick = "<a class=\"open go\" href=\"#do/\(number)\">Pick \(escaped(shown)) for Me</a>"
+            pick = "<a class=\"open go\" href=\"#do/\(number)\">\(escaped(String(localized: "Pick \(shown) for Me")))</a>"
         }
         return "<article class=\"card place\">\(shot)<div><h3>\(escaped(name))</h3>\(about)\(times)<p class=\"acts\">\(pick)\(open)</p></div></article>"
     }
@@ -115,7 +115,7 @@ public enum LookupPageRenderer {
     /// The pages as a panel of rows. `numbered` shows the number a point cites a page by.
     private static func sources(_ record: LookupRecord, numbered: Bool = false) -> String {
         guard !record.sources.isEmpty else { return "" }
-        return "<section class=\"panel sources\"><h2>Pages Read</h2>" + record.sources.enumerated().map { index, source in
+        return "<section class=\"panel sources\"><h2>\(escaped(String(localized: "Pages Read")))</h2>" + record.sources.enumerated().map { index, source in
             row(source, number: numbered ? index + 1 : nil, unread: !source.wasRead)
         }.joined() + "</section>"
     }
@@ -126,7 +126,7 @@ public enum LookupPageRenderer {
         let site = host(source.hit.url)
         let icon = image(source.iconFile) ?? escaped(String(site.prefix(1)).uppercased())
         let inner = "<span class=\"fav\" aria-hidden=\"true\">\(icon)</span><span class=\"what\"><b>\(name)</b><small>\(escaped(site))</small>"
-            + (unread ? "<small>This site would not load in the background.</small>" : "") + "</span>"
+            + (unread ? "<small>\(escaped(String(localized: "This site would not load in the background.")))</small>" : "") + "</span>"
             + (number.map { "<span class=\"cite\">\($0)</span>" } ?? "")
         return link(source.hit.url).map { "<a class=\"row\" href=\"\($0)\">\(inner)</a>" } ?? "<div class=\"row\">\(inner)</div>"
     }
@@ -138,7 +138,7 @@ public enum LookupPageRenderer {
             return !notes.isEmpty && notes.uppercased() != "NONE"
         }
         guard !noted.isEmpty else { return nil }
-        return face("🗒️") + heading(record.request) + "<h2>What Each Page Says</h2>" + noted.map { source in
+        return face("🗒️") + heading(record.request) + "<h2>\(escaped(String(localized: "What Each Page Says")))</h2>" + noted.map { source in
             let lines = source.notes.components(separatedBy: .newlines)
                 .map { $0.trimmingCharacters(in: CharacterSet(charactersIn: "-•* \t")) }
                 .filter { !$0.isEmpty && $0.uppercased() != "NONE" }
@@ -148,7 +148,7 @@ public enum LookupPageRenderer {
 
     /// The one line for a lookup with nothing to show, then whatever pages it did find.
     private static func nothing(_ record: LookupRecord) -> String {
-        face("🪹") + heading(record.request) + "<p class=\"intro\">Nothing came back for this.</p>" + searchInstead(record) + sources(record)
+        face("🪹") + heading(record.request) + "<p class=\"intro\">\(escaped(String(localized: "Nothing came back for this.")))</p>" + searchInstead(record) + sources(record)
     }
 
     /// The same text as an ordinary search. The address is the person's own search engine, not
@@ -156,7 +156,7 @@ public enum LookupPageRenderer {
     private static func searchInstead(_ record: LookupRecord) -> String {
         guard let url = record.searchURL, let scheme = url.scheme?.lowercased(), scheme == "https" || scheme == "http",
               url.host?.isEmpty == false else { return "" }
-        return "<p class=\"end\"><a class=\"open go\" href=\"\(escaped(url.absoluteString))\">\(magnifier)Search the Web Instead</a></p>"
+        return "<p class=\"end\"><a class=\"open go\" href=\"\(escaped(url.absoluteString))\">\(magnifier)\(escaped(String(localized: "Search the Web Instead")))</a></p>"
     }
 
     /// The page's title and the squiggle under it.
