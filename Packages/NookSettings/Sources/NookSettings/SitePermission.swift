@@ -47,6 +47,10 @@ public enum SiteAutoplay: String, Codable, CaseIterable, Sendable {
         case .never: return "Never Auto-Play"
         }
     }
+
+    /// Whether Nook may retry a background tab's refused play() with its own gesture when the
+    /// tab is shown. Only Allow All permits it; the other choices stay WebKit's to enforce.
+    public var allowsBackgroundAutoplayRetry: Bool { self == .allowAll }
 }
 
 /// One site's stored answers, keyed by host. Hosts are stored lowercased with `www.` dropped so
