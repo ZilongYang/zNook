@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.8.1
+
+### zNook
+
+- App 界面支持简体中文，跟随系统语言（英文 Base + zh-Hans，共 1451 条文案）
+- 相机、麦克风权限说明提供中文翻译
+- TabSwitcher 硬编码中文改回英文 Base 并补充中文翻译
+- 新增 LocalizationCheck 本地化审计并接入 `scripts/run-checks.sh`
+- 统一界面省略号为 `…`，窗口检查断言兼容中英文
+
 ## 1.8.0
 
 ### Added
