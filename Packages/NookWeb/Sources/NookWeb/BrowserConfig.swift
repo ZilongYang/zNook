@@ -81,6 +81,7 @@ public class BrowserConfiguration {
         )
         config.userContentController.addUserScript(passkeySuppress)
         config.userContentController.addUserScript(SilentAudioScript.userScript)
+        config.userContentController.addUserScript(BackgroundAutoplayScript.userScript)
 
         return config
     }()

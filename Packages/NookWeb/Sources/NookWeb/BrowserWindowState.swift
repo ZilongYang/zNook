@@ -181,6 +181,13 @@ public class BrowserWindowState {
     /// returns to the one before it. In memory only.
     var recentItemsBySpace: [UUID: [UUID]] = [:]
 
+    /// Background opens in each space, grouped by the anchor they were opened from (that space's
+    /// selected tab, else the opener, else the space id) and kept in open order. Control-Tab lists
+    /// an anchor's waiting tabs in the order they were opened, right behind it; a shown tab stays
+    /// in its run so closing it hands selection to the next waiting open (`TabRecency`). In
+    /// memory only.
+    @ObservationIgnored var backgroundOpensBySpace: [UUID: TabRecency.BackgroundOpens] = [:]
+
     /// Spaces whose last open tab was closed in this window. Returning to one shows the empty
     /// space instead of selecting its first tab. In memory only.
     var emptiedSpaces: Set<UUID> = []

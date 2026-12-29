@@ -709,6 +709,8 @@ public final class TabsController {
 
     /// Sets up a newly registered window: a private window gets its own tree; a regular window
     /// takes an unclaimed saved window record, else the first space. Loads no pages.
+    /// Restored tabs join each space's recent list (`seedRestoredRecents`) so Control-Tab reaches
+    /// them, and each loads when selected.
     public func attach(window: BrowserWindowState) {
         if window.isIncognito, window.ephemeralProfile != nil {
             if window.privateTree == nil {
@@ -744,6 +746,25 @@ public final class TabsController {
         }
         mirror(window)
         archiveIdleTabs()
+        seedRestoredRecents(in: window)
+    }
+
+    /// Fills every space's recent list with its restored tabs-section tabs, the saved selection
+    /// newest and the others in sidebar order (`TabRecency.restoring`). `recentItemsBySpace` was
+    /// in memory only and only `select` and background opens recorded into it, so after a launch
+    /// the Control-Tab card held just the one restored tab selection had loaded.
+    private func seedRestoredRecents(in window: BrowserWindowState) {
+        let source = tree(owner(of: window))
+        let allFolders = Set(source.items.keys)
+        for space in source.orderedSpaces {
+            let tabs = source.visibleRows(space: space.id, openFolders: allFolders)
+                .filter { $0.section == .tabs && !$0.item.isFolder }
+                .map(\.item.id)
+            let selected = window.selectedItemBySpace[space.id]
+            guard !tabs.isEmpty || selected != nil else { continue }
+            window.recentItemsBySpace[space.id] = TabRecency.restoring(
+                selected: selected, tabs: tabs, limit: Self.recentLimit)
+        }
     }
 
     /// A window closed. Private windows end their pages; a regular window's record is dropped

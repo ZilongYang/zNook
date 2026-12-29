@@ -19,8 +19,9 @@ extension TabsController {
     /// page and leaves selection alone, `.replaceCurrent` loads `url` in the selected page.
     /// `title` stands in for the page title until the page loads.
     ///
-    /// A `.background` tab joins its space's recent list (`recordRecentOpen`) so Control-Tab,
-    /// which lists recent items only, can reach a tab nobody has visited yet.
+    /// A `.background` tab joins its space's recent list (`recordRecentOpen`), behind the selected
+    /// tab and in the order it was opened, so Control-Tab — which lists recent items only — can
+    /// reach a tab nobody has visited yet.
     @discardableResult
     public func open(url: URL, in window: BrowserWindowState, placement: Placement, parent: Parent? = nil, from opener: UUID? = nil, title: String? = nil) -> UUID? {
         if placement == .replaceCurrent, let selected = window.selectedItemID, let session = ensureSession(for: selected) {
@@ -68,8 +69,9 @@ extension TabsController {
         return created == nil ? nil : id
     }
 
-    /// WebKit holds a page's media back until its view first joins a window, so the page loads
-    /// now and its media starts once the tab is shown.
+    /// WebKit treats a view with no window as a hidden page and refuses its audible playback, so
+    /// the page loads now and `BackgroundAutoplayScript` retries the play() calls it made while
+    /// hidden once the tab is shown.
     private func loadInBackground(_ id: UUID) {
         guard let session = ensureSession(for: id) else { return }
 
@@ -79,18 +81,27 @@ extension TabsController {
     }
 
     /// Puts a tab opened in the background into its space's recent list, just behind the selected
-    /// tab (`TabRecency`). The Control-Tab card lists recent items only, and `select` is what
-    /// normally fills that list, so a bare background open would otherwise be unreachable from
-    /// the card until someone visited the tab in the sidebar.
+    /// tab and after the background opens still waiting there (`TabRecency`), so Control-Tab
+    /// reaches them in the order they were opened. The card lists recent items only, and `select`
+    /// is what normally fills that list, so a bare background open would otherwise be unreachable
+    /// from the card until someone visited the tab in the sidebar.
     private func recordRecentOpen(_ id: UUID, after opener: UUID?, in window: BrowserWindowState) {
         guard let spaceID = tree(owner(of: window)).spaceID(of: id) else { return }
+        // A background tab in another space anchors on that space's selected tab, not this window's.
+        let anchor = window.selectedItemBySpace[spaceID] ?? opener
+        let anchorKey = anchor ?? spaceID
+        var opens = window.backgroundOpensBySpace[spaceID, default: .init()]
+        let pending = opens.pending(anchoredAt: anchorKey)
         window.recentItemsBySpace[spaceID] = TabRecency.recording(
             id,
             openedFrom: opener,
-            selected: window.selectedItemID,
+            selected: anchor,
+            pending: pending,
             in: window.recentItemsBySpace[spaceID, default: []],
             limit: Self.recentLimit
         )
+        opens.record(id, anchoredAt: anchorKey)
+        window.backgroundOpensBySpace[spaceID] = opens
     }
 
     /// Feeds the "Opened in background" toast when the sidebar is hidden; gone after 2 s.
@@ -297,7 +308,11 @@ extension TabsController {
         var recent = window.recentItemsBySpace[spaceID, default: []]
         recent.removeAll { $0 == itemID }
         recent.append(itemID)
-        window.recentItemsBySpace[spaceID] = recent.suffix(Self.recentLimit)
+        let kept = Array(recent.suffix(Self.recentLimit))
+        window.recentItemsBySpace[spaceID] = kept
+        // A tab that is shown is no longer waiting, but stays in its background-open run so
+        // closing it can continue to the next waiting open from the same anchor.
+        window.backgroundOpensBySpace[spaceID]?.visit(itemID)
 
         if let session = ensureSession(for: itemID) {
             if let previous, previous !== session {
@@ -544,8 +559,22 @@ extension TabsController {
     /// to the item it selected before, else the next item in display order, else the previous.
     private func moveSelectionOff(_ ids: Set<UUID>) {
         for window in allWindows {
+            // A background open that is closed hands selection to the next waiting open in its
+            // run (or from itself) before the recent-list fallback below.
+            let preferred: UUID?
+            if let selected = window.selectedItemID, ids.contains(selected), let spaceID = window.spaceID {
+                preferred = window.backgroundOpensBySpace[spaceID]?.closing(selected, excluding: ids)
+            } else {
+                preferred = nil
+            }
             for space in window.recentItemsBySpace.keys {
                 window.recentItemsBySpace[space]?.removeAll { ids.contains($0) }
+            }
+            for space in Array(window.backgroundOpensBySpace.keys) {
+                window.backgroundOpensBySpace[space]?.remove(ids)
+                if window.backgroundOpensBySpace[space]?.isEmpty == true {
+                    window.backgroundOpensBySpace.removeValue(forKey: space)
+                }
             }
             if let split = window.split, ids.contains(split.leftItemID) || ids.contains(split.rightItemID) {
                 window.split = nil
@@ -570,7 +599,13 @@ extension TabsController {
                 guard let item = source.item(id), !item.isFolder, isOpen(id) else { return false }
                 return source.spaceID(of: id) == spaceID
             }
-            let candidates = recent
+            let background = preferred.flatMap { id -> [UUID] in
+                guard !ids.contains(id), let item = source.item(id), !item.isFolder,
+                      isOpen(id), source.spaceID(of: id) == spaceID else { return [] }
+                return [id]
+            } ?? []
+            let candidates = background
+                + recent
                 + order[(index + 1)...].filter { !ids.contains($0) && isOpen($0) }
                 + order[..<index].reversed().filter { !ids.contains($0) && isOpen($0) }
             for (space, item) in window.selectedItemBySpace where ids.contains(item) {
