@@ -6,7 +6,8 @@
 //  The shipped script remembers those calls and retries them when the page is shown. Runs the
 //  real source in a web view with a fake play() and fake document.hidden so the test is quick
 //  and needs no audio or network. Also covers the second retry native runs for a page refused
-//  even while visible (WebKit wants a user gesture for audible video).
+//  even while visible, an aborted retry while media is still resetting, and restoring sound
+//  when a page falls back to muted playback after its hidden audible attempt was refused.
 
 import AppKit
 import WebKit
@@ -69,17 +70,19 @@ struct BackgroundAutoplayCheck {
         await js("""
             window.fakeHidden = true;
             Object.defineProperty(document, 'hidden', { get: () => window.fakeHidden, configurable: true });
-            window.playCalls = 0; window.playing = 0; window.fakePolicy = false; window.fakeErrorName = 'NotAllowedError'; window.delayPlay = false; window.delayed = [];
+            window.playCalls = 0; window.playing = 0; window.fakePolicy = false; window.fakeErrorName = 'NotAllowedError'; window.delayPlay = false; window.delayed = []; window.abortRetries = 0; window.mutedPlayBlocked = false;
             HTMLMediaElement.prototype.play = function() {
                 window.playCalls++;
                 if (window.delayPlay) return new Promise((resolve, reject) => window.delayed.push({resolve, reject}));
                 if (window.fakeHidden || window.fakePolicy) return Promise.reject(new DOMException('blocked', window.fakeErrorName));
+                if (window.abortRetries > 0) { window.abortRetries--; return Promise.reject(new DOMException('aborted', 'AbortError')); }
+                if (window.mutedPlayBlocked && this.muted) return Promise.reject(new DOMException('muted', 'NotAllowedError'));
                 window.playing++;
                 return Promise.resolve();
             };
             window.setHidden = h => { window.fakeHidden = h; document.dispatchEvent(new Event('visibilitychange')); };
             window.makeAudio = () => { const el = document.createElement('audio'); document.body.appendChild(el); return el; };
-            window.reset = () => { playCalls = 0; playing = 0; fakePolicy = false; fakeErrorName = 'NotAllowedError'; delayPlay = false; delayed = []; };
+            window.reset = () => { playCalls = 0; playing = 0; fakePolicy = false; fakeErrorName = 'NotAllowedError'; delayPlay = false; delayed = []; abortRetries = 0; mutedPlayBlocked = false; };
             """)
 
         // Install the shipped script; a second install must be ignored.
@@ -105,6 +108,15 @@ struct BackgroundAutoplayCheck {
         precondition(three == true, "three hidden calls")
         await js("setHidden(false)")
         await expect("playing === 1 && playCalls === 4", "duplicate hidden calls retry once")
+
+        // A retry aborted while the page is still resetting its media after the tab is shown
+        // must be tried again, not left paused until the site happens to ask again.
+        recorder.messages = 0
+        await js("reset(); setHidden(true); abortRetries = 1; el.play(); return true")
+        await settle()
+        await js("setHidden(false); return true")
+        await expect("playing === 1 && playCalls === 3", "an aborted visible retry is tried again")
+        precondition(recorder.messages == 0, "an abort retry that starts playback asks native for nothing")
 
         // A refusal while the page is visible (the site's Auto-Play policy) is not retried.
         await js("reset(); setHidden(false); fakePolicy = true; el.play(); return true")
@@ -148,9 +160,38 @@ struct BackgroundAutoplayCheck {
         precondition(aborted == true, "an aborted play is not retried")
         precondition(recorder.messages == 0, "an aborted play asks native for nothing")
 
+        // A page that falls back to muted playback after its hidden audible play() was
+        // refused is not started silently: native is asked, and only Allow All's native retry
+        // restores sound before playing.
+        recorder.messages = 0
+        await js("reset(); setHidden(true); mutedPlayBlocked = true; window.mutedEl = makeAudio(); mutedEl.play(); return true")
+        await settle()
+        await js("mutedEl.muted = true; setHidden(false); return true")
+        await waitFor("a muted fallback asks native instead of starting silently") { recorder.messages == 1 }
+        let stillSilent = await js("return playCalls === 1 && playing === 0 && mutedEl.muted === true") as? Bool
+        precondition(stillSilent == true, "the muted fallback waits for native")
+        await js("window.__nookBackgroundAutoplayRetry(true); return true")
+        await expect("playing === 1 && playCalls === 2 && mutedEl.muted === false", "Allow All's retry restores sound and plays")
+        await js("window.__nookBackgroundAutoplayRetry(true); return true")
+        await settle()
+        let unmutedOnce = await js("return playCalls === 2 && playing === 1") as? Bool
+        precondition(unmutedOnce == true, "the muted fallback retry runs only once")
+
+        // Without Allow All's allowSound flag native retry leaves the page's mute alone.
+        recorder.messages = 0
+        await js("reset(); setHidden(true); mutedPlayBlocked = true; window.mutedEl2 = makeAudio(); mutedEl2.play(); return true")
+        await settle()
+        await js("mutedEl2.muted = true; setHidden(false); return true")
+        await waitFor("a second muted fallback asks native") { recorder.messages == 1 }
+        await js("window.__nookBackgroundAutoplayRetry(); return true")
+        await settle()
+        let stayedMuted = await js("return playing === 0 && mutedEl2.muted === true") as? Bool
+        precondition(stayedMuted == true, "native retry without Allow All does not unmute")
+
         // Showing the page retries, but the retry is refused too (no user gesture for audible
         // video): the script asks native once. Native's retry hook, called from
         // evaluateJavaScript, then starts the media once.
+        recorder.messages = 0
         await js("reset(); setHidden(true); el.play(); return true")
         await settle()
         let hiddenOnce = await js("return playCalls === 1 && playing === 0") as? Bool

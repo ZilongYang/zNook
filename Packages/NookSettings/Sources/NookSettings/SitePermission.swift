@@ -51,6 +51,17 @@ public enum SiteAutoplay: String, Codable, CaseIterable, Sendable {
     /// Whether Nook may retry a background tab's refused play() with its own gesture when the
     /// tab is shown. Only Allow All permits it; the other choices stay WebKit's to enforce.
     public var allowsBackgroundAutoplayRetry: Bool { self == .allowAll }
+
+    /// The value Safari-style WebKit expects from `_setAutoplayPolicy:`: 1 allows sound,
+    /// 2 allows only silent media, 3 allows none. Allow All is set explicitly rather than
+    /// leaving WebKit's default, which can be Stop Media with Sound.
+    public var webKitAutoplayPolicy: Int {
+        switch self {
+        case .allowAll: return 1
+        case .stopMediaWithSound: return 2
+        case .never: return 3
+        }
+    }
 }
 
 /// One site's stored answers, keyed by host. Hosts are stored lowercased with `www.` dropped so

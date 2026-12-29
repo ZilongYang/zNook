@@ -38,23 +38,13 @@ extension PageSession {
             enhancedFingerprinting: usesEnhancedFingerprintingProtection,
             linkFiltering: removesTrackingFromLinks
         )
-        // A site with no Auto-Play choice keeps the configuration's rule, which limits nothing.
-        if let policy = settings.autoplay(for: url.host).webKitPolicy { preferences.setAutoplayPolicy(policy) }
+        // Set the policy explicitly for every choice. Leaving Allow All unset relied on
+        // WebKit's default, which may stop media with sound instead.
+        preferences.setAutoplayPolicy(settings.autoplay(for: url.host).webKitAutoplayPolicy)
         // WebKit loads a blank page instead of its warning for loopback and private addresses.
         preferences.preferredHTTPSNavigationPolicy = settings.warnBeforeHTTP && !DevHosts.isDevHost(url)
             ? .userMediatedFallbackToHTTP
             : .automaticFallbackToHTTP
-    }
-}
-
-extension SiteAutoplay {
-    /// `_WKWebsiteAutoplayPolicy`: 2 lets only silent media start, 3 lets none.
-    fileprivate var webKitPolicy: Int? {
-        switch self {
-        case .allowAll: return nil
-        case .stopMediaWithSound: return 2
-        case .never: return 3
-        }
     }
 }
 

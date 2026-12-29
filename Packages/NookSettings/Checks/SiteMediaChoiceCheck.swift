@@ -62,6 +62,10 @@ struct SiteMediaChoiceCheck {
         precondition(SiteAutoplay.allowAll.allowsBackgroundAutoplayRetry)
         precondition(!SiteAutoplay.stopMediaWithSound.allowsBackgroundAutoplayRetry)
         precondition(!SiteAutoplay.never.allowsBackgroundAutoplayRetry)
+        // Allow All must set the audible policy explicitly; the other choices stay stricter.
+        precondition(SiteAutoplay.allowAll.webKitAutoplayPolicy == 1)
+        precondition(SiteAutoplay.stopMediaWithSound.webKitAutoplayPolicy == 2)
+        precondition(SiteAutoplay.never.webKitAutoplayPolicy == 3)
         print("SiteMediaChoiceCheck passed")
     }
 }
