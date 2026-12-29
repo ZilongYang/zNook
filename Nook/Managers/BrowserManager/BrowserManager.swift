@@ -353,7 +353,6 @@ class BrowserManager: ObservableObject {
     @Published var sidebarWidth: CGFloat = SidebarWidth.standard
     @Published var sidebarContentWidth: CGFloat = 234
     @Published var isSidebarVisible: Bool = true
-    @Published var isCommandPaletteVisible: Bool = false
     // Frame of the URL bar within the window; used to anchor the mini palette precisely
     @Published var urlBarFrame: CGRect = .zero
     @Published var shouldShowZoomPopup: Bool = false
@@ -552,12 +551,13 @@ class BrowserManager: ObservableObject {
         // compile after a list change is several seconds, so the wait is capped at 2s.
         if !startupWaitedForContentBlocker, !contentBlockerManager.isEnabled,
            let activation = contentBlockerManager.activationTask {
-            startupWaitedForContentBlocker = true
             Task { @MainActor [weak self, weak windowState] in
                 let interval = BrowserPerformance.signposter.beginInterval("StartupBlockerWait")
                 _ = await TaskDeadline.wait(for: activation, timeout: .seconds(2))
                 BrowserPerformance.signposter.endInterval("StartupBlockerWait", interval)
                 guard let self, let windowState else { return }
+                // Set after the wait, so every window opened at launch waits too.
+                self.startupWaitedForContentBlocker = true
                 self.applyStartupLoadMode(for: windowState)
             }
             return
@@ -815,7 +815,7 @@ class BrowserManager: ObservableObject {
 
     /// Opens the Boost panel over the selected page. Nothing is saved until the person saves.
     func openBoostPanel(in windowState: BrowserWindowState) {
-        guard let url = tabs.selectedSession(in: windowState)?.url,
+        guard let url = tabs.shownSession(in: windowState)?.url,
               url.scheme == "http" || url.scheme == "https",
               !Boost.normalizeHost(url.host ?? "").isEmpty
         else { return }
@@ -995,7 +995,6 @@ class BrowserManager: ObservableObject {
         windowState.sidebarContentWidth = max(sidebarWidth - 16, 0)
         windowState.isSidebarVisible = isSidebarVisible
         windowState.savedSidebarWidth = savedSidebarWidth
-        windowState.isCommandPaletteVisible = false
         windowState.sidebarPiPController = SidebarPiPController(windowState: windowState)
         // NSWindow reference is set by WindowFocusBridge.attach in ContentView
         windowState.urlBarFrame = urlBarFrame
@@ -1021,7 +1020,6 @@ class BrowserManager: ObservableObject {
         if windowState.isIncognito {
             gradientColorManager.setImmediate(.incognito)
         }
-        isCommandPaletteVisible = windowState.isCommandPaletteVisible
         // The newly active window's space is the app's login context.
         windowSpaceChanged(windowState)
         moveSidebarPiP(to: windowState)
@@ -1236,9 +1234,7 @@ class BrowserManager: ObservableObject {
     /// Shows History as a page over the web content, as Arc does; again hides it.
     func showHistory() {
         guard let windowState = windowRegistry?.activeWindow else { return }
-        withAnimation(NookDesign.Motion.standard) {
-            windowState.isHistoryPageVisible.toggle()
-        }
+        windowState.isHistoryPageVisible.toggle()
     }
 
     // MARK: - Tab Closure Undo Notification

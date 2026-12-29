@@ -141,10 +141,13 @@ extension BrowserManager: TabEventObserver {
         }
         // Private pages report activation for extensions and the zoom readout only.
         guard !session.isPrivate else { return }
-        // The loaded-page budget was only ever reached from startup warming and split view, so
-        // opening tabs by hand never checked it and no cap could bind.
-        compositorManager.pageActivated(session.itemID)
         updateSidebarPiP(new: session, previous: previous)
+    }
+
+    func tabLoaded(_ session: PageSession) {
+        guard !session.isPrivate else { return }
+
+        compositorManager.pageLoaded(session.itemID)
     }
 
     func tabClosed(itemID: UUID) {
@@ -285,16 +288,24 @@ extension BrowserManager: AlertPresenter {
         return alert
     }
 
+    /// Shows a page's dialog on its window. A tab in the background asks once it is shown.
+    private func whenShown(_ webView: WKWebView, orDrop drop: @escaping () -> Void, _ show: @escaping (NSWindow) -> Void) {
+        let ask = { if let window = webView.window { show(window) } else { drop() } }
+        guard let session = (webView as? SessionWebView)?.owningSession else { return ask() }
+        session.whenShown(webView, ask, orDrop: drop)
+    }
+
     func presentAlert(
         message: String, host: String, over webView: WKWebView,
         onSuppress: (() -> Void)?, completion: @escaping () -> Void
     ) {
         let alert = pageDialog(
             host: host, fallbackTitle: "JavaScript Alert", message: message, suppressible: onSuppress != nil)
-        guard let window = webView.window else { return completion() }
-        alert.beginSheetModal(for: window) { _ in
-            if alert.suppressionButton?.state == .on { onSuppress?() }
-            completion()
+        whenShown(webView, orDrop: { completion() }) { window in
+            alert.beginSheetModal(for: window) { _ in
+                if alert.suppressionButton?.state == .on { onSuppress?() }
+                completion()
+            }
         }
     }
 
@@ -305,10 +316,11 @@ extension BrowserManager: AlertPresenter {
         let alert = pageDialog(
             host: host, fallbackTitle: "JavaScript Confirm", message: message, suppressible: onSuppress != nil)
         alert.addButton(withTitle: "Cancel")
-        guard let window = webView.window else { return completion(false) }
-        alert.beginSheetModal(for: window) {
-            if alert.suppressionButton?.state == .on { onSuppress?() }
-            completion($0 == .alertFirstButtonReturn)
+        whenShown(webView, orDrop: { completion(false) }) { window in
+            alert.beginSheetModal(for: window) {
+                if alert.suppressionButton?.state == .on { onSuppress?() }
+                completion($0 == .alertFirstButtonReturn)
+            }
         }
     }
 
@@ -321,8 +333,9 @@ extension BrowserManager: AlertPresenter {
         alert.informativeText = detail
         alert.addButton(withTitle: allowTitle)
         alert.addButton(withTitle: denyTitle)
-        guard let window = webView.window else { return completion(false) }
-        alert.beginSheetModal(for: window) { completion($0 == .alertFirstButtonReturn) }
+        whenShown(webView, orDrop: { completion(false) }) { window in
+            alert.beginSheetModal(for: window) { completion($0 == .alertFirstButtonReturn) }
+        }
     }
 
     func presentPrompt(
@@ -335,10 +348,11 @@ extension BrowserManager: AlertPresenter {
         let textField = NSTextField(frame: NSRect(x: 0, y: 0, width: 300, height: 24))
         textField.stringValue = defaultText ?? ""
         alert.accessoryView = textField
-        guard let window = webView.window else { return completion(nil) }
-        alert.beginSheetModal(for: window) {
-            if alert.suppressionButton?.state == .on { onSuppress?() }
-            completion($0 == .alertFirstButtonReturn ? textField.stringValue : nil)
+        whenShown(webView, orDrop: { completion(nil) }) { window in
+            alert.beginSheetModal(for: window) {
+                if alert.suppressionButton?.state == .on { onSuppress?() }
+                completion($0 == .alertFirstButtonReturn ? textField.stringValue : nil)
+            }
         }
     }
 

@@ -214,13 +214,6 @@ public final class PageSession: NSObject, Identifiable {
     @ObservationIgnored public var isOptionKeyDown: Bool = false
     @ObservationIgnored public var onLinkHover: ((String?) -> Void)? = nil
     @ObservationIgnored public var onCommandHover: ((String?) -> Void)? = nil
-    /// 最近一次鼠标悬停到的链接（由页面内的 hover 脚本上报，每次悬停变化都会更新）。
-    ///
-    /// 供鼠标中键使用：中键点击时直接用这个值开新标签，不必再为了取链接做一次
-    /// 坐标换算 + `elementFromPoint` 异步求值，也不会漏掉 JS 动态生成的链接。
-    /// 标 `@ObservationIgnored` 是必须的 —— `PageSession` 是 `@Observable`，否则每次
-    /// 鼠标划过链接都会触发整页重渲染。
-    @ObservationIgnored public var currentHoveredLink: String? = nil
     @ObservationIgnored public var pendingContextMenuPayload: WebContextMenuPayload?
 
     // MARK: - OAuth Flow State
@@ -256,10 +249,15 @@ public final class PageSession: NSObject, Identifiable {
     @ObservationIgnored var moreDownloadsAllowed: Bool?
     @ObservationIgnored var downloadDecisionsWaiting: [(Bool) -> Void] = []
     @ObservationIgnored var clickedRequestURLs: [URL] = []
+    /// Opened in the background this session, as against a saved tab warmed at launch.
+    @ObservationIgnored public internal(set) var openedInBackground = false
+    /// What the page asked while no window showed it (`whenShown`).
+    @ObservationIgnored var waitingQuestions: [(webView: WKWebView, ask: () -> Void, drop: () -> Void)] = []
     /// The page's main response said `Cache-Control: no-store`, so its text stays out of history.
     @ObservationIgnored var pageAskedNotToStore = false
     @ObservationIgnored var hasFavicon: Bool = false
-    @ObservationIgnored var faviconFetchInFlight: Bool = false
+    /// The cache key a favicon fetch is running for, so one page load starts one.
+    @ObservationIgnored var faviconFetchingKey: String?
     @ObservationIgnored var faviconFetchAttempts: Int = 0
     static let maxFaviconRetries = 3
 
@@ -434,8 +432,9 @@ public final class PageSession: NSObject, Identifiable {
         // page during early document phases.
         if !didNotifyOpenToExtensions {
             controller?.tabEvents?.tabOpened(self)
-            if controller?.activeWindowSession === self {
-                controller?.tabEvents?.tabActivated(new: self, previous: nil)
+            if let controller, let window = controller.windowRegistry.activeWindow,
+               controller.controllableSession(in: window) === self {
+                controller.tabEvents?.tabActivated(new: self, previous: nil)
             }
             didNotifyOpenToExtensions = true
         }
@@ -528,6 +527,7 @@ public final class PageSession: NSObject, Identifiable {
     /// Releases every web view for this page (primary and window clones) and resets
     /// live state. The item and its URL stay; selecting it again loads a fresh view.
     public func unload() {
+        dropWaitingQuestions()
         let interval = BrowserPerformance.signposter.beginInterval("TabEviction")
         defer { BrowserPerformance.signposter.endInterval("TabEviction", interval) }
         let primary = primaryWebView
@@ -562,6 +562,29 @@ public final class PageSession: NSObject, Identifiable {
         hasVideoContent = false
         // Also covers `tearDown`, which unloads first.
         switcherSnapshot = nil
+    }
+
+    /// Runs `ask` once `webView` is in a window: at once for a tab on screen, else when its tab is
+    /// shown. `drop` answers for a page that goes away unseen; WebKit throws on an unanswered handler.
+    public func whenShown(_ webView: WKWebView, _ ask: @escaping () -> Void, orDrop drop: @escaping () -> Void) {
+        if isAgentPage || webView.window != nil { return ask() }
+        waitingQuestions.append((webView, ask, drop))
+    }
+
+    /// A page's view entered a window: its questions show after the tab switch, once the view has settled.
+    public func askWaitingQuestions() {
+        guard !waitingQuestions.isEmpty else { return }
+        DispatchQueue.main.async { [self] in
+            let waiting = waitingQuestions
+            waitingQuestions = []
+            waiting.forEach { whenShown($0.webView, $0.ask, orDrop: $0.drop) }
+        }
+    }
+
+    func dropWaitingQuestions() {
+        let waiting = waitingQuestions
+        waitingQuestions = []
+        waiting.forEach { $0.drop() }
     }
 
     /// Final cleanup when the page ends (item closed, pinned page closed, window closed).
@@ -843,12 +866,9 @@ public final class PageSession: NSObject, Identifiable {
 
     /// Starts a favicon fetch when none has loaded yet, up to `maxFaviconRetries` failures.
     public func ensureFaviconLoaded() {
-        guard !hasFavicon, !faviconFetchInFlight else { return }
-        guard faviconFetchAttempts < Self.maxFaviconRetries else { return }
-        faviconFetchInFlight = true
+        guard !hasFavicon, faviconFetchAttempts < Self.maxFaviconRetries else { return }
         Task { @MainActor in
             await fetchAndSetFavicon(for: url)
-            faviconFetchInFlight = false
         }
     }
 
@@ -879,6 +899,9 @@ public final class PageSession: NSObject, Identifiable {
             guard await FaviconCache.shared.isStale(cacheKey) else { return }
         }
 
+        guard faviconFetchingKey != cacheKey else { return }
+        faviconFetchingKey = cacheKey
+        defer { if faviconFetchingKey == cacheKey { faviconFetchingKey = nil } }
         faviconFetchAttempts += 1
 
         // FaviconFinder parses HTML <link> tags, then falls back to /favicon.ico. It only
@@ -907,8 +930,9 @@ public final class PageSession: NSObject, Identifiable {
     }
 
     private static func fetchFaviconImage(for url: URL) async -> PlatformImage? {
+        guard let site = FaviconCache.siteURL(for: url) else { return nil }
         do {
-            let favicon = try await FaviconFinder(url: url)
+            let favicon = try await FaviconFinder(url: site)
                 .fetchFaviconURLs()
                 .download()
                 .largest()

@@ -311,13 +311,16 @@ struct WebsiteView: View {
             }
 
             // History, as a page over the web content (Cmd-Y).
-            if windowState.isHistoryPageVisible {
-                HistoryPageView()
-                    .environmentObject(browserManager)
-                    .environment(windowState)
-                    .clipShape(webViewClipShape)
-                    .transition(.opacity.combined(with: .scale(scale: 0.99)))
+            ZStack {
+                if windowState.isHistoryPageVisible {
+                    HistoryPageView()
+                        .environmentObject(browserManager)
+                        .environment(windowState)
+                        .clipShape(webViewClipShape)
+                        .transition(.opacity.combined(with: .scale(scale: 0.99)))
+                }
             }
+            .animation(NookDesign.Motion.standard, value: windowState.isHistoryPageVisible)
 
             // Split preview overlay - shows cards during drag operations
             if splitManager.getSplitState(for: windowState.id).isPreviewActive {
@@ -714,7 +717,7 @@ struct TabCompositorWrapper: NSViewRepresentable {
             if previousCurrentId != currentId {
                 windowState.endTabSwitch()
                 DispatchQueue.main.async {
-                    guard let window = nsView.window else { return }
+                    guard let window = nsView.window, windowState.commandPalette?.isVisible != true else { return }
                     for subview in nsView.subviews.reversed() {
                         if subview is SplitDropCaptureView { continue }
                         if let webView = subview as? WKWebView, !webView.isHidden {

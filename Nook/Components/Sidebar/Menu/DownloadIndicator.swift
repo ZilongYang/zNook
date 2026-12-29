@@ -12,63 +12,31 @@ import NookDesign
 struct DownloadIndicator: View {
     @EnvironmentObject var browserManager: BrowserManager
 
-    /// The newest active download. `.first` was whichever the dictionary yielded, so with two
-    /// running the ring could jump between them.
-    var currentDownload: Download? {
-        browserManager.downloadManager.activeDownloads.max { $0.startDate < $1.startDate }
-    }
-
     var body: some View {
-        Group {
-            if let download = currentDownload {
-                CircularProgressView(progress: download.progress)
-                    .transition(.slideFromTop)
-            }
+        let download = browserManager.downloadManager.currentTransfer
+
+        ZStack {
+            if let download { ProgressRing(progress: download.progress) }
         }
-        .animation(NookDesign.Motion.spring, value: currentDownload?.id)
+        .frame(width: 20, height: 20)
+        .animation(NookDesign.Motion.spring, value: download?.id)
+        .allowsHitTesting(false)
     }
 }
 
-extension AnyTransition {
-    static var slideFromTop: AnyTransition {
-        .asymmetric(
-            insertion: .offset(y: -10).combined(with: .opacity),
-            removal: .offset(y: -30).combined(with: .opacity)
-        )
-    }
-}
-
-struct CircularProgressView: View {
+struct ProgressRing: View {
     let progress: Double
 
     var body: some View {
         ZStack {
             Circle()
-                .fill(.clear)
-                .frame(width: 20, height: 20)
-            Image(systemName: "arrow.down")
-                .font(NookDesign.Font.caption)
-                .foregroundStyle(Color.primary)
-                .frame(width: 20, height: 20)
-
-            Circle()
-                .stroke(
-                    Color.secondary.opacity(0.4),
-                    lineWidth: 4
-                )
-                .frame(width: 20, height: 20)
+                .stroke(Color.secondary.opacity(0.4), lineWidth: 4)
             Circle()
                 .trim(from: 0, to: progress)
-                .stroke(
-                    Color.primary,
-                    style: StrokeStyle(
-                        lineWidth: 3,
-                        lineCap: .round
-                    )
-                )
+                .stroke(Color.primary, style: StrokeStyle(lineWidth: 3, lineCap: .round))
                 .rotationEffect(.degrees(-90))
                 .animation(NookDesign.Motion.standard, value: progress)
-                .frame(width: 20, height: 20)
         }
+        .frame(width: 20, height: 20)
     }
 }

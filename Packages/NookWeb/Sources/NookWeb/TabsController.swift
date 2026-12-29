@@ -412,14 +412,24 @@ public final class TabsController {
         window.selectedItemID.flatMap { session(for: $0) }
     }
 
+    /// The selected page while the person can see it: nil under the History page.
+    public func shownSession(in window: BrowserWindowState) -> PageSession? {
+        window.shownItemID.flatMap { session(for: $0) }
+    }
+
     /// The active window's selected page, when that window holds the live page. Commands never
-    /// reach a page another window holds; the user moves it first.
+    /// reach a page another window holds (the user moves it first) or one under History.
     public var activeWindowSession: PageSession? {
-        windowRegistry.activeWindow.flatMap { controllableSession(in: $0) }
+        windowRegistry.activeWindow.flatMap { commandSession(in: $0) }
+    }
+
+    /// `controllableSession(in:)` for the person's commands: nil while History covers the page.
+    public func commandSession(in window: BrowserWindowState) -> PageSession? {
+        window.isHistoryPageVisible ? nil : controllableSession(in: window)
     }
 
     /// The window's selected page for actions (navigation, reload, find, zoom): nil while another
-    /// window holds it. Display code uses `selectedSession(in:)`.
+    /// window holds it. Display code uses `shownSession(in:)`.
     public func controllableSession(in window: BrowserWindowState) -> PageSession? {
         guard let session = selectedSession(in: window), !isPageShownElsewhere(session.itemID, from: window) else { return nil }
         return session
@@ -430,12 +440,16 @@ public final class TabsController {
         window.spaceID.map(displayOrder(inSpace:)) ?? []
     }
 
-    /// The extension adapters keep this per space until Observation reports a change
-    /// (`ExtensionTabOrder.swift` in the app), so it must read only observed state.
     public func displayOrder(inSpace spaceID: UUID) -> [UUID] {
         guard let owner = owner(ofSpace: spaceID) else { return [] }
         let favorites = tree(owner).favorites(of: spaceID).map(\.id)
         return favorites + rows(space: spaceID).filter { !$0.item.isFolder }.map(\.item.id)
+    }
+
+    /// Every tab of a space, closed folders and trails included: the list extensions get. They
+    /// keep it per space until Observation reports a change, so it must read only observed state.
+    public func allTabs(inSpace spaceID: UUID) -> [UUID] {
+        owner(ofSpace: spaceID).map { tree($0).tabIDs(inSpace: spaceID) } ?? []
     }
 
     public func isVisibleInAnyWindow(_ itemID: UUID) -> Bool {
@@ -716,6 +730,7 @@ public final class TabsController {
             window.selectedItemBySpace = record.selectedItemBySpace.filter { tree.item($0.value) != nil }
             window.split = record.split
             window.pendingFrame = record.frame
+            window.pendingFullScreen = record.isFullScreen ?? false
             window.applyPendingFrame()
             device.windows[index].id = window.id
         }
@@ -757,14 +772,18 @@ public final class TabsController {
     public func mirror(_ window: BrowserWindowState) {
         guard window.privateTree == nil else { return }
         // No window yet (attach runs first) or one in full screen keeps the frame it had.
-        let frame = window.windowHandle?.frameString ?? device.windows.first { $0.id == window.id }?.frame
+        let saved = device.windows.first { $0.id == window.id }
+        let frame = window.windowHandle?.frameString ?? saved?.frame
         let record = WindowRecord(
             id: window.id, spaceID: window.spaceID, selectedItemBySpace: window.selectedItemBySpace,
-            split: window.split, frame: frame)
+            split: window.split, frame: frame,
+            isFullScreen: window.windowHandle?.isFullScreen ?? saved?.isFullScreen)
         if let index = device.windows.firstIndex(where: { $0.id == window.id }) {
             guard device.windows[index] != record else { return }
             device.windows[index] = record
         } else {
+            // A late page selection must not bring a closed window back at the next launch.
+            guard allWindows.contains(where: { $0.id == window.id }) else { return }
             device.windows.append(record)
         }
         save()

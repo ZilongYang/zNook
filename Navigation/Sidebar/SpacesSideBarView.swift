@@ -95,6 +95,7 @@ struct SpacesSideBarView: View {
             if nookSettings.sidebarPosition != .left {
                 titleRow
                     .padding(.horizontal, NookDesign.Spacing.sidebarInset)
+                    .background { Color.clear.conditionalWindowDrag() }
             }
 
             // Header (URL bar and its anchored suggestions)
@@ -170,6 +171,7 @@ struct SpacesSideBarView: View {
                     .frame(height: NookDesign.Spacing.sidebarTop)
                     .padding(.leading, NookDesign.SidebarChrome.trafficLightsInset)
                     .padding(.trailing, NookDesign.Spacing.sidebarInset)
+                    .background { Color.clear.conditionalWindowDrag() }
             }
         }
         .padding(.bottom, NookDesign.Spacing.sidebarInset)
@@ -367,6 +369,8 @@ struct SpacesSideBarView: View {
     // MARK: - Helper Functions
 
     private func handleMenuTap() {
+        // The button is a download arrow then, so it leads to the download.
+        if browserManager.downloadManager.currentTransfer != nil { windowState.sidebarMenuSelectedTab = .downloads }
         LibraryMotion.present(windowState)
     }
 
@@ -400,8 +404,6 @@ struct SpacesSideBarView: View {
                 .environment(windowState)
                 .environment(windowRegistry)
                 .environment(\.nookSettings, nookSettings)
-                .padding(.horizontal, NookDesign.Spacing.sidebarInset)
-                .padding(.bottom, NookDesign.Spacing.sectionGap)
             }
 
             // Between favorites and pinned tabs, as in Arc.

@@ -60,36 +60,39 @@ final class AuthenticationManager: NSObject {
                 return true
             }
 
-            presentBasicCredentialPrompt(for: challenge, tab: tab) { credential in
-                if let credential {
-                    completionHandler(.useCredential, credential)
-                } else {
-                    completionHandler(.performDefaultHandling, nil)
+            tab.whenShown(tab.activeWebView, { [self] in
+                presentBasicCredentialPrompt(for: challenge, tab: tab) { credential in
+                    if let credential {
+                        completionHandler(.useCredential, credential)
+                    } else {
+                        completionHandler(.performDefaultHandling, nil)
+                    }
                 }
-            }
+            }, orDrop: { completionHandler(.performDefaultHandling, nil) })
             return true
         case NSURLAuthenticationMethodServerTrust:
-            if let trust = challenge.protectionSpace.serverTrust {
-                var error: CFError?
-                if SecTrustEvaluateWithError(trust, &error) {
-                    completionHandler(.useCredential, URLCredential(trust: trust))
-                } else if LocalNetworkHost.contains(challenge.protectionSpace.host) {
-                    // Local network hosts (routers, NAS devices, IoT, etc.) are usually
-                    // self-signed: accept once the user has confirmed this certificate
-                    confirmUntrustedCertificate(trust, for: challenge.protectionSpace, tab: tab) { accepted in
-                        if accepted {
-                            completionHandler(.useCredential, URLCredential(trust: trust))
-                        } else {
-                            completionHandler(.performDefaultHandling, nil)
-                        }
-                    }
-                } else {
-                    // Default handling rejects the trust as a certificate error, which lets WebKit
-                    // fall back to HTTP on an upgraded load. Cancelling (-999) leaves the tab stuck.
-                    completionHandler(.performDefaultHandling, nil)
-                }
-            } else {
+            let space = challenge.protectionSpace
+            // Default handling reports a bad certificate as an error WebKit can fall back to HTTP
+            // from. Cancelling (-999) leaves the tab stuck.
+            guard let trust = space.serverTrust, LocalNetworkHost.contains(space.host) else {
                 completionHandler(.performDefaultHandling, nil)
+                return true
+            }
+            Task {
+                // Evaluation can wait on the network, so it stays off the main thread.
+                if await Task.detached(operation: { SecTrustEvaluateWithError(trust, nil) }).value {
+                    completionHandler(.useCredential, URLCredential(trust: trust))
+                    return
+                }
+                // Local network hosts (routers, NAS devices, IoT, etc.) are usually
+                // self-signed: accept once the user has confirmed this certificate
+                confirmUntrustedCertificate(trust, for: space, tab: tab) { accepted in
+                    if accepted {
+                        completionHandler(.useCredential, URLCredential(trust: trust))
+                    } else {
+                        completionHandler(.performDefaultHandling, nil)
+                    }
+                }
             }
             return true
         case NSURLAuthenticationMethodClientCertificate:
@@ -139,6 +142,13 @@ final class AuthenticationManager: NSObject {
         // Same rule as credential prompts: no alert over a page for another host's resource.
         guard Self.isPageHost(space.host, of: tab) else { return completion(false) }
 
+        // A background tab asks once it is shown. It starts over then: another tab may have settled it.
+        guard let window = tab.activeWebView.window else {
+            return tab.whenShown(tab.activeWebView, { [self] in
+                confirmUntrustedCertificate(trust, for: space, tab: tab, completion: completion)
+            }, orDrop: { completion(false) })
+        }
+
         let pendingKey = "\(key) \(fingerprint) \(isPrivate)"
         if pendingCertificateDecisions[pendingKey] != nil {
             pendingCertificateDecisions[pendingKey]?.append(completion)
@@ -169,11 +179,7 @@ final class AuthenticationManager: NSObject {
             self.pendingCertificateDecisions.removeValue(forKey: pendingKey)?.forEach { $0(accepted) }
         }
 
-        if let window = tab.activeWebView.window {
-            alert.beginSheetModal(for: window, completionHandler: finish)
-        } else {
-            finish(alert.runModal())
-        }
+        alert.beginSheetModal(for: window, completionHandler: finish)
     }
 
     // MARK: - Basic Auth Prompt

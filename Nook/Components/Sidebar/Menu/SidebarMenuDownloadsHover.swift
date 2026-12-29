@@ -52,7 +52,8 @@ struct SidebarMenuHoverDownloads: View {
             }
         }
         .onChange(of: downloads.count) { _, count in
-            updateItemsVisible(count: count)
+            // A row came or went while the card is out: the rest stay put.
+            itemsVisible = Array(repeating: isVisible, count: count)
         }
     }
 
@@ -99,26 +100,12 @@ struct SidebarMenuHoverDownloadItem: View {
         return download.startDate.formatted(.relative(presentation: .named, unitsStyle: .wide))
     }
 
-    private var statusText: String {
-        switch download.state {
-        case .downloading:
-            return download.formattedProgress
-        case .completed:
-            return timeAgoText
-        case .failed:
-            return "Failed"
-        case .cancelled:
-            return "Cancelled"
-        case .pending:
-            return "Pending"
-        }
-    }
-
     var body: some View {
         HStack(alignment: .center, spacing: NookDesign.Spacing.md) {
             Group {
                 if download.state == .downloading {
-                    CircularProgressView(progress: download.progress)
+                    ProgressRing(progress: download.progress)
+                        .overlay { Image(systemName: "arrow.down").font(NookDesign.Font.caption) }
                 } else {
                     // A page-like tile: the file's own preview filling a small rounded card.
                     Image(nsImage: download.downloadThumbnail ?? download.icon)
@@ -146,21 +133,20 @@ struct SidebarMenuHoverDownloadItem: View {
                     .truncationMode(.tail)
 
                 // Bytes while they are moving; otherwise the state in a word.
-                Group {
-                    if download.state == .downloading {
-                        Text(
-                            "\(download.formattedDownloadedSize)/\(download.formattedFileSize) • \(download.formattedTimeRemaining)"
-                        )
-                    } else {
-                        Text(statusText)
-                    }
+                let status = download.state == .completed ? timeAgoText : download.statusText
+                ViewThatFits(in: .horizontal) {
+                    Text(status)
+                    Text(download.timeLeftText ?? status)
                 }
                 .font(NookDesign.Font.body)
+                .monospacedDigit()
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
             }
 
             Spacer(minLength: 0)
+
+            if download.isRunning { CancelDownloadButton(download: download) }
         }
         .frame(maxWidth: .infinity)
         .padding(.horizontal, NookDesign.Spacing.xs)

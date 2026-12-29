@@ -31,6 +31,10 @@ public class SearchManager {
     private var historyRows: [SearchSuggestion] = []
     private var webRows: [SearchSuggestion] = []
     private var textRows: [SearchSuggestion] = []
+    private var tabRows: [SearchSuggestion] = []
+    /// The space the local rows are for, and the query the web rows or their pending request are for.
+    private var localSpace: UUID?
+    private var webQuery: String?
     private var searchGeneration = UUID()
     private weak var tabs: TabsController?
     private weak var window: BrowserWindowState?
@@ -60,6 +64,14 @@ public class SearchManager {
         public init(text: String, type: SuggestionType) {
             self.text = text
             self.type = type
+        }
+
+        /// An open tab or a history page, not a web search or address.
+        public var isLocal: Bool {
+            switch type {
+            case .tab, .history: return true
+            case .search, .url: return false
+            }
         }
         
         public enum SuggestionType {
@@ -99,14 +111,30 @@ public class SearchManager {
     }
     
     @MainActor public func searchSuggestions(for query: String, includeWebSuggestions: Bool = true) {
-        searchTask?.cancel()
         historyTask?.cancel()
         let generation = UUID()
         searchGeneration = generation
-        isLoading = false
-        if !includeWebSuggestions { webRows = [] }
         updateSpaceContext()
         let space = currentSpaceId
+
+        if space != localSpace {
+            autofillHost = nil
+            historyRows = []
+            textRows = []
+            localSpace = space
+        }
+
+        let keepsWeb = includeWebSuggestions && query == webQuery && (!webRows.isEmpty || searchTask != nil)
+
+        if !keepsWeb {
+            searchTask?.cancel()
+            searchTask = nil
+            webQuery = nil
+            isLoading = false
+        }
+
+        if !includeWebSuggestions { webRows = [] }
+
         guard !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             autofillTask?.cancel()
             autofillHost = nil
@@ -127,10 +155,10 @@ public class SearchManager {
             self.autofillHost = host
         }
 
-        let tabs = Array(searchTabs(for: query).prefix(3))
+        tabRows = Array(searchTabs(for: query).prefix(3))
         // Paint what is already known for this keystroke, carrying each leg's last rows. The
         // palette puts its own row for the typed text above these.
-        compose(tabs: tabs)
+        compose()
 
         // History is a local lookup, so it runs on this keystroke rather than waiting for a pause
         // in typing. Only the network request is debounced.
@@ -142,35 +170,37 @@ public class SearchManager {
             guard !Task.isCancelled, self.searchGeneration == generation,
                   self.window?.spaceID == space else { return }
             self.historyRows = history
-            self.compose(tabs: tabs)
+            self.compose()
             // Page text second, so title and URL matches paint without waiting on it.
             let text = await self.searchPageText(for: query)
             guard !Task.isCancelled, self.searchGeneration == generation,
                   self.window?.spaceID == space else { return }
             self.textRows = text
-            self.compose(tabs: tabs)
+            self.compose()
         }
 
         // Inline address editing may request local history only. In particular, a
         // complete URL must not be sent to the remote suggestion provider.
-        guard includeWebSuggestions else { return }
+        guard includeWebSuggestions, !keepsWeb else { return }
+
+        webQuery = query
         isLoading = true
         searchTask = Task { [weak self] in
             do { try await Task.sleep(for: .milliseconds(125)) } catch { return }
             guard let self, !Task.isCancelled else { return }
             let webSuggestions = await self.fetchWebSuggestions(for: query)
-            guard !Task.isCancelled, self.searchGeneration == generation,
-                  self.window?.spaceID == space else { return }
+            guard !Task.isCancelled, self.webQuery == query else { return }
             self.webRows = webSuggestions
-            self.compose(tabs: tabs)
+            self.searchTask = nil
+            self.compose()
             self.isLoading = false
         }
     }
 
     /// Rebuilds the visible list from the query's local rows plus whatever each leg last returned.
-    @MainActor private func compose(tabs: [SearchSuggestion]) {
+    @MainActor private func compose() {
         // A page that is already an open tab shows once, as the tab.
-        let open = Set(tabs.compactMap { row -> String? in
+        let open = Set(tabRows.compactMap { row -> String? in
             if case .tab(let match) = row.type { return Self.pageKey(match.url) }
             return nil
         })
@@ -187,7 +217,14 @@ public class SearchManager {
             if case .history(let entry) = row.type { return !shown.contains(Self.pageKey(entry.url)) }
             return false
         }
-        updateSuggestionsIfNeeded(Array((tabs + history + Array(text.prefix(3)) + webRows).prefix(5)))
+        updateSuggestionsIfNeeded(Array((tabRows + history + Array(text.prefix(3)) + webRows).prefix(5)))
+    }
+
+    /// Whether an open tab or a history page has every word of `query`. Leaves the rows alone.
+    @MainActor public func hasLocalMatch(for query: String) async -> Bool {
+        if !searchTabs(for: query, limit: 1).isEmpty { return true }
+        if let found = await historyManager?.searchHistory(query: query, offset: 0, limit: 1), !found.entries.isEmpty { return true }
+        return await !searchPageText(for: query).isEmpty
     }
 
     /// History rows found by words in the page's text, when that setting is on.
@@ -216,6 +253,8 @@ public class SearchManager {
     /// The open tabs for an empty field, most recently used first.
     @MainActor public func showOpenTabs(limit: Int = 5) {
         searchTask?.cancel()
+        searchTask = nil
+        webQuery = nil
         historyTask?.cancel()
         autofillTask?.cancel()
         searchGeneration = UUID()
@@ -236,7 +275,7 @@ public class SearchManager {
         let spaces = [spaceID] + tabs.spaces(visibleIn: window).map(\.id).filter { $0 != spaceID }
         // The agent's tabs are not the person's to switch to.
         let items = spaces.filter { $0 != tabs.agentSpaceID }.flatMap { tabs.items(inSpace: $0) }
-            .filter { $0.id != window.selectedItemID }
+            .filter { $0.id != window.shownItemID }
         let here = Set(tabs.items(inSpace: spaceID).map(\.id))
         let matches: [TabMatch] = items.compactMap { item in
             let session = tabs.session(for: item.id)
@@ -377,6 +416,8 @@ public class SearchManager {
     
     public func clearSuggestions() {
         searchTask?.cancel()
+        searchTask = nil
+        webQuery = nil
         historyTask?.cancel()
         autofillTask?.cancel()
         autofillHost = nil
