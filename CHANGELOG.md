@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.8.2
+
+### zNook
+
+- 修复后台打开 YouTube 链接（Cmd+单击 / 中键）切过去不能自动播放的问题：Allow All 时显式按 WebKit 策略放行
+- 可见后重试遇到 AbortError 时等待媒体就绪并退避重试
+- 页面静音回退时原生重试恢复声音
+- Stop Media with Sound / Never Auto-Play 仍保持拦截
+
 ## 1.8.1
 
 ### zNook
