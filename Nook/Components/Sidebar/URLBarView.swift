@@ -149,7 +149,7 @@ struct URLBarView: View {
                 .modifier(AddressActivationAccessibility(enabled: !isEditing) {
                     beginEditing(addressText(for: session) ?? item.url?.absoluteString ?? "")
                 })
-                .help("Search or Enter URL...")
+                .help("Search or Enter URL…")
                 .nookFloatingSurface(in: NookDesign.Radius.shape(NookDesign.Radius.md))
             } else {
                 sidebarAddress(session: session)
@@ -199,7 +199,7 @@ struct URLBarView: View {
                             Image(systemName: windowState.isHistoryPageVisible ? "clock.arrow.circlepath" : "magnifyingglass")
                                 .font(.system(size: NookDesign.Size.rowGlyph, weight: .medium))
                                 .foregroundStyle(textColor)
-                            Text(windowState.isHistoryPageVisible ? "History" : "Search or Enter URL...")
+                            Text(windowState.isHistoryPageVisible ? "History" : "Search or Enter URL…")
                                 .font(NookDesign.Font.secondary)
                                 .foregroundStyle(textColor)
                         }
@@ -299,7 +299,7 @@ struct URLBarView: View {
                                     onEndEditing: cancelEditing)
                 .frame(height: 22)
         } else {
-            TextField("Search or Enter URL...", text: $addressText)
+            TextField("Search or Enter URL…", text: $addressText)
                 .textFieldStyle(.plain)
                 .font(NookDesign.Font.secondary)
                 .focused($addressFocused)
@@ -788,7 +788,7 @@ private struct SplitAddressSearchField: NSViewRepresentable {
 
     func makeNSView(context: Context) -> Field {
         let field = Field()
-        field.placeholderString = "Search or Enter URL..."
+        field.placeholderString = String(localized: "Search or Enter URL…")
         field.font = .systemFont(ofSize: 14)
         field.isBordered = false
         field.drawsBackground = false
@@ -796,7 +796,7 @@ private struct SplitAddressSearchField: NSViewRepresentable {
         field.usesSingleLineMode = true
         field.stringValue = text
         field.delegate = context.coordinator
-        field.setAccessibilityLabel("Search or Enter URL...")
+        field.setAccessibilityLabel(String(localized: "Search or Enter URL…"))
         return field
     }
 

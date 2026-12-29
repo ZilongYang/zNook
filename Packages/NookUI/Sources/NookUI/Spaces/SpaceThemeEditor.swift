@@ -221,7 +221,7 @@ struct ThemeCanvas: View {
                 Image(systemName: theme.wheel == .analogous ? "circle.lefthalf.filled" : "circle.righthalf.filled")
             }
             .disabled(theme.colorCount <= 1)
-            .help(theme.wheel == .analogous ? "Analogous colors" : "Complementary colors")
+            .help(theme.wheel == .analogous ? String(localized: "Analogous colors") : String(localized: "Complementary colors"))
 
             Button {
                 withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { theme.colorCount += 1 }
@@ -244,9 +244,9 @@ private struct ModePicker: View {
 
     var body: some View {
         HStack(spacing: NookDesign.Spacing.xs) {
-            item(.auto, symbol: "sparkles", help: "Automatic")
-            item(.light, symbol: "sun.max", help: "Light")
-            item(.dark, symbol: "moon.stars", help: "Dark")
+            item(.auto, symbol: "sparkles", help: String(localized: "Automatic"))
+            item(.light, symbol: "sun.max", help: String(localized: "Light"))
+            item(.dark, symbol: "moon.stars", help: String(localized: "Dark"))
         }
     }
 
@@ -330,7 +330,7 @@ private struct ThemeSwatches: View {
         .buttonStyle(NookIconButtonStyle(size: NookDesign.Size.rowButton))
         .foregroundStyle(.secondary)
         .disabled(!ThemePresets.pages.indices.contains(target))
-        .accessibilityLabel(target < page ? "Previous presets" : "Next presets")
+        .accessibilityLabel(target < page ? String(localized: "Previous presets") : String(localized: "Next presets"))
     }
 
     private func swatch(_ preset: ThemePresets.Preset) -> some View {

@@ -31,7 +31,7 @@ struct SidebarUpdateNotification: View {
         if settingsManager.debugToggleUpdateNotification {
             return BrowserManager.UpdateAvailability(
                 version: "9999.0",
-                shortVersion: "Preview Build",
+                shortVersion: String(localized: "Preview Build"),
                 releaseNotesURL: nil,
                 isDownloaded: true
             )

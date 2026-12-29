@@ -111,7 +111,7 @@ public struct SpaceIconPicker: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(value.isEmpty ? "Dot" : value)
+                .accessibilityLabel(value.isEmpty ? String(localized: "Dot") : value)
             }
         }
     }

@@ -35,7 +35,7 @@ struct EditPinnedURLDialog: DialogPresentable {
     func dialogHeader() -> DialogHeader {
         DialogHeader(
             icon: "link",
-            title: "Edit Pinned URL",
+            title: String(localized: "Edit Pinned URL"),
             subtitle: tabDisplayName
         )
     }
@@ -75,13 +75,13 @@ struct EditPinnedURLDialog: DialogPresentable {
         return DialogFooter(
             rightButtons: [
                 DialogButton(
-                    text: "Cancel",
+                    text: String(localized: "Cancel"),
                     variant: .secondary,
                     keyboardShortcut: .escape,
                     action: onCancel
                 ),
                 DialogButton(
-                    text: "Save",
+                    text: String(localized: "Save"),
                     iconName: "checkmark",
                     variant: .primary,
                     keyboardShortcut: .return,

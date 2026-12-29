@@ -64,8 +64,10 @@ struct BasicAuthDialog: DialogPresentable {
     func dialogHeader() -> DialogHeader {
         DialogHeader(
             icon: "lock.circle",
-            title: "Authentication Required",
-            subtitle: "The \(model.isProxy ? "proxy" : "server") \(model.origin) is requesting credentials."
+            title: String(localized: "Authentication Required"),
+            subtitle: model.isProxy
+                ? String(localized: "The proxy \(model.origin) is requesting credentials.")
+                : String(localized: "The server \(model.origin) is requesting credentials.")
         )
     }
 
@@ -76,7 +78,7 @@ struct BasicAuthDialog: DialogPresentable {
                 VStack(alignment: .leading, spacing: NookDesign.Spacing.sm) {
                     if !model.realm.isEmpty {
                         // verbatim: the realm must not be parsed as Markdown (links).
-                        Text(verbatim: "The site says: \u{201C}\(model.realm)\u{201D}")
+                        Text(verbatim: String(localized: "The site says: \u{201C}\(model.realm)\u{201D}"))
                             .foregroundStyle(.secondary)
                     }
                     if model.isInsecure {
@@ -93,7 +95,7 @@ struct BasicAuthDialog: DialogPresentable {
                     .foregroundStyle(.primary)
                 NookTextField(
                     text: $model.username,
-                    placeholder: "Enter user name",
+                    placeholder: String(localized: "Enter user name"),
                     iconName: "person"
                 )
             }
@@ -126,13 +128,13 @@ struct BasicAuthDialog: DialogPresentable {
         return DialogFooter(
             rightButtons: [
                 DialogButton(
-                    text: "Cancel",
+                    text: String(localized: "Cancel"),
                     variant: .secondary,
                     keyboardShortcut: .escape,
                     action: onCancel
                 ),
                 DialogButton(
-                    text: "Sign In",
+                    text: String(localized: "Sign In"),
                     iconName: "arrow.right.circle",
                     variant: .primary,
                     keyboardShortcut: .return,

@@ -211,7 +211,7 @@ private struct RuleEditSheet: View {
                 Button("Cancel") { dismiss() }
                     .keyboardShortcut(.cancelAction)
                 Spacer()
-                Button(existingRule != nil ? "Save" : "Add Rule") { save() }
+                Button(existingRule != nil ? String(localized: "Save") : String(localized: "Add Rule")) { save() }
                     .keyboardShortcut(.defaultAction)
                     .disabled(domain.trimmingCharacters(in: .whitespaces).isEmpty || selectedSpaceId == nil)
             }
@@ -234,7 +234,7 @@ private struct RuleEditSheet: View {
     private func save() {
         let normalized = SiteRoutingRule.normalizeDomain(domain)
         guard !normalized.isEmpty else {
-            validationError = "Domain is required."
+            validationError = String(localized: "Domain is required.")
             return
         }
 
@@ -247,12 +247,12 @@ private struct RuleEditSheet: View {
             existing.pathPrefix == effectivePathPrefix
         }
         if isDuplicate {
-            validationError = "A rule for this domain and path already exists."
+            validationError = String(localized: "A rule for this domain and path already exists.")
             return
         }
 
         guard let spaceId = selectedSpaceId else {
-            validationError = "Please select a target space."
+            validationError = String(localized: "Please select a target space.")
             return
         }
 

@@ -23,7 +23,7 @@ struct ShortcutsSettingsView: View {
     var body: some View {
         Form {
             Section {
-                SidebarMenuSearchField(prompt: "Search shortcuts...", text: $searchText)
+                SidebarMenuSearchField(prompt: "Search shortcuts…", text: $searchText)
 
                 Toggle("Detect Website Shortcuts", isOn: Binding(
                     get: { WebsiteShortcutProfile.isFeatureEnabled },
@@ -43,7 +43,7 @@ struct ShortcutsSettingsView: View {
                 }
             }
 
-            if searchText.isEmpty || "Look It Up".localizedCaseInsensitiveContains(searchText) {
+            if searchText.isEmpty || String(localized: "Look It Up").localizedCaseInsensitiveContains(searchText) {
                 Section {
                     LabeledContent("Look It Up", value: "⇧↩")
                 } header: {
@@ -86,7 +86,7 @@ private struct ShortcutRowView: View {
                     onRecord: { keyboardShortcutManager.updateShortcut(action: shortcut.action, keyCombination: $0) }
                 )
             } else {
-                Text(keys?.displayString ?? "(none)")
+                Text(keys?.displayString ?? String(localized: "(none)"))
                     .foregroundStyle(.secondary)
             }
         }

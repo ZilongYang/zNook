@@ -56,7 +56,7 @@ struct NavigationHistoryContextMenu: View {
                 }
             } else {
                 Button(action: {}) {
-                    Text("No \(historyType == .back ? "back" : "forward") history")
+                    Text(historyType == .back ? String(localized: "No back history") : String(localized: "No forward history"))
                         .foregroundColor(.secondary)
                 }
                 .disabled(true)
@@ -124,7 +124,7 @@ struct NavigationHistoryContextMenuItem: Identifiable {
     init(from backForwardItem: WKBackForwardListItem) {
         self.id = ObjectIdentifier(backForwardItem)
         self.url = backForwardItem.url
-        self.title = backForwardItem.title ?? backForwardItem.url.host ?? "Untitled"
+        self.title = backForwardItem.title ?? backForwardItem.url.host ?? String(localized: "Untitled")
         self.backForwardItem = backForwardItem
     }
 }

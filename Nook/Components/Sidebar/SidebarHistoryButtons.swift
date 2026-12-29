@@ -33,7 +33,7 @@ struct SidebarHistoryButtons: View {
                 // No `.symbolEffect(.replace)` here: it held the main thread about 130 ms at each end of a load.
                 Image(systemName: session?.isLoading == true ? "xmark" : "arrow.clockwise")
             }
-            .accessibilityLabel(session?.isLoading == true ? "Stop Loading" : "Reload")
+            .accessibilityLabel(session?.isLoading == true ? String(localized: "Stop Loading") : String(localized: "Reload"))
         }
         .nookSidebarIconButtons()
     }

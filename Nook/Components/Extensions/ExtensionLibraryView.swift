@@ -143,8 +143,8 @@ struct ExtensionLibraryView: View {
             if let host = currentHost {
                 SiteSettingRow(
                     icon: "shield.lefthalf.filled",
-                    title: "Content Blocker",
-                    subtitle: contentBlockerEnabled ? "On" : "Off for this site",
+                    title: String(localized: "Content Blocker"),
+                    subtitle: contentBlockerEnabled ? String(localized: "On") : String(localized: "Off for this site"),
                     isOn: contentBlockerEnabled
                 ) {
                     contentBlockerEnabled.toggle()
@@ -158,8 +158,8 @@ struct ExtensionLibraryView: View {
                 if let tab = currentTab, tab.enhancedFingerprintingProtectionApplies {
                     SiteSettingRow(
                         icon: "hand.raised.fill",
-                        title: "Fingerprinting Protection",
-                        subtitle: tab.usesEnhancedFingerprintingProtection ? "Enhanced" : "Standard until you leave this site",
+                        title: String(localized: "Fingerprinting Protection"),
+                        subtitle: tab.usesEnhancedFingerprintingProtection ? String(localized: "Enhanced") : String(localized: "Standard until you leave this site"),
                         isOn: tab.usesEnhancedFingerprintingProtection
                     ) {
                         if tab.usesEnhancedFingerprintingProtection {
@@ -173,8 +173,8 @@ struct ExtensionLibraryView: View {
                 let developer = settings.isDeveloperSite(host)
                 SiteSettingRow(
                     icon: "hammer.fill",
-                    title: "Developer Mode",
-                    subtitle: developer ? "On" : "Off",
+                    title: String(localized: "Developer Mode"),
+                    subtitle: developer ? String(localized: "On") : String(localized: "Off"),
                     isOn: developer
                 ) {
                     withAnimation(NookDesign.Motion.spring) { settings.setDeveloperSite(host, on: !developer) }
@@ -183,8 +183,8 @@ struct ExtensionLibraryView: View {
 
             SiteSettingRow(
                 icon: "pip",
-                title: "Automatic Picture-in-Picture",
-                subtitle: settings.autoPictureInPicture ? "Allowed" : "Off",
+                title: String(localized: "Automatic Picture-in-Picture"),
+                subtitle: settings.autoPictureInPicture ? String(localized: "Allowed") : String(localized: "Off"),
                 isOn: settings.autoPictureInPicture
             ) {
                 settings.autoPictureInPicture.toggle()
@@ -193,7 +193,7 @@ struct ExtensionLibraryView: View {
             if currentTab != nil {
                 SiteSettingRow(
                     icon: "plus.magnifyingglass",
-                    title: "Zoom",
+                    title: String(localized: "Zoom"),
                     subtitle: "\(browserManager.zoomManager.currentZoomPercentage)%",
                     isOn: browserManager.zoomManager.currentZoomPercentage != 100,
                     action: nil
@@ -214,7 +214,7 @@ struct ExtensionLibraryView: View {
     private var footer: some View {
         let secure = currentTab?.url.scheme == "https"
         return HStack {
-            Label(secure ? "Secure" : "Not Secure", systemImage: secure ? "lock.fill" : "lock.open.fill")
+            Label(secure ? String(localized: "Secure") : String(localized: "Not Secure"), systemImage: secure ? "lock.fill" : "lock.open.fill")
                 .font(NookDesign.Font.body)
                 .padding(.horizontal, NookDesign.Spacing.md)
                 .frame(height: NookDesign.Size.row)
@@ -347,7 +347,7 @@ private struct MuteButton: View {
             ActionTileLabel(systemImage: muted ? "speaker.slash" : "speaker.wave.2")
         }
         .buttonStyle(ActionTileStyle())
-        .help(muted ? "Unmute" : "Mute")
+        .help(muted ? String(localized: "Unmute") : String(localized: "Mute"))
         .disabled(tab == nil)
     }
 }
@@ -440,11 +440,11 @@ private struct ExtensionGridItem: View {
         let manager = ExtensionSetRegistry.shared.manager(for: windowState)
         // The checks in actionContext, with a reason shown for each.
         guard let context = manager.getExtensionContext(for: ext.id), context.isLoaded else {
-            rejection = "\(ext.name) hasn't finished loading. Try again in a moment."
+            rejection = String(localized: "\(ext.name) hasn't finished loading. Try again in a moment.")
             return
         }
         if (windowState.isIncognito || windowState.privateTree != nil), !context.hasAccessToPrivateData {
-            rejection = "\(ext.name) isn't allowed in private windows. Turn on Allow in Private Browsing in Settings > Extensions."
+            rejection = String(localized: "\(ext.name) isn't allowed in private windows. Turn on Allow in Private Browsing in Settings > Extensions.")
             return
         }
         manager.triggerAction(for: ext.id, in: windowState)

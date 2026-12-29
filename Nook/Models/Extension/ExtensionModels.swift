@@ -138,7 +138,7 @@ enum ExtensionSource {
         switch self {
         case .store(let store): store.name
         case .safari: "Safari"
-        case .file: "From a file"
+        case .file: String(localized: "From a file")
         }
     }
 
@@ -146,15 +146,15 @@ enum ExtensionSource {
         switch self {
         case .store(let store): store.name
         case .safari: "Safari"
-        case .file: "file"
+        case .file: String(localized: "file")
         }
     }
 
     var consentLine: String {
         switch self {
-        case .store(let store): "From the \(store.name)"
-        case .safari: appName.map { "From \($0)" } ?? "From a Safari extension"
-        case .file: "From a file"
+        case .store(let store): String(localized: "From the \(store.name)")
+        case .safari: appName.map { String(localized: "From \($0)") } ?? String(localized: "From a Safari extension")
+        case .file: String(localized: "From a file")
         }
     }
 

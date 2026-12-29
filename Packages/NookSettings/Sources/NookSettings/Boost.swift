@@ -225,6 +225,14 @@ public struct Boost: Codable, Identifiable, Equatable, Sendable {
         case dimPage = "Dim page"
         case highContrast = "High contrast"
         case largerType = "Larger type"
+
+        public var displayName: String {
+            switch self {
+            case .dimPage: return String(localized: "Dim page")
+            case .highContrast: return String(localized: "High contrast")
+            case .largerType: return String(localized: "Larger type")
+            }
+        }
     }
 
     public mutating func apply(_ preset: Preset) {
@@ -269,20 +277,20 @@ public enum BoostBundle {
 
     /// Validated, ready to preview. Scripts arrive disabled, ids are new, bad hosts are refused.
     public static func parse(_ data: Data) throws -> [Boost] {
-        guard data.count <= maxBytes else { throw Failure(message: "The file is larger than 2 MB.") }
+        guard data.count <= maxBytes else { throw Failure(message: String(localized: "The file is larger than 2 MB.")) }
         guard let file = try? JSONDecoder().decode(File.self, from: data) else {
-            throw Failure(message: "This is not a Nook Boost file.")
+            throw Failure(message: String(localized: "This is not a Nook Boost file."))
         }
         guard file.schema <= Boost.schemaVersion else {
-            throw Failure(message: "This file was made by a newer version of Nook.")
+            throw Failure(message: String(localized: "This file was made by a newer version of Nook."))
         }
-        guard file.boosts.count <= Boost.maxCount else { throw Failure(message: "Too many Boosts in one file.") }
+        guard file.boosts.count <= Boost.maxCount else { throw Failure(message: String(localized: "Too many Boosts in one file.")) }
         return try file.boosts.map { b in
             var b = b
             b.host = Boost.normalizeHost(b.host)
-            guard !b.host.isEmpty else { throw Failure(message: "A Boost has an invalid site.") }
+            guard !b.host.isEmpty else { throw Failure(message: String(localized: "A Boost has an invalid site.")) }
             guard b.css.utf8.count <= Boost.maxCSSBytes, b.script.utf8.count <= Boost.maxScriptBytes else {
-                throw Failure(message: "A Boost's code is too large.")
+                throw Failure(message: String(localized: "A Boost's code is too large."))
             }
             b.id = UUID()
             b.scriptEnabled = false

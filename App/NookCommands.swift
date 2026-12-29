@@ -118,7 +118,7 @@ struct NookCommands: Commands {
                 browserManager.setAsDefaultBrowser()
             }
 
-            Button("Check for Updates...") {
+            Button("Check for Updates…") {
                 browserManager.appDelegate?.updaterController.checkForUpdates(nil)
             }
         }
@@ -457,12 +457,12 @@ struct NookCommands: Commands {
 
                 Divider()
 
-                Button("Install Extension...") {
+                Button("Install Extension…") {
                     browserManager.showExtensionInstallDialog()
                 }
                 .modifier(dynamicShortcut(.installExtension))
 
-                Button("Manage Extensions...") {
+                Button("Manage Extensions…") {
                     SettingsNavigation.shared.currentSettingsTab = .extensions
                     openSettings()
                 }
@@ -482,13 +482,13 @@ struct NookCommands: Commands {
             }
 
             CommandMenu("Appearance") {
-                Button("Space Settings...") {
+                Button("Space Settings…") {
                     browserManager.showSpaceSettings()
                 }
                 .modifier(dynamicShortcut(.customizeSpaceGradient))
                 .disabled(windowRegistry.activeWindow?.spaceID == nil)
 
-                Button("Boost This Site...") {
+                Button("Boost This Site…") {
                     browserManager.boostCurrentSite()
                 }
                 .disabled(browserManager.tabs.activeWindowSession == nil)

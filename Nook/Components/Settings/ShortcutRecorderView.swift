@@ -43,8 +43,8 @@ struct ShortcutRecorderView: View {
     }
 
     private var label: String {
-        if isRecording { return "Type Shortcut" }
-        return keyCombination?.displayString ?? "(none)"
+        if isRecording { return String(localized: "Type Shortcut") }
+        return keyCombination?.displayString ?? String(localized: "(none)")
     }
 
     private func toggleRecording() {

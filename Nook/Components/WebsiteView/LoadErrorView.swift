@@ -46,12 +46,12 @@ struct LoadErrorView: View {
     /// No Return shortcut: it would take Return from the address bar. A restored tab that has not
     /// loaded yet gets no Close, so a launch while offline cannot close it.
     private var buttons: [DialogButton] {
-        let retry = DialogButton(text: "Try Again", variant: .primary) { session.retryFailedLoad() }
+        let retry = DialogButton(text: String(localized: "Try Again"), variant: .primary) { session.retryFailedLoad() }
         if session.hasCommittedPage {
-            return [DialogButton(text: "Go Back") { session.leaveFailedLoad() }, retry]
+            return [DialogButton(text: String(localized: "Go Back")) { session.leaveFailedLoad() }, retry]
         }
         if session.isDetached {
-            return [DialogButton(text: "Close") { session.leaveFailedLoad() }, retry]
+            return [DialogButton(text: String(localized: "Close")) { session.leaveFailedLoad() }, retry]
         }
         return [retry]
     }
@@ -59,16 +59,16 @@ struct LoadErrorView: View {
     private static func copy(for error: PageLoadError, host: String) -> (title: String, body: String) {
         switch error.kind {
         case .offline:
-            return ("The lamp's gone out", "You're not connected to the internet.")
+            return (String(localized: "The lamp's gone out"), String(localized: "You're not connected to the internet."))
         case .hostNotFound:
-            return ("This shelf is empty", "Nook couldn't find \(host). Check the address for typos.")
+            return (String(localized: "This shelf is empty"), String(localized: "Nook couldn't find \(host). Check the address for typos."))
         case .noAnswer:
-            return ("Nobody's home", "\(host) isn't answering. The site may be down.")
+            return (String(localized: "Nobody's home"), String(localized: "\(host) isn't answering. The site may be down."))
         case .certificate:
-            return ("The seal on this one is broken",
-                    "\(host)'s security certificate isn't valid, so Nook didn't open it. Someone could be pretending to be this site.")
+            return (String(localized: "The seal on this one is broken"),
+                    String(localized: "\(host)'s security certificate isn't valid, so Nook didn't open it. Someone could be pretending to be this site."))
         case .other:
-            return ("This page wandered off", error.message)
+            return (String(localized: "This page wandered off"), error.message)
         }
     }
 }

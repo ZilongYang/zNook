@@ -111,7 +111,7 @@ public struct SpaceTab: View {
                             .foregroundStyle(.secondary)
                     }
                     .buttonStyle(.plain)
-                    .help(session.isAudioMuted ? "Unmute" : "Mute")
+                    .help(session.isAudioMuted ? String(localized: "Unmute") : String(localized: "Mute"))
                 }
 
                 if isRenaming {
@@ -185,7 +185,7 @@ public struct SpaceTab: View {
                                 .clipShape(NookDesign.Radius.shape(NookDesign.Radius.sm))
                         }
                         .buttonStyle(PlainButtonStyle())
-                        .help(useUnload ? "Unload" : "Close")
+                        .help(useUnload ? String(localized: "Unload") : String(localized: "Close"))
                         .onHoverTracking { hovering in
                             isCloseHovering = hovering
                         }

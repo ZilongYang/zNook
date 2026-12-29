@@ -26,15 +26,15 @@ public enum SearchProvider: String, CaseIterable, Identifiable, Codable, Sendabl
 
     public var displayName: String {
         switch self {
-        case .google: return "Google"
-        case .duckDuckGo: return "DuckDuckGo"
-        case .bing: return "Bing"
-        case .brave: return "Brave"
-        case .yahoo: return "Yahoo"
-        case .perplexity: return "Perplexity"
-        case .unduck: return "Unduck"
-        case .ecosia: return "Ecosia"
-        case .kagi: return "Kagi"
+        case .google: return String(localized: "Google")
+        case .duckDuckGo: return String(localized: "DuckDuckGo")
+        case .bing: return String(localized: "Bing")
+        case .brave: return String(localized: "Brave")
+        case .yahoo: return String(localized: "Yahoo")
+        case .perplexity: return String(localized: "Perplexity")
+        case .unduck: return String(localized: "Unduck")
+        case .ecosia: return String(localized: "Ecosia")
+        case .kagi: return String(localized: "Kagi")
         }
     }
 
@@ -86,8 +86,8 @@ public enum SidebarPosition: String, CaseIterable, Identifiable {
 
     public var displayName: String {
         switch self {
-        case .left: return "Left"
-        case .right: return "Right"
+        case .left: return String(localized: "Left")
+        case .right: return String(localized: "Right")
         }
     }
 
@@ -114,11 +114,11 @@ public enum YouTubeHomeSection: String, CaseIterable, Identifiable {
 
     public var displayName: String {
         switch self {
-        case .posts: return "Posts"
-        case .playables: return "Playables"
-        case .otherShelves: return "News and topic shelves"
-        case .surveys: return "Surveys and banners"
-        case .filterChips: return "Topic filter bar"
+        case .posts: return String(localized: "Posts")
+        case .playables: return String(localized: "Playables")
+        case .otherShelves: return String(localized: "News and topic shelves")
+        case .surveys: return String(localized: "Surveys and banners")
+        case .filterChips: return String(localized: "Topic filter bar")
         }
     }
 }
@@ -135,9 +135,9 @@ public enum ProtectionScope: String, CaseIterable, Identifiable {
 
     public var displayName: String {
         switch self {
-        case .off: return "Off"
-        case .privateWindows: return "Incognito windows"
-        case .allWindows: return "All windows"
+        case .off: return String(localized: "Off")
+        case .privateWindows: return String(localized: "Incognito windows")
+        case .allWindows: return String(localized: "All windows")
         }
     }
 

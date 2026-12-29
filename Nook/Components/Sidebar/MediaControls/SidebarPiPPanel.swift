@@ -691,7 +691,7 @@ struct SidebarPiPView: View {
     }
 
     private func controls(_ controller: SidebarPiPController) -> some View {
-        PiPControls(controller: controller, corner: ("Pop Out", "pip.exit", { controller.popOut() })) {
+        PiPControls(controller: controller, corner: (String(localized: "Pop Out"), "pip.exit", { controller.popOut() })) {
             withAnimation(NookDesign.Motion.quick) {
                 isHovering = false
                 controller.exit()
@@ -800,16 +800,16 @@ private struct PiPControls: View {
             let scale = min(1, max(0.6, proxy.size.width / referenceWidth))
             ZStack {
                 HStack(spacing: NookDesign.Spacing.lg * scale) {
-                    button("Rewind", "gobackward.10", NookDesign.Size.pipSkip * scale) { controller?.seek(-10) }
-                    button(isPlaying ? "Pause" : "Play", isPlaying ? "pause.fill" : "play.fill",
+                    button(String(localized: "Rewind"), "gobackward.10", NookDesign.Size.pipSkip * scale) { controller?.seek(-10) }
+                    button(isPlaying ? String(localized: "Pause") : String(localized: "Play"), isPlaying ? "pause.fill" : "play.fill",
                            NookDesign.Size.pipPlay * scale) { controller?.togglePlay() }
-                    button("Forward", "goforward.10", NookDesign.Size.pipSkip * scale) { controller?.seek(10) }
+                    button(String(localized: "Forward"), "goforward.10", NookDesign.Size.pipSkip * scale) { controller?.seek(10) }
                 }
 
                 HStack(spacing: NookDesign.Spacing.sm * scale) {
-                    button("Close", "xmark", NookDesign.Size.chromeControl * scale, action: onClose)
+                    button(String(localized: "Close"), "xmark", NookDesign.Size.chromeControl * scale, action: onClose)
                     Spacer()
-                    button("Return to Tab", "arrow.up.forward.app", NookDesign.Size.chromeControl * scale) {
+                    button(String(localized: "Return to Tab"), "arrow.up.forward.app", NookDesign.Size.chromeControl * scale) {
                         controller?.returnToTab()
                     }
                     button(corner.label, corner.symbol, NookDesign.Size.chromeControl * scale, action: corner.action)
@@ -968,7 +968,7 @@ private final class FloatRootView: NSView {
     private func makeControls(active: Bool = false) -> PiPControls {
         PiPControls(
             controller: controller,
-            corner: ("Return to Sidebar", "pip.enter", { [weak self] in self?.controller?.dock() }),
+            corner: (String(localized: "Return to Sidebar"), "pip.enter", { [weak self] in self?.controller?.dock() }),
             onClose: { [weak self] in self?.controller?.exit() },
             onButtonFrames: { [weak self] in self?.buttonFrames = $0 },
             isActive: active

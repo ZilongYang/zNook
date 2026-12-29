@@ -63,12 +63,12 @@ final class TabOrganizerManager {
         let loose = section.filter { !$0.isFolder }
 
         guard loose.count >= 3 else {
-            error = "Need at least 3 unfiled tabs to organize (found \(loose.count))."
+            error = String(localized: "Need at least 3 unfiled tabs to organize (found \(loose.count)).")
             Self.log.info("Too few tabs to organize: \(loose.count)")
             return
         }
         guard loose.count <= Self.maxTabs else {
-            error = "Too many tabs (\(loose.count)). Maximum is \(Self.maxTabs)."
+            error = String(localized: "Too many tabs (\(loose.count)). Maximum is \(Self.maxTabs).")
             Self.log.info("Too many tabs to organize: \(loose.count)")
             return
         }

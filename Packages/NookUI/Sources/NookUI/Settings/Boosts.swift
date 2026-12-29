@@ -113,7 +113,7 @@ public struct BoostPanel: View {
             if isDirty { save() }
         }
         .fileExporter(isPresented: $exporting, document: BoostFile(data: BoostBundle.export(settings.boosts) ?? Data()),
-                      contentType: .json, defaultFilename: "Nook Boosts") { _ in }
+                      contentType: .json, defaultFilename: String(localized: "Nook Boosts")) { _ in }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { result in
             guard let url = try? result.get() else { return }
             let scoped = url.startAccessingSecurityScopedResource()
@@ -123,7 +123,7 @@ public struct BoostPanel: View {
             } catch let failure as BoostBundle.Failure {
                 message = failure.message
             } catch {
-                message = "The file could not be read."
+                message = String(localized: "The file could not be read.")
             }
         }
         .alert("Import Boosts?", isPresented: Binding(get: { !pending.isEmpty }, set: { if !$0 { pending = [] } })) {
@@ -134,8 +134,11 @@ public struct BoostPanel: View {
             Button("Cancel", role: .cancel) { pending = [] }
         } message: {
             let hosts = Set(pending.map(\.host)).sorted().joined(separator: ", ")
-            let scripts = pending.contains { !$0.script.isEmpty } ? " Scripts are imported turned off." : ""
-            Text("\(pending.count) Boost(s) for \(hosts).\(scripts)")
+            let scripts = pending.contains { !$0.script.isEmpty } ? String(localized: " Scripts are imported turned off.") : ""
+            let summary = pending.count == 1
+                ? String(localized: "1 Boost for \(hosts).")
+                : String(localized: "\(pending.count) Boosts for \(hosts).")
+            Text(summary + scripts)
         }
         .alert("CSS Not Saved", isPresented: $baitWarning) {
             Button("OK", role: .cancel) {}
@@ -190,7 +193,7 @@ public struct BoostPanel: View {
                     select(boost)
                 } label: {
                     let title = boost.name.isEmpty ? boost.host : boost.name
-                    let text = boost.isEnabled ? title : "\(title) (off)"
+                    let text = boost.isEnabled ? title : String(localized: "\(title) (off)")
                     if boost.id == draft.id { Label(text, systemImage: "checkmark") } else { Text(text) }
                 }
             }
@@ -203,7 +206,7 @@ public struct BoostPanel: View {
             Toggle("Include subdomains", isOn: $draft.includeSubdomains)
             Menu("Presets") {
                 ForEach(Boost.Preset.allCases, id: \.self) { preset in
-                    Button(preset.rawValue) { draft.apply(preset) }
+                    Button(preset.displayName) { draft.apply(preset) }
                 }
             }
             Divider()
@@ -214,7 +217,7 @@ public struct BoostPanel: View {
             Button("Delete Boost", role: .destructive, action: delete)
         } label: {
             HStack(spacing: NookDesign.Spacing.xs) {
-                Text(draft.name.isEmpty ? "My Boost" : draft.name)
+                Text(draft.name.isEmpty ? String(localized: "My Boost") : draft.name)
                     .font(NookDesign.Font.label)
                     .lineLimit(1)
                     .opacity(draft.isEnabled ? 1 : 0.5)
@@ -266,11 +269,11 @@ public struct BoostPanel: View {
     /// Arc's three keys under the pad: dark page, light adjustments, clear colors.
     private var colorTiles: some View {
         HStack(spacing: NookDesign.Spacing.sm) {
-            tile(draft.darkPage ? "lightbulb.fill" : "lightbulb", "Dark page", isOn: draft.darkPage) { draft.darkPage.toggle() }
-            tile("slider.horizontal.3", "Brightness and contrast", isOn: showingAdjust || draft.brightness != 1 || draft.contrast != 1) {
+            tile(draft.darkPage ? "lightbulb.fill" : "lightbulb", String(localized: "Dark page"), isOn: draft.darkPage) { draft.darkPage.toggle() }
+            tile("slider.horizontal.3", String(localized: "Brightness and contrast"), isOn: showingAdjust || draft.brightness != 1 || draft.contrast != 1) {
                 showingAdjust.toggle()
             }
-            tile("nosign", "Clear colors", isOn: false, enabled: hasColorChanges) {
+            tile("nosign", String(localized: "Clear colors"), isOn: false, enabled: hasColorChanges) {
                 draft.tint = ""; draft.darkPage = false; draft.brightness = 1; draft.contrast = 1
             }
         }
@@ -278,8 +281,8 @@ public struct BoostPanel: View {
 
     private var adjustments: some View {
         VStack(spacing: NookDesign.Spacing.sm) {
-            slider("sun.max", "Brightness", $draft.brightness, Boost.brightnessRange, percent: true)
-            slider("circle.lefthalf.filled", "Contrast", $draft.contrast, Boost.contrastRange, percent: true)
+            slider("sun.max", String(localized: "Brightness"), $draft.brightness, Boost.brightnessRange, percent: true)
+            slider("circle.lefthalf.filled", String(localized: "Contrast"), $draft.contrast, Boost.contrastRange, percent: true)
         }
         .padding(NookDesign.Spacing.md)
         .background(NookDesign.Surface.fill, in: NookDesign.Radius.shape(NookDesign.Radius.lg))
@@ -315,8 +318,8 @@ public struct BoostPanel: View {
     }
 
     private static let fonts: [FontChoice] = [
-        FontChoice(label: "Site font", css: ""),
-        FontChoice(label: "System", css: "-apple-system"),
+        FontChoice(label: String(localized: "Site font"), css: ""),
+        FontChoice(label: String(localized: "System"), css: "-apple-system"),
         FontChoice(label: "Helvetica Neue", css: "Helvetica Neue"), FontChoice(label: "Avenir Next", css: "Avenir Next"),
         FontChoice(label: "Optima", css: "Optima"), FontChoice(label: "Futura", css: "Futura"),
         FontChoice(label: "Gill Sans", css: "Gill Sans"), FontChoice(label: "Verdana", css: "Verdana"),
@@ -370,7 +373,7 @@ public struct BoostPanel: View {
     /// Each press steps to the next size, as Arc's does; the value shows beside the word.
     private var sizeButton: some View {
         let next = Self.sizes.first { $0 > draft.fontScale + 0.001 } ?? Self.sizes.last!
-        return wideButton("Size", value: draft.fontScale == 1 ? nil : "\(Int((draft.fontScale * 100).rounded()))%") {
+        return wideButton(String(localized: "Size"), value: draft.fontScale == 1 ? nil : "\(Int((draft.fontScale * 100).rounded()))%") {
             draft.fontScale = draft.fontScale >= Self.sizes[3] ? Self.sizes[4] : (draft.fontScale < 1 ? 1 : next)
         }
     }
@@ -383,7 +386,7 @@ public struct BoostPanel: View {
         case .lowercase: "ab"
         case .capitalize: "Ab"
         }
-        return wideButton("Case", value: label) { draft.textCase = Self.cases[(index + 1) % Self.cases.count] }
+        return wideButton(String(localized: "Case"), value: label) { draft.textCase = Self.cases[(index + 1) % Self.cases.count] }
     }
 
     private func wideButton(_ title: String, value: String?, action: @escaping () -> Void) -> some View {
@@ -404,10 +407,10 @@ public struct BoostPanel: View {
 
     private var codeTab: some View {
         VStack(alignment: .leading, spacing: NookDesign.Spacing.sm) {
-            sectionTitle("CSS")
+            sectionTitle(String(localized: "CSS"))
             editor($draft.css, limit: Boost.maxCSSBytes)
 
-            sectionTitle("Script")
+            sectionTitle(String(localized: "Script"))
             Toggle("Run this script on the site", isOn: $draft.scriptEnabled)
                 .disabled(draft.script.isEmpty)
             editor($draft.script, limit: Boost.maxScriptBytes)
@@ -438,7 +441,7 @@ public struct BoostPanel: View {
     private var zapCount: Int { draft.zaps.count + draft.css.components(separatedBy: Self.zapRule).count - 1 }
 
     private var zapRow: some View {
-        rowButton(zapping ? "Click an element" : "Zap", trailing: zapping ? "esc" : "\(zapCount)") {
+        rowButton(zapping ? String(localized: "Click an element") : String(localized: "Zap"), trailing: zapping ? "esc" : "\(zapCount)") {
             zapping ? cancelZap() : startZap()
         }
         .contextMenu {
@@ -451,7 +454,7 @@ public struct BoostPanel: View {
     }
 
     private var codeRow: some View {
-        rowButton("Code", trailing: "{}") { showingCode.toggle() }
+        rowButton(String(localized: "Code"), trailing: "{}") { showingCode.toggle() }
     }
 
     private func rowButton(_ title: String, trailing: String, action: @escaping () -> Void) -> some View {
@@ -523,7 +526,7 @@ public struct BoostPanel: View {
             } label: {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(boost.name.isEmpty ? boost.host : boost.name).font(NookDesign.Font.label)
-                    Text(boost.scriptEnabled ? "\(boost.host) · runs a script" : boost.host)
+                    Text(boost.scriptEnabled ? String(localized: "\(boost.host) · runs a script") : boost.host)
                         .font(NookDesign.Font.caption).foregroundStyle(.secondary)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)

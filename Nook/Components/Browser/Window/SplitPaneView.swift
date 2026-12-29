@@ -156,10 +156,10 @@ private struct SplitPaneButtons: View {
 
     var body: some View {
         HStack(spacing: NookDesign.Spacing.xxs) {
-            SplitPaneButton(systemImage: "rectangle.split.2x1.slash", help: "Separate Tabs") {
+            SplitPaneButton(systemImage: "rectangle.split.2x1.slash", help: String(localized: "Separate Tabs")) {
                 actions?.separateSplit(in: windowState)
             }
-            SplitPaneButton(systemImage: "xmark", help: "Close Tab") {
+            SplitPaneButton(systemImage: "xmark", help: String(localized: "Close Tab")) {
                 tabs.close(itemID)
             }
         }

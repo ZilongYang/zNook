@@ -26,6 +26,13 @@ struct CacheManagementView: View {
     enum ViewMode: String, CaseIterable {
         case domain = "By Domain"
         case list = "All Cache"
+
+        var displayName: String {
+            switch self {
+            case .domain: return String(localized: "By Domain")
+            case .list: return String(localized: "All Cache")
+            }
+        }
     }
 
     /// Fixed entry list height; the page scrolls around it and the List stays lazy.
@@ -154,14 +161,14 @@ struct CacheManagementView: View {
 
             Picker("View", selection: $viewMode) {
                 ForEach(ViewMode.allCases, id: \.self) { mode in
-                    Text(mode.rawValue).tag(mode)
+                    Text(mode.displayName).tag(mode)
                 }
             }
             .pickerStyle(.segmented)
 
             Picker("Show", selection: $selectedFilter) {
                 ForEach(CacheFilter.allCases, id: \.self) { filter in
-                    Text(filter.rawValue).tag(filter)
+                    Text(filter.displayName).tag(filter)
                 }
             }
 
@@ -345,15 +352,15 @@ struct CacheRowView: View {
                         width: NookDesign.Size.statusDot,
                         height: NookDesign.Size.statusDot
                     )
-                    .help(cache.isStale ? "Stale" : "Fresh")
+                    .help(cache.isStale ? String(localized: "Stale") : String(localized: "Fresh"))
             }
 
             VStack(alignment: .leading, spacing: NookDesign.Spacing.xxs) {
-                Text(showsDomain ? cache.displayDomain : cache.primaryCacheType.rawValue)
+                Text(showsDomain ? cache.displayDomain : cache.primaryCacheType.displayName)
                 
                 HStack {
                     if showsDomain {
-                        Text(cache.primaryCacheType.rawValue)
+                        Text(cache.primaryCacheType.displayName)
                         Text("•")
                     }
                     Text(cache.sizeDescription)

@@ -31,9 +31,9 @@ struct LookupProgressView: View {
                     .accessibilityAddTraits(.isHeader)
                 wave
                 VStack(alignment: .leading, spacing: NookDesign.Spacing.md) {
-                    line("Searching the web", current: stage == .searching)
+                    line(String(localized: "Searching the web"), current: stage == .searching)
                     if !hosts.isEmpty {
-                        line(hosts.count == 1 ? "Reading 1 page" : "Reading \(hosts.count) pages", current: stage != .writing)
+                        line(hosts.count == 1 ? String(localized: "Reading 1 page") : String(localized: "Reading \(hosts.count) pages"), current: stage != .writing)
                         VStack(alignment: .leading, spacing: NookDesign.Spacing.xxs) {
                             ForEach(Array(hosts.enumerated()), id: \.offset) { _, host in
                                 Text(host)
@@ -45,7 +45,7 @@ struct LookupProgressView: View {
                         .padding(.leading, NookDesign.Spacing.lg)
                     }
                     if stage == .writing {
-                        line("Writing your page", current: true)
+                        line(String(localized: "Writing your page"), current: true)
                     }
                 }
                 // No Return shortcut: it would take Return from the address bar.

@@ -33,7 +33,7 @@ struct WindowView: View {
         ZStack {
             WindowBackground()
                 .contextMenu {
-                    Button("Space Settings...") {
+                    Button("Space Settings…") {
                         SettingsNavigation.shared.currentSettingsTab = .spaces
                         openSettings()
                     }

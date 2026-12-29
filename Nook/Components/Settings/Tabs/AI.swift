@@ -22,6 +22,7 @@ struct SettingsAITab: View {
     @State private var openRouterSearch: String = ""
     @State private var testingConnection: Bool = false
     @State private var connectionTestResult: String?
+    @State private var connectionTestFailed = false
     @State private var newMCPServerName: String = ""
     @State private var newMCPServerCommand: String = ""
     @State private var newMCPServerArgs: String = ""
@@ -635,7 +636,7 @@ struct SettingsAITab: View {
             if let result = connectionTestResult {
                 Text(result)
                     .font(NookDesign.Font.caption)
-                    .foregroundStyle(result.contains("Success") ? .green : .red)
+                    .foregroundStyle(connectionTestFailed ? .red : .green)
             }
         }
     }
@@ -800,6 +801,7 @@ struct SettingsAITab: View {
     private func testConnection(_ provider: AIProviderConfig) {
         testingConnection = true
         connectionTestResult = nil
+        connectionTestFailed = false
 
         Task {
             do {
@@ -812,25 +814,31 @@ struct SettingsAITab: View {
                     request.setValue(provider.apiKey, forHTTPHeaderField: "x-goog-api-key")
                     let (_, response) = try await URLSession.shared.data(for: request)
                     if let http = response as? HTTPURLResponse, http.statusCode == 200 {
-                        connectionTestResult = "Success: Connection verified"
+                        connectionTestResult = String(localized: "Success: Connection verified")
+                        connectionTestFailed = false
                     } else {
-                        connectionTestResult = "Failed: Invalid response"
+                        connectionTestResult = String(localized: "Failed: Invalid response")
+                        connectionTestFailed = true
                     }
                 case .openRouter:
                     var request = URLRequest(url: URL(string: "\(provider.baseURL)/models")!)
                     request.setValue("Bearer \(provider.apiKey)", forHTTPHeaderField: "Authorization")
                     let (_, response) = try await URLSession.shared.data(for: request)
                     if let http = response as? HTTPURLResponse, http.statusCode == 200 {
-                        connectionTestResult = "Success: Connection verified"
+                        connectionTestResult = String(localized: "Success: Connection verified")
+                        connectionTestFailed = false
                     } else {
-                        connectionTestResult = "Failed: Invalid response"
+                        connectionTestResult = String(localized: "Failed: Invalid response")
+                        connectionTestFailed = true
                     }
                 case .ollama:
                     let (_, response) = try await URLSession.shared.data(from: URL(string: "\(provider.baseURL)/api/tags")!)
                     if let http = response as? HTTPURLResponse, http.statusCode == 200 {
-                        connectionTestResult = "Success: Ollama is running"
+                        connectionTestResult = String(localized: "Success: Ollama is running")
+                        connectionTestFailed = false
                     } else {
-                        connectionTestResult = "Failed: Ollama not responding"
+                        connectionTestResult = String(localized: "Failed: Ollama not responding")
+                        connectionTestFailed = true
                     }
                 case .openAICompatible:
                     var request = URLRequest(url: URL(string: "\(provider.baseURL)/models")!)
@@ -839,13 +847,16 @@ struct SettingsAITab: View {
                     }
                     let (_, response) = try await URLSession.shared.data(for: request)
                     if let http = response as? HTTPURLResponse, http.statusCode == 200 {
-                        connectionTestResult = "Success: Connection verified"
+                        connectionTestResult = String(localized: "Success: Connection verified")
+                        connectionTestFailed = false
                     } else {
-                        connectionTestResult = "Failed: Invalid response"
+                        connectionTestResult = String(localized: "Failed: Invalid response")
+                        connectionTestFailed = true
                     }
                 }
             } catch {
-                connectionTestResult = "Failed: \(error.localizedDescription)"
+                connectionTestResult = String(localized: "Failed: \(error.localizedDescription)")
+                connectionTestFailed = true
             }
             testingConnection = false
         }

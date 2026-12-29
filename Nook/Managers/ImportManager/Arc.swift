@@ -247,8 +247,16 @@ func arcArchiveEntries(_ items: [ArcArchivedItem], spaceIDs: [String: UUID], exi
 
 /// "4 spaces, 87 tabs, 12 folders, 3 Air Traffic Control rules and 14 archived tabs.", leaving out zero counts.
 func arcImportSummary(spaces: Int, tabs: Int, folders: Int, rules: Int, archived: Int) -> String {
-    let parts = [(spaces, "space"), (tabs, "tab"), (folders, "folder"), (rules, "Air Traffic Control rule"), (archived, "archived tab")]
-        .filter { $0.0 > 0 }.map { "\($0.0) \($0.1)\($0.0 == 1 ? "" : "s")" }
-    guard let last = parts.last else { return "" }
-    return (parts.count > 1 ? parts.dropLast().joined(separator: ", ") + " and " : "") + last + "."
+    let parts: [String?] = [
+        spaces > 0 ? (spaces == 1 ? String(localized: "1 space") : String(localized: "\(spaces) spaces")) : nil,
+        tabs > 0 ? (tabs == 1 ? String(localized: "1 tab") : String(localized: "\(tabs) tabs")) : nil,
+        folders > 0 ? (folders == 1 ? String(localized: "1 folder") : String(localized: "\(folders) folders")) : nil,
+        rules > 0 ? (rules == 1 ? String(localized: "1 Air Traffic Control rule") : String(localized: "\(rules) Air Traffic Control rules")) : nil,
+        archived > 0 ? (archived == 1 ? String(localized: "1 archived tab") : String(localized: "\(archived) archived tabs")) : nil,
+    ]
+    let present = parts.compactMap { $0 }
+    guard let last = present.last else { return "" }
+    if present.count == 1 { return last + "." }
+    let joined = present.dropLast().joined(separator: String(localized: ", "))
+    return String(localized: "\(joined) and \(last).")
 }

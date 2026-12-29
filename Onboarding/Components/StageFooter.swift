@@ -21,21 +21,21 @@ struct StageFooter: View {
     var secondaryText: String {
         switch currentStage {
         case 0: return ""
-        case 1: return "Skip"
-        default: return "Back"
+        case 1: return String(localized: "Skip")
+        default: return String(localized: "Back")
         }
     }
 
     var primaryText: String {
         if isLoading {
-            return "Importing data..."
+            return String(localized: "Importing data...")
         } else if currentStage == totalStages - 1 {
-            return "Start browsing"
+            return String(localized: "Start browsing")
         } else {
             switch currentStage {
-            case 0: return "Get Started"
-            case 1: return "Move your data"
-            default: return "Continue"
+            case 0: return String(localized: "Get Started")
+            case 1: return String(localized: "Move your data")
+            default: return String(localized: "Continue")
             }
         }
     }

@@ -21,11 +21,11 @@ public enum AIProviderType: String, Codable, CaseIterable, Identifiable {
 
     public var displayName: String {
         switch self {
-        case .gemini: return "Google Gemini"
-        case .openRouter: return "OpenRouter"
-        case .ollama: return "Ollama (Local)"
-        case .openAICompatible: return "OpenAI Compatible"
-        case .appleIntelligence: return "Apple Intelligence"
+        case .gemini: return String(localized: "Google Gemini")
+        case .openRouter: return String(localized: "OpenRouter")
+        case .ollama: return String(localized: "Ollama (Local)")
+        case .openAICompatible: return String(localized: "OpenAI Compatible")
+        case .appleIntelligence: return String(localized: "Apple Intelligence")
         }
     }
 
@@ -205,9 +205,9 @@ public enum BrowserToolExecutionMode: String, Codable, CaseIterable, Identifiabl
 
     public var displayName: String {
         switch self {
-        case .auto: return "Auto"
-        case .askBeforeExecuting: return "Ask Before Executing"
-        case .disabled: return "Disabled"
+        case .auto: return String(localized: "Auto")
+        case .askBeforeExecuting: return String(localized: "Ask Before Executing")
+        case .disabled: return String(localized: "Disabled")
         }
     }
 }

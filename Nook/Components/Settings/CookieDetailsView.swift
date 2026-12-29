@@ -143,14 +143,14 @@ struct CookieDetailsView: View {
     // MARK: - Helper Methods
     
     private func formatDetailsForClipboard() -> String {
-        var text = "Cookie Details for \(cookie.name)\n"
+        var text = String(localized: "Cookie Details for \(cookie.name)\n")
         text += String(repeating: "=", count: 40) + "\n\n"
         
         for (key, value) in details.sorted(by: { $0.key < $1.key }) {
             text += "\(key): \(value)\n"
         }
         
-        text += "\nFull Value:\n\(cookie.value)"
+        text += "\n" + String(localized: "Full Value:") + "\n\(cookie.value)"
         
         return text
     }

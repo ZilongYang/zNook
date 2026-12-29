@@ -95,15 +95,15 @@ public class Download: Identifiable {
         var description: String {
             switch self {
             case .pending:
-                return "Pending"
+                return String(localized: "Pending")
             case .downloading:
-                return "Downloading"
+                return String(localized: "Downloading")
             case .completed:
-                return "Completed"
+                return String(localized: "Completed")
             case .failed:
-                return "Failed"
+                return String(localized: "Failed")
             case .cancelled:
-                return "Cancelled"
+                return String(localized: "Cancelled")
             }
         }
 
@@ -256,12 +256,12 @@ public class Download: Identifiable {
         let done = ByteCountFormatter.string(fromByteCount: downloadedBytes, countStyle: .file)
         guard let fileSize, fileSize > 0 else { return done }
         let total = ByteCountFormatter.string(fromByteCount: fileSize, countStyle: .file)
-        return [timeLeftText, "\(done) of \(total)"].compactMap { $0 }.joined(separator: ", ")
+        return [timeLeftText, String(localized: "\(done) of \(total)")].compactMap { $0 }.joined(separator: ", ")
     }
 
     var timeLeftText: String? {
         guard state == .downloading, let estimatedTimeRemaining else { return nil }
-        return Self.remainingFormatter.string(from: estimatedTimeRemaining).map { "\($0) left" }
+        return Self.remainingFormatter.string(from: estimatedTimeRemaining).map { String(localized: "\($0) left") }
     }
 
     /// The finished file, while it is still where the download put it.

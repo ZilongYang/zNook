@@ -27,9 +27,9 @@ public enum SitePermissionPolicy: String, Codable, CaseIterable, Sendable {
 
     public var label: String {
         switch self {
-        case .ask: return "Ask"
-        case .allow: return "Allow"
-        case .block: return "Block"
+        case .ask: return String(localized: "Ask")
+        case .allow: return String(localized: "Allow")
+        case .block: return String(localized: "Block")
         }
     }
 }
@@ -42,9 +42,9 @@ public enum SiteAutoplay: String, Codable, CaseIterable, Sendable {
 
     public var label: String {
         switch self {
-        case .allowAll: return "Allow All Auto-Play"
-        case .stopMediaWithSound: return "Stop Media with Sound"
-        case .never: return "Never Auto-Play"
+        case .allowAll: return String(localized: "Allow All Auto-Play")
+        case .stopMediaWithSound: return String(localized: "Stop Media with Sound")
+        case .never: return String(localized: "Never Auto-Play")
         }
     }
 }

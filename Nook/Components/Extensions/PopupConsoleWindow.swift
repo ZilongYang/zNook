@@ -78,7 +78,7 @@ final class PopupConsole: NSObject {
                 defer: false
             )
             win.isReleasedWhenClosed = false
-            win.title = "Popup Console"
+            win.title = String(localized: "Popup Console")
 
             let content = NSView(frame: win.contentLayoutRect)
             content.autoresizingMask = [.width, .height]
@@ -92,11 +92,11 @@ final class PopupConsole: NSObject {
 
             let input = NSTextField(frame: NSRect(x: 0, y: 0, width: content.bounds.width - 80, height: 24))
             input.autoresizingMask = [.width, .maxYMargin]
-            input.placeholderString = "Enter JS to evaluate in popup context"
+            input.placeholderString = String(localized: "Enter JS to evaluate in popup context")
 
             let runButton = NSButton(frame: NSRect(x: content.bounds.width - 75, y: 0, width: 75, height: 24))
             runButton.autoresizingMask = [.minXMargin, .maxYMargin]
-            runButton.title = "Run"
+            runButton.title = String(localized: "Run")
             runButton.bezelStyle = .rounded
             runButton.target = self
             runButton.action = #selector(runJS)

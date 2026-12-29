@@ -24,8 +24,8 @@ struct BrowserImportDialog: DialogPresentable {
     func dialogHeader() -> DialogHeader {
         DialogHeader(
             icon: "square.and.arrow.down.on.square",
-            title: "Import your essentials",
-            subtitle: "We can import your spaces, tabs and folders from Arc."
+            title: String(localized: "Import your essentials"),
+            subtitle: String(localized: "We can import your spaces, tabs and folders from Arc.")
         )
     }
 
@@ -40,13 +40,13 @@ struct BrowserImportDialog: DialogPresentable {
         DialogFooter(
             rightButtons: [
                 DialogButton(
-                    text: "Maybe later",
+                    text: String(localized: "Maybe later"),
                     variant: .secondary,
                     keyboardShortcut: .escape,
                     action: onCancel
                 ),
                 DialogButton(
-                    text: "Import from Arc",
+                    text: String(localized: "Import from Arc"),
                     variant: .primary,
                     keyboardShortcut: .return,
                     action: handleCreate
@@ -60,20 +60,20 @@ struct BrowserImportDialog: DialogPresentable {
         onCancel()
         if manager.nookSettings?.didImportFromArc == true {
             let again = NSAlert()
-            again.messageText = "Import from Arc again?"
-            again.informativeText = "Spaces from your last import stay, so you'll end up with two of each."
-            again.addButton(withTitle: "Import Again")
-            again.addButton(withTitle: "Cancel")
+            again.messageText = String(localized: "Import from Arc again?")
+            again.informativeText = String(localized: "Spaces from your last import stay, so you'll end up with two of each.")
+            again.addButton(withTitle: String(localized: "Import Again"))
+            again.addButton(withTitle: String(localized: "Cancel"))
             guard again.runModal() == .alertFirstButtonReturn else { return }
         }
         Task {
             let alert = NSAlert()
             if let summary = await manager.importArcData() {
-                alert.messageText = "Imported from Arc"
+                alert.messageText = String(localized: "Imported from Arc")
                 alert.informativeText = summary
             } else {
-                alert.messageText = "Couldn't import from Arc"
-                alert.informativeText = "Nook didn't find any Arc spaces on this Mac."
+                alert.messageText = String(localized: "Couldn't import from Arc")
+                alert.informativeText = String(localized: "Nook didn't find any Arc spaces on this Mac.")
             }
             alert.runModal()
             let choices = await manager.extensionChoices(includingArc: true)
@@ -113,7 +113,7 @@ struct ExtensionImportDialog: DialogPresentable {
     func dialogHeader() -> DialogHeader {
         DialogHeader(
             icon: "puzzlepiece.extension",
-            title: "Bring your extensions",
+            title: String(localized: "Bring your extensions"),
             subtitle: ExtensionChoiceList.subtitle(for: choices)
         )
     }
@@ -125,7 +125,7 @@ struct ExtensionImportDialog: DialogPresentable {
     func dialogFooter() -> DialogFooter {
         DialogFooter(
             rightButtons: [
-                DialogButton(text: "Skip", keyboardShortcut: .escape) { onDone([]) },
+                DialogButton(text: String(localized: "Skip"), keyboardShortcut: .escape) { onDone([]) },
                 DialogButton(text: selection.installTitle, variant: .primary) {
                     onDone(selection.chosen(from: choices))
                 },

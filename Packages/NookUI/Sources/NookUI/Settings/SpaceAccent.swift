@@ -11,14 +11,14 @@ import Foundation
 
 public enum SpaceAccent {
     public static let presets: [(name: String, hex: String)] = [
-        ("Teal", "#3A8FA3"),
-        ("Orange", "#D6603A"),
-        ("Violet", "#6B5BD6"),
-        ("Green", "#2F9E6A"),
-        ("Red", "#D64545"),
-        ("Blue", "#2F6FDB"),
-        ("Pink", "#C94F8E"),
-        ("Graphite", "#6E6E73"),
+        (String(localized: "Teal"), "#3A8FA3"),
+        (String(localized: "Orange"), "#D6603A"),
+        (String(localized: "Violet"), "#6B5BD6"),
+        (String(localized: "Green"), "#2F9E6A"),
+        (String(localized: "Red"), "#D64545"),
+        (String(localized: "Blue"), "#2F6FDB"),
+        (String(localized: "Pink"), "#C94F8E"),
+        (String(localized: "Graphite"), "#6E6E73"),
     ]
 
     public static let defaultHex = presets[0].hex

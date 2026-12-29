@@ -63,7 +63,7 @@ struct SidebarMenuDownloadsTab: View {
         // Rows scroll under the floating search field, as in the history tab.
         .nookScrollHeader {
             HStack(spacing: NookDesign.Spacing.sm) {
-                SidebarMenuSearchField(prompt: "Search downloads...", text: $text)
+                SidebarMenuSearchField(prompt: "Search downloads…", text: $text)
                 filterMenu
             }
             .padding(NookDesign.Spacing.md)
@@ -85,7 +85,7 @@ struct SidebarMenuDownloadsTab: View {
                 }
                 .pickerStyle(.inline)
             } label: {
-                Label(profiles.first { $0.id == profileID }?.name ?? "Filter",
+                Label(profiles.first { $0.id == profileID }?.name ?? String(localized: "Filter"),
                       systemImage: "line.3.horizontal.decrease.circle")
             }
             .menuStyle(.button)
@@ -115,9 +115,9 @@ struct SidebarMenuDownloadsTab: View {
             let ago = calendar.dateComponents([.day], from: day, to: today).day ?? 0
             let title: String
             switch ago {
-            case 0: title = "Today"
-            case 1: title = "Yesterday"
-            case 2..<7: title = "\(ago) days ago"
+            case 0: title = String(localized: "Today")
+            case 1: title = String(localized: "Yesterday")
+            case 2..<7: title = String(localized: "\(ago) days ago")
             default: title = day.formatted(.dateTime.day().month(.wide).year())
             }
             return Day(title: title, downloads: byDay[day] ?? [])
@@ -146,14 +146,14 @@ enum DownloadKind: Hashable {
 
     var name: String {
         switch self {
-        case .image: "Image"
-        case .video: "Video"
-        case .audio: "Audio"
-        case .pdf: "PDF"
-        case .document: "Document"
-        case .diskImage: "Disk Image"
-        case .archive: "Archive"
-        case .other: "Download"
+        case .image: String(localized: "Image")
+        case .video: String(localized: "Video")
+        case .audio: String(localized: "Audio")
+        case .pdf: String(localized: "PDF")
+        case .document: String(localized: "Document")
+        case .diskImage: String(localized: "Disk Image")
+        case .archive: String(localized: "Archive")
+        case .other: String(localized: "Download")
         }
     }
 }
@@ -184,7 +184,7 @@ struct DownloadItem: View {
     private var subtitle: String {
         let kind = DownloadKind(download.displayName).name
         guard let host = download.originalURL.host, !host.isEmpty else { return kind }
-        return "\(kind) from \(host)"
+        return String(localized: "\(kind) from \(host)")
     }
 
     var body: some View {

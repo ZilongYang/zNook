@@ -30,8 +30,8 @@ struct SpaceCreationDialog: DialogPresentable {
     func dialogHeader() -> DialogHeader {
         DialogHeader(
             icon: "folder.badge.plus",
-            title: "Create a New Space",
-            subtitle: "Organize your tabs into a new space"
+            title: String(localized: "Create a New Space"),
+            subtitle: String(localized: "Organize your tabs into a new space")
         )
     }
 
@@ -47,13 +47,13 @@ struct SpaceCreationDialog: DialogPresentable {
         DialogFooter(
             rightButtons: [
                 DialogButton(
-                    text: "Cancel",
+                    text: String(localized: "Cancel"),
                     variant: .secondary,
                     keyboardShortcut: .escape,
                     action: onCancel
                 ),
                 DialogButton(
-                    text: "Create Space",
+                    text: String(localized: "Create Space"),
                     iconName: "plus",
                     variant: .primary,
                     keyboardShortcut: .return,
@@ -83,7 +83,7 @@ struct SpaceCreationContent: View {
 
                 NookTextField(
                     text: $spaceName,
-                    placeholder: "Enter space name",
+                    placeholder: String(localized: "Enter space name"),
                     variant: .default,
                     iconName: "textformat"
                 )

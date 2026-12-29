@@ -17,8 +17,8 @@ public enum MCPTransportType: Codable, Equatable {
 
     public var displayName: String {
         switch self {
-        case .stdio: return "Stdio"
-        case .sse: return "SSE"
+        case .stdio: return String(localized: "Stdio")
+        case .sse: return String(localized: "SSE")
         }
     }
 }

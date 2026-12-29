@@ -80,7 +80,7 @@ struct SidebarMenuHistoryTab: View {
     private var header: some View {
         VStack(spacing: NookDesign.Spacing.md) {
             HStack(spacing: NookDesign.Spacing.xs) {
-                SidebarMenuSearchField(prompt: "Search history...", text: $text)
+                SidebarMenuSearchField(prompt: "Search history…", text: $text)
                     .onChange(of: text) { _, _ in loadHistory() }
 
                 Button {
@@ -244,13 +244,13 @@ struct SidebarMenuHistoryTab: View {
             )
 
             if calendar.isDate(entry.lastVisited, inSameDayAs: now) {
-                return "Today"
+                return String(localized: "Today")
             } else if calendar.isDateInYesterday(entry.lastVisited) {
-                return "Yesterday"
+                return String(localized: "Yesterday")
             } else if components.year == nowComponents.year
                 && components.weekOfYear == nowComponents.weekOfYear
             {
-                return "This Week"
+                return String(localized: "This Week")
             } else if let weekDiff = calendar.dateComponents(
                 [.weekOfYear],
                 from: entry.lastVisited,
@@ -258,22 +258,22 @@ struct SidebarMenuHistoryTab: View {
             ).weekOfYear {
                 // Under seven days but in an earlier calendar week counts 0 whole weeks.
                 if weekDiff <= 1 {
-                    return "Last Week"
+                    return String(localized: "Last Week")
                 } else if weekDiff <= 4 {
-                    return "\(weekDiff) weeks ago"
+                    return weekDiff == 1 ? String(localized: "1 week ago") : String(localized: "\(weekDiff) weeks ago")
                 } else if components.year == nowComponents.year
                     && components.month == nowComponents.month
                 {
-                    return "This Month"
+                    return String(localized: "This Month")
                 } else if let monthDiff = calendar.dateComponents(
                     [.month],
                     from: entry.lastVisited,
                     to: now
                 ).month {
                     if monthDiff == 1 {
-                        return "Last Month"
+                        return String(localized: "Last Month")
                     } else if monthDiff <= 12 {
-                        return "\(monthDiff) months ago"
+                        return monthDiff == 1 ? String(localized: "1 month ago") : String(localized: "\(monthDiff) months ago")
                     } else {
                         let yearDiff =
                             calendar.dateComponents(
@@ -282,13 +282,13 @@ struct SidebarMenuHistoryTab: View {
                                 to: now
                             ).year ?? 0
                         return yearDiff == 1
-                            ? "Last Year" : "\(yearDiff) years ago"
+                            ? String(localized: "Last Year") : String(localized: "\(yearDiff) years ago")
                     }
                 } else {
-                    return "Older"
+                    return String(localized: "Older")
                 }
             } else {
-                return "Older"
+                return String(localized: "Older")
             }
         }
 
@@ -427,26 +427,26 @@ struct FiltersSelectView: View {
             VStack(alignment: .leading, spacing: NookDesign.Spacing.sm) {
                 HStack(spacing: NookDesign.Spacing.sm) {
                     FiltersSelectButton(
-                        text: "All time",
+                        text: String(localized: "All time"),
                         isActive: selectedTimeRange == .all
                     ) {
                         selectedTimeRange = .all
                     }
                     FiltersSelectButton(
-                        text: "Today",
+                        text: String(localized: "Today"),
                         isActive: selectedTimeRange == .today
                     ) {
                         selectedTimeRange = .today
                     }
                     FiltersSelectButton(
-                        text: "This week",
+                        text: String(localized: "This week"),
                         isActive: selectedTimeRange == .week
                     ) {
                         selectedTimeRange = .week
                     }
                 }
                 FiltersSelectButton(
-                    text: "This month",
+                    text: String(localized: "This month"),
                     isActive: selectedTimeRange == .month
                 ) {
                     selectedTimeRange = .month

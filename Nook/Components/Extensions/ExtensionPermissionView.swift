@@ -119,16 +119,16 @@ struct ExtensionPermissionView: View {
     }
 
     private var grantTitle: String {
-        if isRuntimeRequest { return "Allow" }
-        if replacing != nil { return "Switch" }
-        return isUpdate ? "Update" : "Add Extension"
+        if isRuntimeRequest { return String(localized: "Allow") }
+        if replacing != nil { return String(localized: "Switch") }
+        return isUpdate ? String(localized: "Update") : String(localized: "Add Extension")
     }
 
     private var title: String {
-        if isRuntimeRequest { return "\"\(extensionName)\" wants additional permissions" }
-        if replacing != nil, let source { return "Switch \"\(extensionName)\" to the \(source.versionName) version?" }
-        if isUpdate { return "The new version of \"\(extensionName)\" needs more permissions" }
-        return "Add the \"\(extensionName)\" extension to Nook?"
+        if isRuntimeRequest { return String(localized: "\"\(extensionName)\" wants additional permissions") }
+        if replacing != nil, let source { return String(localized: "Switch \"\(extensionName)\" to the \(source.versionName) version?") }
+        if isUpdate { return String(localized: "The new version of \"\(extensionName)\" needs more permissions") }
+        return String(localized: "Add the \"\(extensionName)\" extension to Nook?")
     }
 }
 
@@ -172,62 +172,62 @@ struct ExtensionConsentLines: View {
             return host.isEmpty ? pattern : host
         }
         if hosts.contains("<all_urls>") || names.contains("*") {
-            return "Read and change all your data on all websites"
+            return String(localized: "Read and change all your data on all websites")
         }
         let unique = Array(Set(names)).sorted()
         let shown = unique.prefix(5).joined(separator: ", ")
-        let more = unique.count > 5 ? " and \(unique.count - 5) more" : ""
-        return "Read and change your data on \(shown)\(more)"
+        let more = unique.count > 5 ? String(localized: " and \(unique.count - 5) more") : ""
+        return String(localized: "Read and change your data on \(shown)\(more)")
     }
 
     static func description(of permission: String) -> String {
         switch permission {
         case "storage":
-            return "Store and retrieve data locally"
+            return String(localized: "Store and retrieve data locally")
         case "activeTab":
-            return "Access the currently active tab when you click the extension"
+            return String(localized: "Access the currently active tab when you click the extension")
         case "tabs":
-            return "Access basic information about all tabs"
+            return String(localized: "Access basic information about all tabs")
         case "bookmarks":
-            return "Read and modify your bookmarks"
+            return String(localized: "Read and modify your bookmarks")
         case "history":
-            return "Access your browsing history"
+            return String(localized: "Access your browsing history")
         case "cookies":
-            return "Access cookies for websites"
+            return String(localized: "Access cookies for websites")
         case "webNavigation":
-            return "Monitor and analyze web page navigation"
+            return String(localized: "Monitor and analyze web page navigation")
         case "scripting":
-            return "Inject scripts into web pages"
+            return String(localized: "Inject scripts into web pages")
         case "notifications":
-            return "Display notifications"
+            return String(localized: "Display notifications")
         case "nativeMessaging":
-            return "Communicate with cooperating native applications"
+            return String(localized: "Communicate with cooperating native applications")
         case "clipboardRead":
-            return "Read data you copy and paste"
+            return String(localized: "Read data you copy and paste")
         case "clipboardWrite":
-            return "Modify data you copy and paste"
+            return String(localized: "Modify data you copy and paste")
         case "webRequest", "declarativeNetRequest", "declarativeNetRequestWithHostAccess":
-            return "Block or modify network requests"
+            return String(localized: "Block or modify network requests")
         case "downloads":
-            return "Manage your downloads"
+            return String(localized: "Manage your downloads")
         case "contextMenus", "menus":
-            return "Add items to context menus"
+            return String(localized: "Add items to context menus")
         case "unlimitedStorage":
-            return "Store an unlimited amount of data"
+            return String(localized: "Store an unlimited amount of data")
         case "management":
-            return "See your other installed extensions"
+            return String(localized: "See your other installed extensions")
         case "identity":
-            return "Sign you in to web services, sometimes in the background"
+            return String(localized: "Sign you in to web services, sometimes in the background")
         case "idle":
-            return "See when you are away from your Mac"
+            return String(localized: "See when you are away from your Mac")
         case "offscreen":
-            return "Run a hidden page in the background"
+            return String(localized: "Run a hidden page in the background")
         case "sidePanel":
-            return "Open a panel of its own"
+            return String(localized: "Open a panel of its own")
         case "alarms", "i18n", "runtime", "commands", "action":
-            return "Run in the background and respond to browser events"
+            return String(localized: "Run in the background and respond to browser events")
         default:
-            return "Access \(permission) functionality"
+            return String(localized: "Access \(permission) functionality")
         }
     }
 }

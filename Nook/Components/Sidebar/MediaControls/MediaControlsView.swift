@@ -136,7 +136,7 @@ struct MediaControlsView: View {
                         .labelStyle(.iconOnly)
                         .buttonStyle(NookIconButtonStyle(size: 24))
                         .foregroundStyle(Color.white)
-                        .help(isPlaying ? "Pause" : "Play")
+                        .help(isPlaying ? String(localized: "Pause") : String(localized: "Play"))
 
                         Spacer(minLength: 0)
 
@@ -183,7 +183,7 @@ struct MediaControlsView: View {
                         .labelStyle(.iconOnly)
                         .buttonStyle(NookIconButtonStyle(size: 24))
                         .foregroundStyle(Color.white)
-                        .help(isMuted ? "Unmute" : "Mute")
+                        .help(isMuted ? String(localized: "Unmute") : String(localized: "Mute"))
 
                         // Bring the video itself back into the sidebar above this bar.
                         if tab.hasVideoContent || tab.hasPlayingVideo {

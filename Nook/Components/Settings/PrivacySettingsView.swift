@@ -32,13 +32,13 @@ struct PrivacySettingsView: View {
         Form {
             Section("Tracking") {
                 scopePicker(
-                    "Enhanced fingerprinting protection",
-                    detail: "Makes it harder for websites to recognize your Mac and follow you around the web. If a site breaks, turn it off in Site Controls until you leave that site.",
+                    String(localized: "Enhanced fingerprinting protection"),
+                    detail: String(localized: "Makes it harder for websites to recognize your Mac and follow you around the web. If a site breaks, turn it off in Site Controls until you leave that site."),
                     selection: $settings.enhancedFingerprintingProtection
                 )
                 scopePicker(
-                    "Remove tracking from links",
-                    detail: "Removes tracking added to links, so advertisers can't see which link brought you to a site.",
+                    String(localized: "Remove tracking from links"),
+                    detail: String(localized: "Removes tracking added to links, so advertisers can't see which link brought you to a site."),
                     selection: $settings.removeTrackingFromLinks
                 )
                 .onChange(of: nookSettings.removeTrackingFromLinks) {
@@ -48,16 +48,16 @@ struct PrivacySettingsView: View {
 
             Section("Security") {
                 settingToggle(
-                    "Warn before opening a site over HTTP",
-                    detail: "Nook always tries HTTPS first. Ask before opening a site that only works over HTTP.",
+                    String(localized: "Warn before opening a site over HTTP"),
+                    detail: String(localized: "Nook always tries HTTPS first. Ask before opening a site that only works over HTTP."),
                     isOn: $settings.warnBeforeHTTP
                 )
             }
 
             Section("History") {
                 settingToggle(
-                    "Search page text in history",
-                    detail: "Saves the text of pages you visit on this Mac so history search can find them. Private windows, pages with a password field, and pages that ask not to be stored are skipped.",
+                    String(localized: "Search page text in history"),
+                    detail: String(localized: "Saves the text of pages you visit on this Mac so history search can find them. Private windows, pages with a password field, and pages that ask not to be stored are skipped."),
                     isOn: $settings.searchPageTextInHistory
                 )
                 .onChange(of: nookSettings.searchPageTextInHistory) { _, enabled in
@@ -144,13 +144,13 @@ struct PrivacySettingsView: View {
     private var cookiesRow: some View {
         let stats = cookieManager.getCookieStats()
         return websiteDataRow(
-            "Cookies",
+            String(localized: "Cookies"),
             count: stats.total.formatted(),
             stats: stats.total == 0 ? [] : [
-                DataStat(value: stats.persistent.formatted(), label: "Persistent"),
-                DataStat(value: stats.session.formatted(), label: "Session"),
-                DataStat(value: stats.expired.formatted(), label: "Expired", isWarning: stats.expired > 0),
-                DataStat(value: formatSize(stats.totalSize), label: "Total size"),
+                DataStat(value: stats.persistent.formatted(), label: String(localized: "Persistent")),
+                DataStat(value: stats.session.formatted(), label: String(localized: "Session")),
+                DataStat(value: stats.expired.formatted(), label: String(localized: "Expired"), isWarning: stats.expired > 0),
+                DataStat(value: formatSize(stats.totalSize), label: String(localized: "Total size")),
             ],
             manage: .cookies
         ) {
@@ -180,13 +180,13 @@ struct PrivacySettingsView: View {
     private var cacheRow: some View {
         let stats = cacheManager.getCacheStats()
         return websiteDataRow(
-            "Cache",
-            count: stats.total == 1 ? "1 site" : "\(stats.total.formatted()) sites",
+            String(localized: "Cache"),
+            count: stats.total == 1 ? String(localized: "1 site") : String(localized: "\(stats.total) sites"),
             stats: stats.total == 0 ? [] : [
-                DataStat(value: formatSize(stats.diskSize), label: "Disk"),
-                DataStat(value: formatSize(stats.memorySize), label: "Memory"),
-                DataStat(value: stats.staleCount.formatted(), label: "Stale", isWarning: stats.staleCount > 0),
-                DataStat(value: formatSize(stats.totalSize), label: "Total size"),
+                DataStat(value: formatSize(stats.diskSize), label: String(localized: "Disk")),
+                DataStat(value: formatSize(stats.memorySize), label: String(localized: "Memory")),
+                DataStat(value: stats.staleCount.formatted(), label: String(localized: "Stale"), isWarning: stats.staleCount > 0),
+                DataStat(value: formatSize(stats.totalSize), label: String(localized: "Total size")),
             ],
             manage: .cache
         ) {
@@ -409,7 +409,7 @@ struct PrivacySettingsView: View {
     
     private func formatSize(_ bytes: Int) -> String {
         if bytes < 1024 {
-            return "\(bytes) bytes"
+            return String(localized: "\(bytes) bytes")
         } else if bytes < 1024 * 1024 {
             return String(format: "%.1f KB", Double(bytes) / 1024.0)
         } else {

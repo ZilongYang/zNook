@@ -16,14 +16,14 @@ struct FeedFolderDialog: DialogPresentable {
     let onCancel: () -> Void
 
     func dialogHeader() -> DialogHeader {
-        DialogHeader(icon: "dot.radiowaves.up.forward", title: "New Feed Folder")
+        DialogHeader(icon: "dot.radiowaves.up.forward", title: String(localized: "New Feed Folder"))
     }
 
     @ViewBuilder
     func dialogContent() -> some View {
         NookTextField(
             text: $urlText,
-            placeholder: "Feed URL",
+            placeholder: String(localized: "Feed URL"),
             variant: .default,
             iconName: "link"
         )
@@ -32,9 +32,9 @@ struct FeedFolderDialog: DialogPresentable {
     func dialogFooter() -> DialogFooter {
         DialogFooter(
             rightButtons: [
-                DialogButton(text: "Cancel", variant: .secondary, keyboardShortcut: .escape, action: onCancel),
+                DialogButton(text: String(localized: "Cancel"), variant: .secondary, keyboardShortcut: .escape, action: onCancel),
                 DialogButton(
-                    text: "Add",
+                    text: String(localized: "Add"),
                     iconName: "plus",
                     variant: .primary,
                     keyboardShortcut: .return,

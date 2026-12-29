@@ -16,6 +16,10 @@ public struct TabClosureToast: View {
 
     public init() {}
 
+    private var closedLabel: String {
+        count == 1 ? String(localized: "1 tab closed") : String(localized: "\(count) tabs closed")
+    }
+
     public var body: some View {
         ToastView {
             HStack(spacing: 8) {
@@ -32,7 +36,7 @@ public struct TabClosureToast: View {
                     }
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("\(count) tab\(count > 1 ? "s" : "") closed")
+                    Text(closedLabel)
                         .font(NookDesign.Font.secondary)
                         .foregroundStyle(.primary)
 

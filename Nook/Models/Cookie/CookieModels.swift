@@ -46,11 +46,11 @@ struct CookieInfo: Identifiable, Hashable, Codable {
     
     var expirationStatus: String {
         guard let expiresDate = expiresDate else {
-            return "Session"
+            return String(localized: "Session")
         }
         
         if expiresDate < Date() {
-            return "Expired"
+            return String(localized: "Expired")
         }
         
         let formatter = DateFormatter()
@@ -61,7 +61,7 @@ struct CookieInfo: Identifiable, Hashable, Codable {
     
     var sizeDescription: String {
         if size < 1024 {
-            return "\(size) bytes"
+            return String(localized: "\(size) bytes")
         } else {
             return String(format: "%.1f KB", Double(size) / 1024.0)
         }
@@ -121,23 +121,23 @@ struct CookieInfo: Identifiable, Hashable, Codable {
         var issues: [String] = []
         
         if !isSecure && sameSitePolicy == "None" {
-            issues.append("SameSite=None requires Secure flag")
+            issues.append(String(localized: "SameSite=None requires Secure flag"))
         }
         
         if !isHTTPOnly && !isSecure {
-            issues.append("Cookie lacks security flags (Secure, HttpOnly)")
+            issues.append(String(localized: "Cookie lacks security flags (Secure, HttpOnly)"))
         }
         
         if size > 4096 {
-            issues.append("Cookie size exceeds recommended 4KB limit")
+            issues.append(String(localized: "Cookie size exceeds recommended 4KB limit"))
         }
         
         if let expiry = expiresDate, expiry.timeIntervalSinceNow > 31536000 {
-            issues.append("Cookie expiration exceeds 1 year (GDPR concern)")
+            issues.append(String(localized: "Cookie expiration exceeds 1 year (GDPR concern)"))
         }
         
         if isThirdParty && sameSitePolicy == "None" {
-            issues.append("Third-party cookie with SameSite=None")
+            issues.append(String(localized: "Third-party cookie with SameSite=None"))
         }
         
         return issues
@@ -163,7 +163,7 @@ struct DomainCookieGroup: Identifiable, Hashable, Codable {
     
     var totalSizeDescription: String {
         if totalSize < 1024 {
-            return "\(totalSize) bytes"
+            return String(localized: "\(totalSize) bytes")
         } else if totalSize < 1024 * 1024 {
             return String(format: "%.1f KB", Double(totalSize) / 1024.0)
         } else {
@@ -185,6 +185,14 @@ enum PrivacyRisk: String, CaseIterable {
     case low = "Low Risk"
     case medium = "Medium Risk" 
     case high = "High Risk"
+
+    var displayName: String {
+        switch self {
+        case .low: return String(localized: "Low Risk")
+        case .medium: return String(localized: "Medium Risk")
+        case .high: return String(localized: "High Risk")
+        }
+    }
     
     var color: String {
         switch self {
@@ -214,6 +222,19 @@ enum CookieFilter: String, CaseIterable {
     case thirdParty = "Third-Party"
     case highRisk = "High Privacy Risk"
     case nonCompliant = "Non-Compliant"
+
+    var displayName: String {
+        switch self {
+        case .all: return String(localized: "All Cookies")
+        case .session: return String(localized: "Session Only")
+        case .persistent: return String(localized: "Persistent Only")
+        case .secure: return String(localized: "Secure Only")
+        case .expired: return String(localized: "Expired")
+        case .thirdParty: return String(localized: "Third-Party")
+        case .highRisk: return String(localized: "High Privacy Risk")
+        case .nonCompliant: return String(localized: "Non-Compliant")
+        }
+    }
     
     func matches(_ cookie: CookieInfo) -> Bool {
         switch self {
@@ -244,6 +265,11 @@ enum CookieSortOption: String, CaseIterable {
     case expiration = "Expiration"
     
     var displayName: String {
-        return rawValue
+        switch self {
+        case .domain: return String(localized: "Domain")
+        case .name: return String(localized: "Name")
+        case .size: return String(localized: "Size")
+        case .expiration: return String(localized: "Expiration")
+        }
     }
 }

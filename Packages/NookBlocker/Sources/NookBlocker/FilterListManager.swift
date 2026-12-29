@@ -22,6 +22,17 @@ public final class FilterListManager {
         case annoyances = "Annoyances"
         case regional = "Regional"
         case social = "Social"
+
+        public var displayName: String {
+            switch self {
+            case .ads: return String(localized: "Ads")
+            case .privacy: return String(localized: "Privacy")
+            case .malware: return String(localized: "Malware")
+            case .annoyances: return String(localized: "Annoyances")
+            case .regional: return String(localized: "Regional")
+            case .social: return String(localized: "Social")
+            }
+        }
     }
 
     public struct FilterList: Sendable {

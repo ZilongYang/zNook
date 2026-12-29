@@ -28,9 +28,9 @@ public enum ExtensionSetOptions {
         let synced = sets.choices(profiles: profiles.map(\.id), defaultSet: defaultSet).compactMap { choice in
             let others = choice.members.filter { $0 != profile }
             guard !others.isEmpty else { return nil as ExtensionSetOption? }
-            return ExtensionSetOption(set: choice.set, label: "Synced with " + others.compactMap { names[$0] }.joined(separator: ", "))
+            return ExtensionSetOption(set: choice.set, label: String(localized: "Synced with \(others.compactMap { names[$0] }.joined(separator: ", "))"))
         }
-        return synced + [ExtensionSetOption(set: nil, label: "Separate")]
+        return synced + [ExtensionSetOption(set: nil, label: String(localized: "Separate"))]
     }
 
     /// The option `profile` has now: the set it shares with another profile, else Separate.

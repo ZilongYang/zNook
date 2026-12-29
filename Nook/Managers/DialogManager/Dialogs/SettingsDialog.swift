@@ -37,8 +37,8 @@ struct SettingsDialog: DialogPresentable {
     func dialogHeader() -> DialogHeader {
         DialogHeader(
             icon: "gear",
-            title: "Settings",
-            subtitle: "Customize your Nook experience"
+            title: String(localized: "Settings"),
+            subtitle: String(localized: "Customize your Nook experience")
         )
     }
 
@@ -78,12 +78,12 @@ struct SettingsDialog: DialogPresentable {
         DialogFooter(
             rightButtons: [
                 DialogButton(
-                    text: "Cancel",
+                    text: String(localized: "Cancel"),
                     variant: .secondary,
                     action: onCancel
                 ),
                 DialogButton(
-                    text: "Save Settings",
+                    text: String(localized: "Save Settings"),
                     iconName: "checkmark",
                     variant: .primary,
                     action: {

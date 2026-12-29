@@ -23,17 +23,17 @@ enum SettingsTabs: String, Hashable, CaseIterable {
 
     var name: String {
         switch self {
-        case .general: return "General"
-        case .appearance: return "Appearance"
-        case .ai: return "AI"
-        case .privacy: return "Privacy"
-        case .adBlocker: return "Ad Blocker"
-        case .tweaks: return "Tweaks"
-        case .links: return "Links"
-        case .spaces: return "Spaces"
-        case .shortcuts: return "Shortcuts"
-        case .extensions: return "Extensions"
-        case .developer: return "Developer"
+        case .general: return String(localized: "General")
+        case .appearance: return String(localized: "Appearance")
+        case .ai: return String(localized: "AI")
+        case .privacy: return String(localized: "Privacy")
+        case .adBlocker: return String(localized: "Ad Blocker")
+        case .tweaks: return String(localized: "Tweaks")
+        case .links: return String(localized: "Links")
+        case .spaces: return String(localized: "Spaces")
+        case .shortcuts: return String(localized: "Shortcuts")
+        case .extensions: return String(localized: "Extensions")
+        case .developer: return String(localized: "Developer")
         }
     }
 

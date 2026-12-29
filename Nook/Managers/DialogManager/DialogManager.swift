@@ -98,20 +98,20 @@ class DialogManager {
                 footer: {
                     DialogFooter(
                         leftButton: DialogButton(
-                            text: "Always Quit",
+                            text: String(localized: "Always Quit"),
                             variant: .secondary,
                             action: onAlwaysQuit
                         ),
                         rightButtons: [
                             DialogButton(
-                                text: "Cancel",
+                                text: String(localized: "Cancel"),
                                 customIcon: AnyView(KeycapLabel("esc")),
                                 variant: .secondary,
                                 keyboardShortcut: .escape,
                                 action: closeDialog
                             ),
                             DialogButton(
-                                text: "Quit",
+                                text: String(localized: "Quit"),
                                 iconName: "return",
                                 variant: .primary,
                                 keyboardShortcut: .return,

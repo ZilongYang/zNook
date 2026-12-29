@@ -111,8 +111,8 @@ private struct SiteSettingsPopover: View {
                 }
             }
 
-            policyPicker("Camera", .camera, $camera)
-            policyPicker("Microphone", .microphone, $microphone)
+            policyPicker(String(localized: "Camera"), .camera, $camera)
+            policyPicker(String(localized: "Microphone"), .microphone, $microphone)
 
             Picker("Auto-Play", selection: Binding(get: { autoplay }, set: {
                 autoplay = $0

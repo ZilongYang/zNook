@@ -488,6 +488,10 @@ private struct AgentSpaceRow: View {
     let toggle: () -> Void
     @State private var isHovering = false
 
+    private var agentLabel: String {
+        tabCount == 1 ? String(localized: "Agent · 1 tab") : String(localized: "Agent · \(tabCount) tabs")
+    }
+
     var body: some View {
         Button(action: toggle) {
             HStack(spacing: NookDesign.Spacing.md) {
@@ -496,7 +500,7 @@ private struct AgentSpaceRow: View {
                     .foregroundStyle(NookDesign.Surface.agentGradient)
                     .frame(width: NookDesign.Size.favicon)
                     .nookPulse(while: busy)
-                Text("Agent · \(tabCount) \(tabCount == 1 ? "tab" : "tabs")")
+                Text(agentLabel)
                     .font(NookDesign.Font.body)
                 Spacer(minLength: 0)
             }

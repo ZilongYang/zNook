@@ -91,10 +91,10 @@ struct SafariImportFlow: View {
     private var pickingView: some View {
         HStack(alignment: .top, spacing: 24) {
             VStack(alignment: .leading, spacing: 16) {
-                instructionRow(number: "1", text: "Open Safari")
-                instructionRow(number: "2", text: "In the menu bar, go to **File \u{2192} Export Browsing Data\u{2026}**")
-                instructionRow(number: "3", text: "Choose what you want to export")
-                instructionRow(number: "4", text: "Save the zip file anywhere on your Mac")
+                instructionRow(number: "1", text: String(localized: "Open Safari"))
+                instructionRow(number: "2", text: String(localized: "In the menu bar, go to **File → Export Browsing Data…**"))
+                instructionRow(number: "3", text: String(localized: "Choose what you want to export"))
+                instructionRow(number: "4", text: String(localized: "Save the zip file anywhere on your Mac"))
             }
             .padding(24)
             .background(.white.opacity(0.1))
@@ -181,14 +181,14 @@ struct SafariImportFlow: View {
                 if contents.hasBookmarks {
                     toggleRow(
                         icon: "bookmark.fill",
-                        label: "\(contents.bookmarkCount) bookmark\(contents.bookmarkCount == 1 ? "" : "s")",
+                        label: contents.bookmarkCount == 1 ? String(localized: "1 bookmark") : String(localized: "\(contents.bookmarkCount) bookmarks"),
                         isOn: $importBookmarks
                     )
                 }
                 if contents.hasHistory {
                     toggleRow(
                         icon: "clock.fill",
-                        label: "\(contents.historyCount) history entr\(contents.historyCount == 1 ? "y" : "ies")",
+                        label: contents.historyCount == 1 ? String(localized: "1 history entry") : String(localized: "\(contents.historyCount) history entries"),
                         isOn: $importHistory
                     )
                 }
@@ -243,7 +243,7 @@ struct SafariImportFlow: View {
             RoundedSpinner()
                 .frame(width: 32, height: 32)
 
-            Text("This may take a moment...")
+            Text("This may take a moment…")
                 .font(.system(size: 14, weight: .medium))
                 .foregroundStyle(.white.opacity(0.7))
         }
@@ -255,13 +255,13 @@ struct SafariImportFlow: View {
     private var doneView: some View {
         VStack(spacing: 12) {
             if importedBookmarkCount > 0 {
-                summaryRow(icon: "bookmark.fill", label: "\(importedBookmarkCount) bookmark\(importedBookmarkCount == 1 ? "" : "s") imported")
+                summaryRow(icon: "bookmark.fill", label: importedBookmarkCount == 1 ? String(localized: "1 bookmark imported") : String(localized: "\(importedBookmarkCount) bookmarks imported"))
             }
             if importedHistoryCount > 0 {
-                summaryRow(icon: "clock.fill", label: "\(importedHistoryCount) history entr\(importedHistoryCount == 1 ? "y" : "ies") imported")
+                summaryRow(icon: "clock.fill", label: importedHistoryCount == 1 ? String(localized: "1 history entry imported") : String(localized: "\(importedHistoryCount) history entries imported"))
             }
             if importedBookmarkCount == 0 && importedHistoryCount == 0 {
-                summaryRow(icon: "checkmark.circle.fill", label: "Nothing new to import")
+                summaryRow(icon: "checkmark.circle.fill", label: String(localized: "Nothing new to import"))
             }
         }
         .padding(20)
@@ -348,8 +348,8 @@ struct SafariImportFlow: View {
         panel.canChooseFiles = false
         panel.canChooseDirectories = true
         panel.allowsMultipleSelection = false
-        panel.message = "Select your Safari Export folder"
-        panel.prompt = "Select"
+        panel.message = String(localized: "Select your Safari Export folder")
+        panel.prompt = String(localized: "Select")
 
         if panel.runModal() == .OK, let url = panel.url {
             validateAndLoad(url: url)
@@ -362,7 +362,7 @@ struct SafariImportFlow: View {
             guard let data = item as? Data,
                   let url = URL(dataRepresentation: data, relativeTo: nil) else {
                 DispatchQueue.main.async {
-                    self.errorMessage = "Could not read the dropped item."
+                    self.errorMessage = String(localized: "Could not read the dropped item.")
                 }
                 return
             }
@@ -377,7 +377,7 @@ struct SafariImportFlow: View {
         guard FileManager.default.fileExists(atPath: url.path, isDirectory: &isDirectory),
               isDirectory.boolValue else {
             withAnimation(.easeInOut(duration: 0.25)) {
-                errorMessage = "Please select a folder, not a file."
+                errorMessage = String(localized: "Please select a folder, not a file.")
             }
             return
         }
@@ -390,7 +390,7 @@ struct SafariImportFlow: View {
             }
         } else {
             withAnimation(.easeInOut(duration: 0.25)) {
-                errorMessage = "Not a valid Safari export folder."
+                errorMessage = String(localized: "Not a valid Safari export folder.")
             }
         }
     }

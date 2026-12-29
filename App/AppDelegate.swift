@@ -219,10 +219,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         if let count = browserManager?.downloadManager.activeDownloads.count, count > 0 {
             let alert = NSAlert()
-            alert.messageText = "Quit while downloading?"
-            alert.informativeText = count == 1 ? "1 download will stop." : "\(count) downloads will stop."
-            alert.addButton(withTitle: "Quit")
-            alert.addButton(withTitle: "Cancel")
+            alert.messageText = String(localized: "Quit while downloading?")
+            alert.informativeText = count == 1 ? String(localized: "1 download will stop.") : String(localized: "\(count) downloads will stop.")
+            alert.addButton(withTitle: String(localized: "Quit"))
+            alert.addButton(withTitle: String(localized: "Cancel"))
             if alert.runModal() != .alertFirstButtonReturn { return .terminateCancel }
         }
         let start = CFAbsoluteTimeGetCurrent()

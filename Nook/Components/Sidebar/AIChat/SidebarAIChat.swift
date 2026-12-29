@@ -174,7 +174,7 @@ struct SidebarAIChat: View {
 
     private var inputAreaView: some View {
         VStack(spacing: 8) {
-            TextField("Ask about this page...", text: $messageText, axis: .vertical)
+            TextField("Ask about this page…", text: $messageText, axis: .vertical)
                 .textFieldStyle(.plain)
                 .font(NookDesign.Font.body)
                 .foregroundStyle(.primary)
@@ -212,7 +212,7 @@ struct SidebarAIChat: View {
     // MARK: - Model Selector
 
     private var modelSelectorMenu: some View {
-        Menu(configService.activeModel?.displayName ?? "Add Model") {
+        Menu(configService.activeModel?.displayName ?? String(localized: "Add Model")) {
             let models = configService.modelsForActiveProvider()
             ForEach(models) { model in
                 Button(action: { configService.setActiveModel(model.id) }) {
@@ -249,12 +249,12 @@ struct SidebarAIChat: View {
 
             if configService.activeProviderType != .appleIntelligence {
                 Button(action: { showAddModelPopover = true }) {
-                    Label("Add Model...", systemImage: "plus.circle")
+                    Label("Add Model…", systemImage: "plus.circle")
                 }
             }
 
             Button(action: { showSettings() }) {
-                Label("Manage Models...", systemImage: "gearshape")
+                Label("Manage Models…", systemImage: "gearshape")
             }
         }
         .menuStyle(.button)
@@ -304,7 +304,7 @@ struct SidebarAIChat: View {
                 .foregroundStyle(configService.generationConfig.webSearchEnabled ? AnyShapeStyle(.green) : AnyShapeStyle(.secondary))
         }
         .buttonStyle(NookIconButtonStyle())
-        .help(configService.generationConfig.webSearchEnabled ? "Web Search On" : "Web Search Off")
+        .help(configService.generationConfig.webSearchEnabled ? String(localized: "Web Search On") : String(localized: "Web Search Off"))
     }
 
     // MARK: - Empty/Loading States
@@ -382,16 +382,16 @@ struct SidebarAIChat: View {
                 .scaleEffect(0.7)
             VStack(alignment: .leading, spacing: 2) {
                 if let toolName = aiService.currentToolName {
-                    Text("Using \(toolName)...")
+                    Text("Using \(toolName)…")
                         .font(NookDesign.Font.secondary)
                         .foregroundStyle(.purple.opacity(0.8))
                 } else {
-                    Text("Thinking...")
+                    Text("Thinking…")
                         .font(NookDesign.Font.secondary)
                         .foregroundStyle(.secondary)
                 }
                 if configService.generationConfig.webSearchEnabled && !aiService.isExecutingTools {
-                    Text("Searching the web...")
+                    Text("Searching the web…")
                         .font(NookDesign.Font.caption)
                         .foregroundStyle(.tertiary)
                 }
@@ -429,8 +429,8 @@ struct SidebarAIChat: View {
                 header: {
                     DialogHeader(
                         icon: "trash.fill",
-                        title: "Clear Chat History?",
-                        subtitle: "This will delete all messages in this conversation"
+                        title: String(localized: "Clear Chat History?"),
+                        subtitle: String(localized: "This will delete all messages in this conversation")
                     )
                 },
                 content: {
@@ -440,14 +440,14 @@ struct SidebarAIChat: View {
                     DialogFooter(
                         rightButtons: [
                             DialogButton(
-                                text: "Cancel",
+                                text: String(localized: "Cancel"),
                                 variant: .secondary,
                                 action: {
                                     browserManager.dialogManager.closeDialog()
                                 }
                             ),
                             DialogButton(
-                                text: "Clear",
+                                text: String(localized: "Clear"),
                                 iconName: "trash",
                                 variant: .primary,
                                 action: {
@@ -481,6 +481,12 @@ struct MessageBubble: View {
         windowState.isIncognito ? SpaceGradient.incognito.primaryColor : gradientColorManager.accentColor
     }
 
+    private var citationLabel: String {
+        message.citations.count == 1
+            ? String(localized: "• 1 source")
+            : String(localized: "• \(message.citations.count) sources")
+    }
+
     var body: some View {
         HStack(alignment: .top, spacing: 8) {
             if message.role == .user {
@@ -497,7 +503,7 @@ struct MessageBubble: View {
                                 Text("Web Search")
                                     .font(NookDesign.Font.caption)
                                 if !message.citations.isEmpty {
-                                    Text("• \(message.citations.count) \(message.citations.count == 1 ? "source" : "sources")")
+                                    Text(citationLabel)
                                         .font(NookDesign.Font.caption)
                                 }
                             }

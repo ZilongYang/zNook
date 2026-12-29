@@ -848,9 +848,9 @@ public enum AIProvider: String, CaseIterable, Identifiable {
     
     public var displayName: String {
         switch self {
-        case .gemini: return "Google Gemini"
-        case .openRouter: return "OpenRouter"
-        case .ollama: return "Ollama (Local)"
+        case .gemini: return String(localized: "Google Gemini")
+        case .openRouter: return String(localized: "OpenRouter")
+        case .ollama: return String(localized: "Ollama (Local)")
         }
     }
     
@@ -869,15 +869,15 @@ public enum GeminiModel: String, CaseIterable, Identifiable {
     
     public var displayName: String {
         switch self {
-        case .flash: return "Gemini Flash"
-        case .pro: return "Gemini 2.5 Pro"
+        case .flash: return String(localized: "Gemini Flash")
+        case .pro: return String(localized: "Gemini 2.5 Pro")
         }
     }
     
     public var description: String {
         switch self {
-        case .flash: return "Fast responses, great for quick questions"
-        case .pro: return "Most capable model, best for complex analysis"
+        case .flash: return String(localized: "Fast responses, great for quick questions")
+        case .pro: return String(localized: "Most capable model, best for complex analysis")
         }
     }
     
@@ -908,16 +908,16 @@ public enum OpenRouterModel: String, CaseIterable, Identifiable {
     
     public var displayName: String {
         switch self {
-        case .deepseekChatV31: return "DeepSeek Chat V3.1 (Free)"
-        case .glm45air: return "GLM 4.5 Air (Free)"
-        case .llama4scout: return "Llama 4 Scout (Free)"
-        case .llama4maverick: return "Llama 4 Maverick (Free)"
-        case .grok4fast: return "Grok 4 Fast"
-        case .gpt4o: return "GPT-4o"
-        case .claudesonnet45: return "Claude Sonnet 4.5"
-        case .llama370b: return "Llama 3 70B"
-        case .gpt5mini: return "GPT-5 Mini"
-        case .gpt5: return "GPT-5"
+        case .deepseekChatV31: return String(localized: "DeepSeek Chat V3.1 (Free)")
+        case .glm45air: return String(localized: "GLM 4.5 Air (Free)")
+        case .llama4scout: return String(localized: "Llama 4 Scout (Free)")
+        case .llama4maverick: return String(localized: "Llama 4 Maverick (Free)")
+        case .grok4fast: return String(localized: "Grok 4 Fast")
+        case .gpt4o: return String(localized: "GPT-4o")
+        case .claudesonnet45: return String(localized: "Claude Sonnet 4.5")
+        case .llama370b: return String(localized: "Llama 3 70B")
+        case .gpt5mini: return String(localized: "GPT-5 Mini")
+        case .gpt5: return String(localized: "GPT-5")
         }
     }
 }
@@ -941,9 +941,9 @@ public enum AppearanceMode: String, CaseIterable, Identifiable {
 
     public var displayName: String {
         switch self {
-        case .system: return "System"
-        case .light: return "Light"
-        case .dark: return "Dark"
+        case .system: return String(localized: "System")
+        case .light: return String(localized: "Light")
+        case .dark: return String(localized: "Dark")
         }
     }
 }
@@ -956,8 +956,8 @@ public enum TabLayout: String, CaseIterable, Identifiable {
 
     public var displayName: String {
         switch self {
-        case .sidebar: return "Sidebar"
-        case .topOfWindow: return "Top of Window"
+        case .sidebar: return String(localized: "Sidebar")
+        case .topOfWindow: return String(localized: "Top of Window")
         }
     }
 }
@@ -973,17 +973,17 @@ public enum TabManagementMode: String, CaseIterable, Identifiable {
 
     public var displayName: String {
         switch self {
-        case .powerSaving: return "Power Saving"
-        case .standard: return "Standard"
-        case .performance: return "Performance"
+        case .powerSaving: return String(localized: "Power Saving")
+        case .standard: return String(localized: "Standard")
+        case .performance: return String(localized: "Performance")
         }
     }
 
     public var description: String {
         switch self {
-        case .powerSaving: return "Aggressively unloads tabs to minimize memory and battery usage. Best for laptops on battery."
-        case .standard: return "Balanced tab management for everyday browsing."
-        case .performance: return "Keeps tabs loaded longer for power users with many tabs open."
+        case .powerSaving: return String(localized: "Aggressively unloads tabs to minimize memory and battery usage. Best for laptops on battery.")
+        case .standard: return String(localized: "Balanced tab management for everyday browsing.")
+        case .performance: return String(localized: "Keeps tabs loaded longer for power users with many tabs open.")
         }
     }
 
@@ -1050,17 +1050,17 @@ public enum StartupLoadMode: String, CaseIterable, Identifiable {
 
     public var displayName: String {
         switch self {
-        case .nothing: return "Last Tab Only"
-        case .favorites: return "Last Tab & Favorites"
-        case .favoritesAndSpace: return "Last Tab, Favorites & Space"
+        case .nothing: return String(localized: "Last Tab Only")
+        case .favorites: return String(localized: "Last Tab & Favorites")
+        case .favoritesAndSpace: return String(localized: "Last Tab, Favorites & Space")
         }
     }
 
     public var description: String {
         switch self {
-        case .nothing: return "Only your last open tab is loaded. Other tabs load when selected."
-        case .favorites: return "Your last open tab and favorites are loaded on start. Space tabs load when selected."
-        case .favoritesAndSpace: return "Your last open tab, favorites, and current space tabs are loaded on start."
+        case .nothing: return String(localized: "Only your last open tab is loaded. Other tabs load when selected.")
+        case .favorites: return String(localized: "Your last open tab and favorites are loaded on start. Space tabs load when selected.")
+        case .favoritesAndSpace: return String(localized: "Your last open tab, favorites, and current space tabs are loaded on start.")
         }
     }
 }

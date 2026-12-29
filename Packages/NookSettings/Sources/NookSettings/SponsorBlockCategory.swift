@@ -27,31 +27,31 @@ public enum SponsorBlockCategory: String, Codable, CaseIterable, Identifiable {
 
     public var displayName: String {
         switch self {
-        case .sponsor: return "Sponsor"
-        case .selfpromo: return "Self-Promotion"
-        case .exclusive_access: return "Exclusive Access"
-        case .interaction: return "Interaction Reminder"
-        case .intro: return "Intermission/Intro"
-        case .outro: return "Endcards/Credits"
-        case .preview: return "Preview/Recap"
-        case .filler: return "Filler"
-        case .music_offtopic: return "Non-Music Section"
-        case .poi_highlight: return "Highlight"
+        case .sponsor: return String(localized: "Sponsor")
+        case .selfpromo: return String(localized: "Self-Promotion")
+        case .exclusive_access: return String(localized: "Exclusive Access")
+        case .interaction: return String(localized: "Interaction Reminder")
+        case .intro: return String(localized: "Intermission/Intro")
+        case .outro: return String(localized: "Endcards/Credits")
+        case .preview: return String(localized: "Preview/Recap")
+        case .filler: return String(localized: "Filler")
+        case .music_offtopic: return String(localized: "Non-Music Section")
+        case .poi_highlight: return String(localized: "Highlight")
         }
     }
 
     public var description: String {
         switch self {
-        case .sponsor: return "Paid promotion, paid referral, or direct advertisement"
-        case .selfpromo: return "Promoting a product or service that is directly related to the creator"
-        case .exclusive_access: return "Showcasing a product or service in exchange for access"
-        case .interaction: return "Asking for likes, subscriptions, or comments"
-        case .intro: return "Intermission or intro animation"
-        case .outro: return "Endcards, credits, or outro"
-        case .preview: return "Preview of upcoming content or recap of previous episodes"
-        case .filler: return "Tangential scenes that are not directly related to the main topic"
-        case .music_offtopic: return "Non-music sections in music videos"
-        case .poi_highlight: return "The most important point of the video"
+        case .sponsor: return String(localized: "Paid promotion, paid referral, or direct advertisement")
+        case .selfpromo: return String(localized: "Promoting a product or service that is directly related to the creator")
+        case .exclusive_access: return String(localized: "Showcasing a product or service in exchange for access")
+        case .interaction: return String(localized: "Asking for likes, subscriptions, or comments")
+        case .intro: return String(localized: "Intermission or intro animation")
+        case .outro: return String(localized: "Endcards, credits, or outro")
+        case .preview: return String(localized: "Preview of upcoming content or recap of previous episodes")
+        case .filler: return String(localized: "Tangential scenes that are not directly related to the main topic")
+        case .music_offtopic: return String(localized: "Non-music sections in music videos")
+        case .poi_highlight: return String(localized: "The most important point of the video")
         }
     }
 
@@ -83,9 +83,9 @@ public enum SponsorBlockSkipOption: String, Codable, CaseIterable, Identifiable 
 
     public var displayName: String {
         switch self {
-        case .autoSkip: return "Auto Skip"
-        case .manualSkip: return "Show Skip Button"
-        case .disabled: return "Off"
+        case .autoSkip: return String(localized: "Auto Skip")
+        case .manualSkip: return String(localized: "Show Skip Button")
+        case .disabled: return String(localized: "Off")
         }
     }
 }

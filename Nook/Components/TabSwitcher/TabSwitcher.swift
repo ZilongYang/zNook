@@ -155,9 +155,9 @@ struct TabSwitcherOverlay: View {
     /// Which key does what, so the card reads as a chooser rather than as part of the page.
     private var hint: some View {
         HStack(spacing: NookDesign.Spacing.lg) {
-            hintPart("Tab", "切换")
-            hintPart("⌃", "松开即打开")
-            hintPart("Esc", "取消")
+            hintPart("Tab", String(localized: "Switch"))
+            hintPart("⌃", String(localized: "Release to open"))
+            hintPart("Esc", String(localized: "Cancel"))
         }
     }
 

@@ -86,7 +86,7 @@ struct CacheInfo: Identifiable, Hashable, Codable {
     
     var lastModifiedDescription: String {
         guard let lastModified = lastModified else {
-            return "Unknown"
+            return String(localized: "Unknown")
         }
         
         let formatter = RelativeDateTimeFormatter()
@@ -223,6 +223,15 @@ enum DataRetentionRisk: String, CaseIterable {
     case moderate = "Moderate (8-30 days)"
     case aging = "Aging (31-90 days)"
     case stale = "Stale (90+ days)"
+
+    var displayName: String {
+        switch self {
+        case .fresh: return String(localized: "Fresh (0–7 days)")
+        case .moderate: return String(localized: "Moderate (8–30 days)")
+        case .aging: return String(localized: "Aging (31–90 days)")
+        case .stale: return String(localized: "Stale (90+ days)")
+        }
+    }
     
     var color: String {
         switch self {
@@ -247,6 +256,15 @@ enum PrivacyCategory: String, CaseIterable {
     case userData = "User Data"
     case functional = "Functional"
     case performance = "Performance"
+
+    var displayName: String {
+        switch self {
+        case .personalData: return String(localized: "Personal Data")
+        case .userData: return String(localized: "User Data")
+        case .functional: return String(localized: "Functional")
+        case .performance: return String(localized: "Performance")
+        }
+    }
     
     var sensitivityLevel: Int {
         switch self {
@@ -279,6 +297,20 @@ enum CacheType: String, CaseIterable, Codable {
     case sessionStorage = "Session Storage"
     case serviceWorker = "Service Worker"
     case other = "Other"
+
+    var displayName: String {
+        switch self {
+        case .disk: return String(localized: "Disk Cache")
+        case .memory: return String(localized: "Memory Cache")
+        case .offline: return String(localized: "Offline Cache")
+        case .webSQL: return String(localized: "Web SQL")
+        case .indexedDB: return String(localized: "IndexedDB")
+        case .localStorage: return String(localized: "Local Storage")
+        case .sessionStorage: return String(localized: "Session Storage")
+        case .serviceWorker: return String(localized: "Service Worker")
+        case .other: return String(localized: "Other")
+        }
+    }
     
     var icon: String {
         switch self {
@@ -352,6 +384,20 @@ enum CacheFilter: String, CaseIterable {
     case personalData = "Personal Data"
     case aging = "Aging (30+ days)"
     case shouldDelete = "Should Delete"
+
+    var displayName: String {
+        switch self {
+        case .all: return String(localized: "All Cache")
+        case .disk: return String(localized: "Disk Only")
+        case .memory: return String(localized: "Memory Only")
+        case .offline: return String(localized: "Offline Only")
+        case .stale: return String(localized: "Stale (>30 days)")
+        case .large: return String(localized: "Large (>1MB)")
+        case .personalData: return String(localized: "Personal Data")
+        case .aging: return String(localized: "Aging (30+ days)")
+        case .shouldDelete: return String(localized: "Should Delete")
+        }
+    }
     
     func matches(_ cache: CacheInfo) -> Bool {
         switch self {
@@ -384,6 +430,11 @@ enum CacheSortOption: String, CaseIterable {
     case type = "Cache Type"
     
     var displayName: String {
-        return rawValue
+        switch self {
+        case .domain: return String(localized: "Domain")
+        case .size: return String(localized: "Size")
+        case .lastModified: return String(localized: "Last Modified")
+        case .type: return String(localized: "Cache Type")
+        }
     }
 }

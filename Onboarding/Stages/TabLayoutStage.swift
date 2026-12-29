@@ -19,8 +19,8 @@ struct TabLayoutStage: View {
                 .font(.system(size: 22, weight: .semibold))
                 .foregroundStyle(.white)
             HStack(spacing: 24) {
-                layoutOption(image: "top-of-window", label: "Top of window", layout: .topOfWindow)
-                layoutOption(image: "sidebar", label: "Sidebar", layout: .sidebar)
+                layoutOption(image: "top-of-window", label: TabLayout.topOfWindow.displayName, layout: .topOfWindow)
+                layoutOption(image: "sidebar", label: TabLayout.sidebar.displayName, layout: .sidebar)
             }
         }
     }

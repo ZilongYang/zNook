@@ -44,12 +44,12 @@ struct FinalStage: View {
 
     private func status(of progress: ExtensionManager.ListInstallProgress) -> String {
         guard progress.isDone else {
-            return "Installing \(progress.finished + 1) of \(progress.total) extensions"
+            return String(localized: "Installing \(progress.finished + 1) of \(progress.total) extensions")
         }
         let installed = progress.total - progress.failed
         if progress.failed > 0 {
-            return "\(installed) of \(progress.total) extensions installed"
+            return String(localized: "\(installed) of \(progress.total) extensions installed")
         }
-        return installed == 1 ? "1 extension installed" : "\(installed) extensions installed"
+        return installed == 1 ? String(localized: "1 extension installed") : String(localized: "\(installed) extensions installed")
     }
 }

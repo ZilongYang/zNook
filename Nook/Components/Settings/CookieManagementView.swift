@@ -26,6 +26,13 @@ struct CookieManagementView: View {
     enum ViewMode: String, CaseIterable {
         case domain = "By Domain"
         case list = "All Cookies"
+
+        var displayName: String {
+            switch self {
+            case .domain: return String(localized: "By Domain")
+            case .list: return String(localized: "All Cookies")
+            }
+        }
     }
 
     /// Fixed entry list height; the page scrolls around it and the List stays lazy.
@@ -150,14 +157,14 @@ struct CookieManagementView: View {
 
             Picker("View", selection: $viewMode) {
                 ForEach(ViewMode.allCases, id: \.self) { mode in
-                    Text(mode.rawValue).tag(mode)
+                    Text(mode.displayName).tag(mode)
                 }
             }
             .pickerStyle(.segmented)
 
             Picker("Show", selection: $selectedFilter) {
                 ForEach(CookieFilter.allCases, id: \.self) { filter in
-                    Text(filter.rawValue).tag(filter)
+                    Text(filter.displayName).tag(filter)
                 }
             }
 
@@ -246,7 +253,7 @@ struct CookieManagementView: View {
     
     private func formatSize(_ bytes: Int) -> String {
         if bytes < 1024 {
-            return "\(bytes) bytes"
+            return String(localized: "\(bytes) bytes")
         } else if bytes < 1024 * 1024 {
             return String(format: "%.1f KB", Double(bytes) / 1024.0)
         } else {
@@ -305,7 +312,7 @@ struct CookieRowView: View {
             if showsDomain {
                 Image(systemName: cookie.isSecure ? "checkmark.circle.fill" : "xmark.circle")
                     .foregroundStyle(cookie.isSecure ? .green : .red)
-                    .help(cookie.isSecure ? "Secure" : "Not secure")
+                    .help(cookie.isSecure ? String(localized: "Secure") : String(localized: "Not secure"))
             }
 
             VStack(alignment: .leading, spacing: NookDesign.Spacing.xxs) {

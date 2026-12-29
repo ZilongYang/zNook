@@ -16,7 +16,7 @@ public struct CopyURLToast: View {
     private let title: String
 
     public init(title: String? = nil) {
-        self.title = title ?? "Copied Current URL"
+        self.title = title ?? String(localized: "Copied Current URL")
     }
 
     public var body: some View {

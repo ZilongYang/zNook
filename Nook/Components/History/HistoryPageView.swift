@@ -75,7 +75,7 @@ struct HistoryPageView: View {
             }
             .padding(.bottom, NookDesign.Spacing.lg)
 
-            navLabel("Nook History", symbol: "clock")
+            navLabel(String(localized: "Nook History"), symbol: "clock")
                 .nookRowSelection(true)
             Menu {
                 ForEach(HistoryRange.allCases, id: \.self) { range in
@@ -83,7 +83,7 @@ struct HistoryPageView: View {
                     Button(range.title) { rangeToClear = range }
                 }
             } label: {
-                navLabel("Clear History", symbol: "trash")
+                navLabel(String(localized: "Clear History"), symbol: "trash")
             }
             .menuStyle(.button)
             .menuIndicator(.hidden)
@@ -276,8 +276,8 @@ struct HistoryPageView: View {
     private static func title(for day: Date) -> String {
         let full = day.formatted(.dateTime.weekday(.wide).day().month(.wide).year())
         let calendar = Calendar.current
-        if calendar.isDateInToday(day) { return "Today - " + full }
-        if calendar.isDateInYesterday(day) { return "Yesterday - " + full }
+        if calendar.isDateInToday(day) { return String(localized: "Today - \(full)") }
+        if calendar.isDateInYesterday(day) { return String(localized: "Yesterday - \(full)") }
         return full
     }
 }
@@ -285,18 +285,18 @@ struct HistoryPageView: View {
 private extension HistoryRange {
     var title: String {
         switch self {
-        case .hour: "Last Hour"
-        case .twelveHours: "Last 12 Hours"
-        case .day: "Last Day"
-        case .week: "Last Week"
-        case .month: "Last Month"
-        case .year: "Last Year"
-        case .all: "All History"
+        case .hour: String(localized: "Last Hour")
+        case .twelveHours: String(localized: "Last 12 Hours")
+        case .day: String(localized: "Last Day")
+        case .week: String(localized: "Last Week")
+        case .month: String(localized: "Last Month")
+        case .year: String(localized: "Last Year")
+        case .all: String(localized: "All History")
         }
     }
 
     var question: String {
-        self == .all ? "Clear all history?" : "Clear history from the \(title.lowercased())?"
+        self == .all ? String(localized: "Clear all history?") : String(localized: "Clear history from the \(title.lowercased())?")
     }
 }
 

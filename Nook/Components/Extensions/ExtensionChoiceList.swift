@@ -32,9 +32,9 @@ struct ExtensionSelection {
 
     var installTitle: String {
         switch count {
-        case 0: "Continue"
-        case 1: "Install 1 extension"
-        default: "Install \(count) extensions"
+        case 0: String(localized: "Continue")
+        case 1: String(localized: "Install 1 extension")
+        default: String(localized: "Install \(count) extensions")
         }
     }
 
@@ -73,9 +73,9 @@ struct ExtensionChoiceList: View {
     static func subtitle(for choices: [ExtensionChoice]) -> String {
         let versions = choices.flatMap(\.versions)
         switch (versions.contains { !$0.isSafari }, versions.contains(where: \.isSafari)) {
-        case (true, true): return "Nook installs these from the Chrome Web Store and from apps on this Mac."
-        case (false, _): return "Nook installs these from apps on this Mac."
-        case (true, false): return "Nook installs these from the Chrome Web Store."
+        case (true, true): return String(localized: "Nook installs these from the Chrome Web Store and from apps on this Mac.")
+        case (false, _): return String(localized: "Nook installs these from apps on this Mac.")
+        case (true, false): return String(localized: "Nook installs these from the Chrome Web Store.")
         }
     }
 
@@ -184,6 +184,6 @@ struct ExtensionChoiceList: View {
 
     private func subtitle(_ choice: ExtensionChoice, version: ExtensionOffer) -> String {
         let summary = version.source.summary(version: version.version)
-        return choice.versions.count > 1 ? "\(summary) · only one version can be installed" : summary
+        return choice.versions.count > 1 ? String(localized: "\(summary) · only one version can be installed") : summary
     }
 }

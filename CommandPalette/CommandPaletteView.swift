@@ -127,7 +127,7 @@ struct CommandPaletteView: View {
     /// which Return takes.
     private var visibleSuggestions: [PaletteRow] {
         if let calculationResult {
-            return [.action(PaletteAction(id: "calculator", title: calculationResult, icon: "equal", label: "Copy result") {
+            return [.action(PaletteAction(id: "calculator", title: calculationResult, icon: "equal", label: String(localized: "Copy result")) {
                 NSPasteboard.general.clearContents()
                 NSPasteboard.general.setString(calculationResult, forType: .string)
                 commandPalette.close()
@@ -176,8 +176,8 @@ struct CommandPaletteView: View {
               refinementTask == nil, refinedTerms == nil,
               !isLikelyURL(userTypedText), userTypedText.split(whereSeparator: \.isWhitespace).count >= 2 else { return nil }
         let onDevice = findProvider.providerType == .appleIntelligence
-        return PaletteAction(id: "refine", title: "Find in Tabs & History with AI", icon: "sparkle.magnifyingglass",
-                             label: onDevice ? "On this Mac" : "Sends query to \(findProvider.displayName)", run: refineSearch)
+        return PaletteAction(id: "refine", title: String(localized: "Find in Tabs & History with AI"), icon: "sparkle.magnifyingglass",
+                             label: onDevice ? String(localized: "On this Mac") : String(localized: "Sends query to \(findProvider.displayName)"), run: refineSearch)
     }
 
     private func extensionActions(for query: String) -> [PaletteAction] {
@@ -189,7 +189,7 @@ struct CommandPaletteView: View {
             // Like the extension library, list the extension even if this tab has no enabled toolbar action.
             let labels = [ext.name, context.action(for: tab)?.label ?? "", context.action(for: nil)?.label ?? ""]
             guard PaletteQuery.matches(query, labels: labels) else { return nil }
-            return PaletteAction(id: "extension:\(ext.id)", title: ext.name, icon: "puzzlepiece.extension", label: "Extension") {
+            return PaletteAction(id: "extension:\(ext.id)", title: ext.name, icon: "puzzlepiece.extension", label: String(localized: "Extension")) {
                 guard browserManager.extensionManager(for: windowState) === manager else { return }
                 commandPalette.close()
                 manager.triggerAction(for: ext.id, in: windowState)
@@ -322,8 +322,8 @@ struct CommandPaletteView: View {
                                 ZStack(alignment: .trailing) {
                                     TextField(
                                         activeSiteSearch != nil
-                                            ? "Search \(activeSiteSearch!.name)..."
-                                            : "Search or enter URL...",
+                                            ? "Search \(activeSiteSearch!.name)…"
+                                            : "Search or enter URL…",
                                         text: $text
                                     )
                                     .textFieldStyle(.plain)
@@ -364,9 +364,9 @@ struct CommandPaletteView: View {
                                         if press.modifiers.contains(.shift), let request = lookupText {
                                             guard lookupAvailable else {
                                                 if windowState.isIncognito || windowState.privateTree != nil {
-                                                    refinementStatus = "Look It Up is unavailable in private windows."
+                                                    refinementStatus = String(localized: "Look It Up is unavailable in private windows.")
                                                 } else {
-                                                    refinementStatus = "Choose an available search model in Settings > AI."
+                                                    refinementStatus = String(localized: "Choose an available search model in Settings > AI.")
                                                 }
                                                 return .handled
                                             }
@@ -441,7 +441,7 @@ struct CommandPaletteView: View {
                                     }
 
                                     if activeSiteSearch == nil, let match = siteSearchMatch {
-                                        PaletteKeyHint(label: "Search \(match.name)", key: "Tab")
+                                        PaletteKeyHint(label: String(localized: "Search \(match.name)"), key: "Tab")
                                     }
                                 }
                             }
@@ -649,7 +649,7 @@ struct CommandPaletteView: View {
                         text: suggestion.text,
                         isSelected: isSelected
                     )
-                    PaletteKeyHint(label: "Look It Up", key: "⇧⏎")
+                    PaletteKeyHint(label: String(localized: "Look It Up"), key: "⇧⏎")
                 }
             case .tab(let tab):
                 TabSuggestionItem(tab: tab, isSelected: isSelected)
@@ -765,7 +765,7 @@ struct CommandPaletteView: View {
         let space = windowState.spaceID
         let model = ProviderLookupModel(provider: provider.provider, model: provider.model, config: provider.config)
         navigateSuggestions(direction: 0)
-        refinementStatus = "Finding in tabs and history…"
+        refinementStatus = String(localized: "Finding in tabs and history…")
         refinementTask = Task { @MainActor in
             let words = (try? await model.browsingSearchTerms(for: query)).map(PaletteQuery.searchWords) ?? []
             let kept = await PaletteQuery.wordsFinding(words) { await searchManager.hasLocalMatch(for: $0) }
@@ -777,13 +777,13 @@ struct CommandPaletteView: View {
                   commandPalette.isVisible, userTypedText == query, windowState.spaceID == space,
                   !windowState.isIncognito, windowState.privateTree == nil else { return }
             guard !kept.isEmpty else {
-                refinementStatus = words.isEmpty ? "AI couldn’t refine this search." : "Nothing found in tabs or history."
+                refinementStatus = words.isEmpty ? String(localized: "AI couldn’t refine this search.") : String(localized: "Nothing found in tabs or history.")
                 return
             }
             let terms = kept.joined(separator: " ")
             navigateSuggestions(direction: 0)
             refinedTerms = terms
-            refinementStatus = "Tabs and history with: \(terms)"
+            refinementStatus = String(localized: "Tabs and history with: \(terms)")
             searchManager.clearSuggestions()
             searchManager.searchSuggestions(for: terms, includeWebSuggestions: false)
         }
@@ -791,7 +791,7 @@ struct CommandPaletteView: View {
 
     private func startLookup(_ request: String) {
         guard browserManager.lookupManager.start(request, in: windowState) != nil else {
-            refinementStatus = "Couldn’t start Look It Up. Check Settings > AI."
+            refinementStatus = String(localized: "Couldn’t start Look It Up. Check Settings > AI.")
             return
         }
         text = ""

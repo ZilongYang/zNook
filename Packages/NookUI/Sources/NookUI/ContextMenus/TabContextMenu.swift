@@ -333,7 +333,7 @@ public struct TabContextMenu: View {
                 session.toggleMute()
             } label: {
                 Label(
-                    session.isAudioMuted ? "Unmute" : "Mute",
+                    session.isAudioMuted ? String(localized: "Unmute") : String(localized: "Mute"),
                     systemImage: session.isAudioMuted ? "speaker.wave.2" : "speaker.slash"
                 )
             }

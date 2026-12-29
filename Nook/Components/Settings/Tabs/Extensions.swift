@@ -77,8 +77,8 @@ struct ExtensionsSettingsView: View {
                 ForEach(extensionManager.uninstalledSafariExtensions) { info in
                     AddExtensionRow(
                         title: info.name,
-                        subtitle: "Safari · \(info.appPath.lastPathComponent)",
-                        action: "Install",
+                        subtitle: String(localized: "Safari · \(info.appPath.lastPathComponent)"),
+                        action: String(localized: "Install"),
                         icon: {
                             Image(nsImage: NSWorkspace.shared.icon(forFile: info.appPath.path))
                                 .resizable()
@@ -88,16 +88,16 @@ struct ExtensionsSettingsView: View {
                 }
                 AddExtensionRow(
                     title: "Chrome Web Store",
-                    subtitle: "Install from an extension's page in the store",
-                    action: "Open",
+                    subtitle: String(localized: "Install from an extension's page in the store"),
+                    action: String(localized: "Open"),
                     actionSymbol: "arrow.up.right",
                     icon: { SymbolTile(systemName: "storefront") },
                     onAction: openWebStore
                 )
                 AddExtensionRow(
-                    title: "From a File",
-                    subtitle: "A folder, or a ZIP, CRX or XPI file",
-                    action: "Choose…",
+                    title: String(localized: "From a File"),
+                    subtitle: String(localized: "A folder, or a ZIP, CRX or XPI file"),
+                    action: String(localized: "Choose…"),
                     icon: { SymbolTile(systemName: "doc.zipper") },
                     onAction: { extensionManager.showExtensionInstallDialog(presenter: presentConsent) }
                 )
@@ -342,8 +342,8 @@ private struct ExtensionRowView: View {
             `extension`.source.name,
             appName,
             `extension`.version,
-            onUpdate != nil ? "update available" : nil,
-            onSwitch != nil ? "Safari version available" : nil,
+            onUpdate != nil ? String(localized: "update available") : nil,
+            onSwitch != nil ? String(localized: "Safari version available") : nil,
         ]
         .compactMap { $0 }
         .joined(separator: " · ")

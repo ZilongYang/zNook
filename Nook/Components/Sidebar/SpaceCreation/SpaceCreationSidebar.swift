@@ -176,7 +176,7 @@ struct SpaceCreationSidebar: View {
                     Button(option.label) { extensionsFrom = option.set }
                 }
             } label: {
-                Text(extensionOptions.first { $0.set == extensionsFrom }?.label ?? "Separate")
+                Text(extensionOptions.first { $0.set == extensionsFrom }?.label ?? String(localized: "Separate"))
             }
             .menuStyle(.button)
             .buttonStyle(RectNavButtonStyle())

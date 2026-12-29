@@ -28,17 +28,17 @@ struct MoreMenuView: View {
 
         var title: String {
             switch self {
-            case .cookies: return "Clear cookies for this site?"
-            case .siteData: return "Clear stored data for this site?"
-            case .everything: return "Clear all data for this site?"
+            case .cookies: return String(localized: "Clear cookies for this site?")
+            case .siteData: return String(localized: "Clear stored data for this site?")
+            case .everything: return String(localized: "Clear all data for this site?")
             }
         }
 
         var message: String {
             switch self {
-            case .cookies: return "You will be signed out of this site."
-            case .siteData: return "Caches, databases and local storage for this site are removed."
-            case .everything: return "Cookies, caches and stored data for this site are removed, and you will be signed out."
+            case .cookies: return String(localized: "You will be signed out of this site.")
+            case .siteData: return String(localized: "Caches, databases and local storage for this site are removed.")
+            case .everything: return String(localized: "Cookies, caches and stored data for this site are removed, and you will be signed out.")
             }
         }
     }
@@ -53,25 +53,25 @@ struct MoreMenuView: View {
                 MoreMenuItem(
                     icon: "list.bullet.rectangle",
                     iconColor: .orange,
-                    label: "Cookies",
-                    detail: cookieCount.map { "\($0)" } ?? "...",
+                    label: String(localized: "Cookies"),
+                    detail: cookieCount.map { "\($0)" } ?? "…",
                     action: (cookieCount ?? 0) > 0 ? { confirming = .cookies } : nil
                 )
 
                 MoreMenuItem(
                     icon: "folder.fill",
                     iconColor: .purple,
-                    label: "Site Data",
-                    detail: hasSiteData ? "Stored" : "None",
+                    label: String(localized: "Site Data"),
+                    detail: hasSiteData ? String(localized: "Stored") : String(localized: "None"),
                     action: hasSiteData ? { confirming = .siteData } : nil
                 )
 
                 if let host = currentHost, let settings = browserManager.nookSettings {
-                    MoreMenuItem(icon: "mic.fill", iconColor: .indigo, label: "Microphone") {
+                    MoreMenuItem(icon: "mic.fill", iconColor: .indigo, label: String(localized: "Microphone")) {
                         SitePermissionPicker(permission: .microphone, host: host, settings: settings)
                     }
 
-                    MoreMenuItem(icon: "video.fill", iconColor: .cyan, label: "Camera") {
+                    MoreMenuItem(icon: "video.fill", iconColor: .cyan, label: String(localized: "Camera")) {
                         SitePermissionPicker(permission: .camera, host: host, settings: settings)
                     }
                 }
@@ -82,7 +82,7 @@ struct MoreMenuView: View {
                 MoreMenuItem(
                     icon: "bell.fill",
                     iconColor: .red,
-                    label: "Notifications",
+                    label: String(localized: "Notifications"),
                     detail: "Nook",
                     action: { openSystemSettings("Notifications") }
                 )
@@ -90,7 +90,7 @@ struct MoreMenuView: View {
                 MoreMenuItem(
                     icon: "location.fill",
                     iconColor: .blue,
-                    label: "Location",
+                    label: String(localized: "Location"),
                     detail: locationStatus,
                     action: { openSystemSettings("Privacy_LocationServices") }
                 )
@@ -156,9 +156,9 @@ struct MoreMenuView: View {
     /// Nook's own Location Services state, not this site's. Labelled as such in the row.
     private var locationStatus: String {
         switch CLLocationManager().authorizationStatus {
-        case .authorizedAlways: return "Allowed"
-        case .denied, .restricted: return "Blocked"
-        default: return "Ask"
+        case .authorizedAlways: return String(localized: "Allowed")
+        case .denied, .restricted: return String(localized: "Blocked")
+        default: return String(localized: "Ask")
         }
     }
 

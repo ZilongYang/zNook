@@ -96,7 +96,7 @@ struct SidebarMenuHoverDownloadItem: View {
 
     /// "40 minutes ago", in full as Arc writes it.
     private var timeAgoText: String {
-        guard Date().timeIntervalSince(download.startDate) >= 60 else { return "Just now" }
+        guard Date().timeIntervalSince(download.startDate) >= 60 else { return String(localized: "Just now") }
         return download.startDate.formatted(.relative(presentation: .named, unitsStyle: .wide))
     }
 

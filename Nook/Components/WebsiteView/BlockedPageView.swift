@@ -19,15 +19,15 @@ struct BlockedPageView: View {
             StandardDialog {
                 DialogHeader(
                     icon: "hand.raised",
-                    title: "Nook blocked this page",
-                    subtitle: "\(host) is on one of the ad blocker's filter lists."
+                    title: String(localized: "Nook blocked this page"),
+                    subtitle: String(localized: "\(host) is on one of the ad blocker's filter lists.")
                 )
             } content: {
                 EmptyView()
             } footer: {
                 DialogFooter(rightButtons: [
-                    DialogButton(text: "Continue to \(host)") { session.continueToBlockedPage() },
-                    DialogButton(text: session.hasCommittedPage ? "Go Back" : "Close", variant: .primary) {
+                    DialogButton(text: String(localized: "Continue to \(host)")) { session.continueToBlockedPage() },
+                    DialogButton(text: session.hasCommittedPage ? String(localized: "Go Back") : String(localized: "Close"), variant: .primary) {
                         session.leaveBlockedPage()
                     },
                 ])

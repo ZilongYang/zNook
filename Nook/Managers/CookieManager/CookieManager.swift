@@ -246,15 +246,15 @@ extension CookieManager {
     func getCookieDetails(_ cookie: CookieInfo) -> [String: String] {
         var details: [String: String] = [:]
         
-        details["Name"] = cookie.name
-        details["Value"] = cookie.value.count > 100 ? String(cookie.value.prefix(100)) + "..." : cookie.value
-        details["Domain"] = cookie.domain
-        details["Path"] = cookie.path
-        details["Size"] = cookie.sizeDescription
-        details["Secure"] = cookie.isSecure ? "Yes" : "No"
-        details["HTTP Only"] = cookie.isHTTPOnly ? "Yes" : "No"
-        details["Same Site"] = cookie.sameSitePolicy
-        details["Expires"] = cookie.expirationStatus
+        details[String(localized: "Name")] = cookie.name
+        details[String(localized: "Value")] = cookie.value.count > 100 ? String(cookie.value.prefix(100)) + "…" : cookie.value
+        details[String(localized: "Domain")] = cookie.domain
+        details[String(localized: "Path")] = cookie.path
+        details[String(localized: "Size")] = cookie.sizeDescription
+        details[String(localized: "Secure")] = cookie.isSecure ? String(localized: "Yes") : String(localized: "No")
+        details[String(localized: "HTTP Only")] = cookie.isHTTPOnly ? String(localized: "Yes") : String(localized: "No")
+        details[String(localized: "Same Site")] = cookie.sameSitePolicy
+        details[String(localized: "Expires")] = cookie.expirationStatus
         
         return details
     }

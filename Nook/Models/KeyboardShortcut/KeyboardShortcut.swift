@@ -108,65 +108,65 @@ enum ShortcutAction: String, CaseIterable, Hashable, Codable {
 
     var displayName: String {
         switch self {
-        case .goBack: return "Go Back"
-        case .goForward: return "Go Forward"
-        case .refresh: return "Refresh"
-        case .clearCookiesAndRefresh: return "Clear Cookies and Refresh"
-        case .newTab: return "New Tab"
-        case .closeTab: return "Close Tab"
-        case .undoCloseTab: return "Undo Close Tab"
-        case .nextTab: return "Next Tab"
-        case .previousTab: return "Previous Tab"
-        case .goToTab1: return "Go to Tab 1"
-        case .goToTab2: return "Go to Tab 2"
-        case .goToTab3: return "Go to Tab 3"
-        case .goToTab4: return "Go to Tab 4"
-        case .goToTab5: return "Go to Tab 5"
-        case .goToTab6: return "Go to Tab 6"
-        case .goToTab7: return "Go to Tab 7"
-        case .goToTab8: return "Go to Tab 8"
-        case .goToLastTab: return "Go to Last Tab"
-        case .duplicateTab: return "Duplicate Tab"
-        case .toggleTopBarAddressView: return "Toggle Top Bar Address View"
-        case .nextSpace: return "Next Space"
-        case .previousSpace: return "Previous Space"
-        case .goToSpace1: return "Go to Space 1"
-        case .goToSpace2: return "Go to Space 2"
-        case .goToSpace3: return "Go to Space 3"
-        case .goToSpace4: return "Go to Space 4"
-        case .goToSpace5: return "Go to Space 5"
-        case .goToSpace6: return "Go to Space 6"
-        case .goToSpace7: return "Go to Space 7"
-        case .goToSpace8: return "Go to Space 8"
-        case .goToSpace9: return "Go to Space 9"
-        case .newWindow: return "New Window"
-        case .closeWindow: return "Close Window"
-        case .closeBrowser: return "Close Browser"
-        case .toggleFullScreen: return "Toggle Full Screen"
-        case .openCommandPalette: return "Open Command Palette"
-        case .openDevTools: return "Developer Tools"
-        case .openDevPanel: return "Developer Panel"
-        case .pickElement: return "Pick Element"
-        case .viewDownloads: return "View Downloads"
-        case .viewHistory: return "View History"
-        case .expandAllFolders: return "Expand All Folders"
-        case .focusAddressBar: return "Focus Address Bar"
-        case .findInPage: return "Find in Page"
-        case .zoomIn: return "Zoom In"
-        case .zoomOut: return "Zoom Out"
-        case .actualSize: return "Actual Size"
-        case .toggleSidebar: return "Toggle Sidebar"
-        case .toggleAIAssistant: return "Toggle AI Assistant"
-        case .togglePictureInPicture: return "Toggle Picture in Picture"
-        case .copyCurrentURL: return "Copy Current URL"
-        case .printPage: return "Print"
-        case .hardReload: return "Hard Reload"
-        case .muteUnmuteAudio: return "Mute/Unmute Audio"
-        case .installExtension: return "Install Extension"
-        case .customizeSpaceGradient: return "Space Settings"
-        case .organizeTabs: return "Organize Tabs"
-        case .togglePinTab: return "Pin/Unpin Tab"
-        case .stopLoading: return "Stop Loading"
+        case .goBack: return String(localized: "Go Back")
+        case .goForward: return String(localized: "Go Forward")
+        case .refresh: return String(localized: "Refresh")
+        case .clearCookiesAndRefresh: return String(localized: "Clear Cookies and Refresh")
+        case .newTab: return String(localized: "New Tab")
+        case .closeTab: return String(localized: "Close Tab")
+        case .undoCloseTab: return String(localized: "Undo Close Tab")
+        case .nextTab: return String(localized: "Next Tab")
+        case .previousTab: return String(localized: "Previous Tab")
+        case .goToTab1: return String(localized: "Go to Tab 1")
+        case .goToTab2: return String(localized: "Go to Tab 2")
+        case .goToTab3: return String(localized: "Go to Tab 3")
+        case .goToTab4: return String(localized: "Go to Tab 4")
+        case .goToTab5: return String(localized: "Go to Tab 5")
+        case .goToTab6: return String(localized: "Go to Tab 6")
+        case .goToTab7: return String(localized: "Go to Tab 7")
+        case .goToTab8: return String(localized: "Go to Tab 8")
+        case .goToLastTab: return String(localized: "Go to Last Tab")
+        case .duplicateTab: return String(localized: "Duplicate Tab")
+        case .toggleTopBarAddressView: return String(localized: "Toggle Top Bar Address View")
+        case .nextSpace: return String(localized: "Next Space")
+        case .previousSpace: return String(localized: "Previous Space")
+        case .goToSpace1: return String(localized: "Go to Space 1")
+        case .goToSpace2: return String(localized: "Go to Space 2")
+        case .goToSpace3: return String(localized: "Go to Space 3")
+        case .goToSpace4: return String(localized: "Go to Space 4")
+        case .goToSpace5: return String(localized: "Go to Space 5")
+        case .goToSpace6: return String(localized: "Go to Space 6")
+        case .goToSpace7: return String(localized: "Go to Space 7")
+        case .goToSpace8: return String(localized: "Go to Space 8")
+        case .goToSpace9: return String(localized: "Go to Space 9")
+        case .newWindow: return String(localized: "New Window")
+        case .closeWindow: return String(localized: "Close Window")
+        case .closeBrowser: return String(localized: "Close Browser")
+        case .toggleFullScreen: return String(localized: "Toggle Full Screen")
+        case .openCommandPalette: return String(localized: "Open Command Palette")
+        case .openDevTools: return String(localized: "Developer Tools")
+        case .openDevPanel: return String(localized: "Developer Panel")
+        case .pickElement: return String(localized: "Pick Element")
+        case .viewDownloads: return String(localized: "View Downloads")
+        case .viewHistory: return String(localized: "View History")
+        case .expandAllFolders: return String(localized: "Expand All Folders")
+        case .focusAddressBar: return String(localized: "Focus Address Bar")
+        case .findInPage: return String(localized: "Find in Page")
+        case .zoomIn: return String(localized: "Zoom In")
+        case .zoomOut: return String(localized: "Zoom Out")
+        case .actualSize: return String(localized: "Actual Size")
+        case .toggleSidebar: return String(localized: "Toggle Sidebar")
+        case .toggleAIAssistant: return String(localized: "Toggle AI Assistant")
+        case .togglePictureInPicture: return String(localized: "Toggle Picture in Picture")
+        case .copyCurrentURL: return String(localized: "Copy Current URL")
+        case .printPage: return String(localized: "Print")
+        case .hardReload: return String(localized: "Hard Reload")
+        case .muteUnmuteAudio: return String(localized: "Mute/Unmute Audio")
+        case .installExtension: return String(localized: "Install Extension")
+        case .customizeSpaceGradient: return String(localized: "Space Settings")
+        case .organizeTabs: return String(localized: "Organize Tabs")
+        case .togglePinTab: return String(localized: "Pin/Unpin Tab")
+        case .stopLoading: return String(localized: "Stop Loading")
         }
     }
 
@@ -223,11 +223,11 @@ enum ShortcutCategory: String, CaseIterable, Hashable, Codable {
 
     var displayName: String {
         switch self {
-        case .navigation: return "Navigation"
-        case .tabs: return "Tabs"
-        case .spaces: return "Spaces"
-        case .window: return "Window"
-        case .tools: return "Tools"
+        case .navigation: return String(localized: "Navigation")
+        case .tabs: return String(localized: "Tabs")
+        case .spaces: return String(localized: "Spaces")
+        case .window: return String(localized: "Window")
+        case .tools: return String(localized: "Tools")
         }
     }
 

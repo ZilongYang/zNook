@@ -142,11 +142,11 @@ public struct TabFolderView: View {
     private func liveStatusHelp(_ status: TabsController.LiveFolderStatus) -> String {
         let signedOut = status == .signedOut
         switch item.live {
-        case .githubIssues?: return signedOut ? "Sign in to GitHub" : "Couldn't load issues"
-        case .githubNotifications?: return signedOut ? "Sign in to GitHub" : "Couldn't load notifications"
-        case .asanaTasks?: return signedOut ? "Sign in to Asana" : "Couldn't load tasks"
-        case let source? where source.feedURL != nil: return "Couldn't load feed"
-        default: return signedOut ? "Sign in to GitHub" : "Couldn't load pull requests"
+        case .githubIssues?: return signedOut ? String(localized: "Sign in to GitHub") : String(localized: "Couldn't load issues")
+        case .githubNotifications?: return signedOut ? String(localized: "Sign in to GitHub") : String(localized: "Couldn't load notifications")
+        case .asanaTasks?: return signedOut ? String(localized: "Sign in to Asana") : String(localized: "Couldn't load tasks")
+        case let source? where source.feedURL != nil: return String(localized: "Couldn't load feed")
+        default: return signedOut ? String(localized: "Sign in to GitHub") : String(localized: "Couldn't load pull requests")
         }
     }
 

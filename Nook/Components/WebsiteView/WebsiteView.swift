@@ -63,7 +63,7 @@ struct LinkStatusBar: View {
     private func displayText(for link: String) -> String {
         let truncatedLink = truncateLink(link)
         if isCommandPressed {
-            return "Open \(truncatedLink) in a new tab and focus it"
+            return String(localized: "Open \(truncatedLink) in a new tab and focus it")
         } else {
             return truncatedLink
         }
@@ -111,7 +111,7 @@ struct LinkStatusBar: View {
         if link.count > 60 {
             let firstPart = String(link.prefix(30))
             let lastPart = String(link.suffix(30))
-            return "\(firstPart)...\(lastPart)"
+            return "\(firstPart)…\(lastPart)"
         }
         return link
     }
@@ -448,7 +448,7 @@ private struct SplitPreviewOverlay: View {
                     MagneticCardView(
                         side: .left,
                         icon: "rectangle.lefthalf.filled",
-                        text: splitState.isSplit ? "Replace left split" : "Add left split",
+                        text: splitState.isSplit ? String(localized: "Replace left split") : String(localized: "Add left split"),
                         isTabHovered: previewSide == .left,
                         dragLocation: dragLocation,
                         cardFrame: CGRect(
@@ -472,7 +472,7 @@ private struct SplitPreviewOverlay: View {
                     MagneticCardView(
                         side: .right,
                         icon: "rectangle.righthalf.filled",
-                        text: splitState.isSplit ? "Replace right split" : "Add right split",
+                        text: splitState.isSplit ? String(localized: "Replace right split") : String(localized: "Add right split"),
                         isTabHovered: previewSide == .right,
                         dragLocation: dragLocation,
                         cardFrame: CGRect(

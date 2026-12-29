@@ -22,6 +22,10 @@ public struct BackgroundTabToast: View {
         self.onSelect = onSelect
     }
 
+    private var backgroundLabel: String {
+        count == 1 ? String(localized: "Opened in background") : String(localized: "\(count) tabs opened in background")
+    }
+
     public var body: some View {
         ToastView {
             HStack(spacing: NookDesign.Spacing.md) {
@@ -34,7 +38,7 @@ public struct BackgroundTabToast: View {
                             .foregroundStyle(.primary)
                             .lineLimit(1)
                     }
-                    Text(count == 1 ? "Opened in background" : "\(count) tabs opened in background")
+                    Text(backgroundLabel)
                         .font(NookDesign.Font.secondary)
                         .foregroundStyle(count == 1 ? .secondary : .primary)
                 }

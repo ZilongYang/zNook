@@ -35,7 +35,7 @@ struct CacheDetailsView: View {
                             .textSelection(.enabled)
                     }
                     LabeledContent("Primary Type") {
-                        Text(cache.primaryCacheType.rawValue)
+                        Text(cache.primaryCacheType.displayName)
                             .textSelection(.enabled)
                     }
                     LabeledContent("Status") {
@@ -74,7 +74,7 @@ struct CacheDetailsView: View {
                 Section("Cache Types") {
                     ForEach(cache.cacheTypes, id: \.self) { type in
                         Label {
-                            Text(type.rawValue)
+                            Text(type.displayName)
                         } icon: {
                             Image(systemName: type.icon)
                                 .foregroundStyle(Color(type.color))
@@ -147,16 +147,16 @@ struct CacheDetailsView: View {
     // MARK: - Helper Methods
     
     private func formatDetailsForClipboard() -> String {
-        var text = "Cache Details for \(cache.displayDomain)\n"
+        var text = String(localized: "Cache Details for \(cache.displayDomain)\n")
         text += String(repeating: "=", count: 40) + "\n\n"
         
         for (key, value) in details.sorted(by: { $0.key < $1.key }) {
             text += "\(key): \(value)\n"
         }
         
-        text += "\nCache Types:\n"
+        text += "\n" + String(localized: "Cache Types:") + "\n"
         for type in cache.cacheTypes {
-            text += "- \(type.rawValue)\n"
+            text += "- \(type.displayName)\n"
         }
         
         return text

@@ -19,8 +19,8 @@ struct SpaceDeleteConfirmationDialog: DialogPresentable {
     func dialogHeader() -> DialogHeader {
         DialogHeader(
             icon: "trash",
-            title: "Delete Space",
-            subtitle: "This action cannot be undone"
+            title: String(localized: "Delete Space"),
+            subtitle: String(localized: "This action cannot be undone")
         )
     }
 
@@ -56,12 +56,12 @@ struct SpaceDeleteConfirmationDialog: DialogPresentable {
         DialogFooter(
             rightButtons: [
                 DialogButton(
-                    text: "Cancel",
+                    text: String(localized: "Cancel"),
                     variant: .secondary,
                     action: onCancel
                 ),
                 DialogButton(
-                    text: "Delete Space",
+                    text: String(localized: "Delete Space"),
                     iconName: "trash",
                     variant: isLastSpace ? .secondary : .primary,
                     isEnabled: !isLastSpace,

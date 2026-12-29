@@ -277,7 +277,7 @@ struct LinkPreviewCard: View {
         var lines: [String] = []
         if let summary = preview.summary {
             lines.append(summary.headline)
-            lines += summary.points.map { "• \($0.label): \($0.detail)" }
+            lines += summary.points.map { String(localized: "• \($0.label): \($0.detail)") }
         } else {
             lines += [preview.page.title, preview.page.description].compactMap { $0 }
         }

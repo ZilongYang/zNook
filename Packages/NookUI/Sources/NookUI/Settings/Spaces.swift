@@ -81,7 +81,7 @@ public struct SpacesSettingsView: View {
                 ))
                 .textFieldStyle(.plain)
                 Text(([profile.spaceIDs.compactMap { tabs.space($0)?.name }.joined(separator: ", ")]
-                      + [stats[profile.id] ?? "Checking…"]).joined(separator: " · "))
+                      + [stats[profile.id] ?? String(localized: "Checking…")]).joined(separator: " · "))
                     .font(NookDesign.Font.secondary)
                     .foregroundStyle(.secondary)
             }

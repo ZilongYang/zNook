@@ -794,14 +794,14 @@ class BrowserManager: ObservableObject {
                     header: {
                         DialogHeader(
                             icon: "square.grid.2x2",
-                            title: "No Space Available",
-                            subtitle: "Create a space to change its settings."
+                            title: String(localized: "No Space Available"),
+                            subtitle: String(localized: "Create a space to change its settings.")
                         )
                     },
                     content: { Color.clear.frame(height: 0) },
                     footer: {
                         DialogFooter(rightButtons: [
-                            DialogButton(text: "OK", variant: .primary) { [weak self] in
+                            DialogButton(text: String(localized: "OK"), variant: .primary) { [weak self] in
                                 self?.closeDialog()
                             }
                         ])

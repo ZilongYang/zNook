@@ -142,9 +142,10 @@ struct DownloadPreviewOverlay: View {
     }
 
     private var openTitle: String {
-        if opensInPreview { return "Open in Preview" }
-        guard let file = download.completedFile, let app = NSWorkspace.shared.urlForApplication(toOpen: file) else { return "Open" }
-        return "Open in " + FileManager.default.displayName(atPath: app.path).replacingOccurrences(of: ".app", with: "")
+        if opensInPreview { return String(localized: "Open in Preview") }
+        guard let file = download.completedFile, let app = NSWorkspace.shared.urlForApplication(toOpen: file) else { return String(localized: "Open") }
+        let name = FileManager.default.displayName(atPath: app.path).replacingOccurrences(of: ".app", with: "")
+        return String(localized: "Open in \(name)")
     }
 
     private func openExternally() {

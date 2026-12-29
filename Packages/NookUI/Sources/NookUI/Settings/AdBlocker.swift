@@ -59,7 +59,7 @@ public struct SettingsAdBlockerTab: View {
                 Section("Default Filter Lists") {
                     ForEach(FilterListManager.defaultLists, id: \.filename) { list in
                         LabeledContent {
-                            Text(list.category.rawValue)
+                            Text(list.category.displayName)
                                 .font(NookDesign.Font.caption)
                                 .foregroundStyle(.secondary)
                                 .padding(.horizontal, NookDesign.Spacing.sm)
@@ -81,7 +81,7 @@ public struct SettingsAdBlockerTab: View {
                     ForEach(FilterListManager.FilterListCategory.allCases, id: \.rawValue) { category in
                         let listsInCategory = FilterListManager.optionalLists.filter { $0.category == category }
                         if !listsInCategory.isEmpty {
-                            Section(category.rawValue) {
+                            Section(category.displayName) {
                                 ForEach(listsInCategory, id: \.filename) { list in
                                     Toggle(list.name, isOn: Binding(
                                         get: { nookSettings.enabledOptionalFilterLists.contains(list.filename) },

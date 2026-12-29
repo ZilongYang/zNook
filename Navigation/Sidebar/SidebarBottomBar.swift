@@ -175,9 +175,9 @@ struct LiveFolderMenuItem {
     let source: LiveSource
 
     static let all = [
-        LiveFolderMenuItem(title: "New Pull Requests Folder", symbol: "arrow.triangle.pull", source: .githubPulls),
-        LiveFolderMenuItem(title: "New Issues Folder", symbol: "smallcircle.filled.circle", source: .githubIssues),
-        LiveFolderMenuItem(title: "New Notifications Folder", symbol: "bell", source: .githubNotifications),
-        LiveFolderMenuItem(title: "New Asana Tasks Folder", symbol: "checkmark.circle", source: .asanaTasks),
+        LiveFolderMenuItem(title: String(localized: "New Pull Requests Folder"), symbol: "arrow.triangle.pull", source: .githubPulls),
+        LiveFolderMenuItem(title: String(localized: "New Issues Folder"), symbol: "smallcircle.filled.circle", source: .githubIssues),
+        LiveFolderMenuItem(title: String(localized: "New Notifications Folder"), symbol: "bell", source: .githubNotifications),
+        LiveFolderMenuItem(title: String(localized: "New Asana Tasks Folder"), symbol: "checkmark.circle", source: .asanaTasks),
     ]
 }

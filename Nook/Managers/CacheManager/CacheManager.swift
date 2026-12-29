@@ -339,14 +339,14 @@ extension CacheManager {
     func getCacheDetails(_ cache: CacheInfo) -> [String: String] {
         var details: [String: String] = [:]
         
-        details["Domain"] = cache.domain
-        details["Total Size"] = cache.sizeDescription
-        details["Disk Usage"] = cache.diskUsageDescription
-        details["Memory Usage"] = cache.memoryUsageDescription
-        details["Cache Types"] = cache.cacheTypes.map { $0.rawValue }.joined(separator: ", ")
-        details["Last Modified"] = cache.lastModifiedDescription
-        details["Status"] = cache.isStale ? "Stale" : "Fresh"
-        details["Primary Type"] = cache.primaryCacheType.rawValue
+        details[String(localized: "Domain")] = cache.domain
+        details[String(localized: "Total Size")] = cache.sizeDescription
+        details[String(localized: "Disk Usage")] = cache.diskUsageDescription
+        details[String(localized: "Memory Usage")] = cache.memoryUsageDescription
+        details[String(localized: "Cache Types")] = cache.cacheTypes.map { $0.displayName }.joined(separator: String(localized: ", "))
+        details[String(localized: "Last Modified")] = cache.lastModifiedDescription
+        details[String(localized: "Status")] = cache.isStale ? String(localized: "Stale") : String(localized: "Fresh")
+        details[String(localized: "Primary Type")] = cache.primaryCacheType.displayName
         
         return details
     }
@@ -365,20 +365,20 @@ extension CacheManager {
         let stalePercentage = stats.total > 0 ? Double(stats.staleCount) / Double(stats.total) : 0.0
         
         if stalePercentage > 0.3 {
-            recommendations.append("Consider clearing stale cache (>30% of cache is outdated)")
+            recommendations.append(String(localized: "Consider clearing stale cache (>30% of cache is outdated)"))
         }
         
         if stats.totalSize > 1073741824 { // 1GB
-            recommendations.append("Cache size is large (\(formatSize(stats.totalSize))). Consider clearing old cache.")
+            recommendations.append(String(localized: "Cache size is large (\(formatSize(stats.totalSize))). Consider clearing old cache."))
         }
         
         let largeDomains = getLargestCacheDomains(limit: 3)
         if let largest = largeDomains.first, largest.totalSize > 104857600 { // 100MB
-            recommendations.append("Largest cache domain: \(largest.displayDomain) (\(largest.totalSizeDescription))")
+            recommendations.append(String(localized: "Largest cache domain: \(largest.displayDomain) (\(largest.totalSizeDescription))"))
         }
         
         if recommendations.isEmpty {
-            recommendations.append("Cache is efficiently managed!")
+            recommendations.append(String(localized: "Cache is efficiently managed!"))
         }
         
         return recommendations
