@@ -55,9 +55,10 @@ enum BackgroundAutoplayScript {
         // Elements that asked for audible playback before the page muted them. If the page
         // falls back to muted playback after the hidden refusal, Allow All can restore sound.
         const wantsSound = new Set();
-        // One pending abort retry per element, with its attempt count.
+        // One pending abort retry per element: a timer and a readiness listener compete, and
+        // whichever fires first clears the other.
         const abortRetries = new WeakMap();
-        const maxAbortRetries = 3;
+        const maxAbortRetries = 4;
         let asked = false;
 
         const askNative = () => {
@@ -82,14 +83,25 @@ enum BackgroundAutoplayScript {
 
         const scheduleAbortRetry = (el, onRefused, attempt) => {
             if (attempt >= maxAbortRetries || abortRetries.has(el)) return;
-            const delay = 400 * Math.pow(2, attempt);
-            const timer = setTimeout(() => {
+            const fire = () => {
+                const pending = abortRetries.get(el);
+                if (!pending) return;
                 abortRetries.delete(el);
+                clearTimeout(pending.timer);
+                el.removeEventListener('canplay', pending.onReady);
+                el.removeEventListener('loadeddata', pending.onReady);
                 if (!el.isConnected || el.ended || !el.paused || el.currentTime > 0) return;
                 if (document.hidden) { blocked.add(el); return; }
                 retry(el, onRefused, attempt + 1);
-            }, delay);
-            abortRetries.set(el, timer);
+            };
+            const entry = { timer: setTimeout(fire, 400 * Math.pow(2, attempt)), onReady: fire };
+            abortRetries.set(el, entry);
+            // Prefer retrying once the media is actually playable; the timer covers streams
+            // that never report canplay/loadeddata (or are still at readyState 0).
+            if (el.readyState < 2) {
+                el.addEventListener('canplay', fire);
+                el.addEventListener('loadeddata', fire);
+            }
         };
 
         const retry = (el, onRefused, attempt) => {

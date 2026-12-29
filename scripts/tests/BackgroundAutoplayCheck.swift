@@ -118,6 +118,17 @@ struct BackgroundAutoplayCheck {
         await expect("playing === 1 && playCalls === 3", "an aborted visible retry is tried again")
         precondition(recorder.messages == 0, "an abort retry that starts playback asks native for nothing")
 
+        // The abort retry also listens for the media becoming playable, so it does not have
+        // to wait for the fallback timer or give up before the media is ready.
+        await js("reset(); setHidden(true); abortRetries = 1; el.play(); return true")
+        await settle()
+        await js("setHidden(false); return true")
+        await settle()
+        let waitingForReady = await js("return playCalls === 2 && playing === 0") as? Bool
+        precondition(waitingForReady == true, "the aborted retry waits before trying again")
+        await js("el.dispatchEvent(new Event('canplay')); return true")
+        await expect("playing === 1 && playCalls === 3", "a ready event retries the aborted play")
+
         // A refusal while the page is visible (the site's Auto-Play policy) is not retried.
         await js("reset(); setHidden(false); fakePolicy = true; el.play(); return true")
         await settle()
