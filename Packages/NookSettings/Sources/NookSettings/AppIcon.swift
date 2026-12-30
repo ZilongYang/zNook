@@ -31,6 +31,30 @@ public enum AppIcon: String, CaseIterable, Identifiable, Sendable {
     public var resourceName: String? { self == .classic ? nil : "AppIcon-\(rawValue)" }
 
     public var displayName: String {
-        rawValue.split(separator: "-").map(\.capitalized).joined(separator: " ")
+        switch self {
+        case .classic: return String(localized: "zNook")
+        case .evergreen: return String(localized: "Evergreen")
+        case .ocean: return String(localized: "Ocean")
+        case .violet: return String(localized: "Violet")
+        case .rose: return String(localized: "Rose")
+        case .tangerine: return String(localized: "Tangerine")
+        case .honey: return String(localized: "Honey")
+        case .graphite: return String(localized: "Graphite")
+        case .midnight: return String(localized: "Midnight")
+        case .spectrum: return String(localized: "Spectrum")
+        case .sunset: return String(localized: "Sunset")
+        case .blueprint: return String(localized: "Blueprint")
+        case .cardboard: return String(localized: "Cardboard")
+        case .windowSeat: return String(localized: "Window Seat")
+        case .littleGift: return String(localized: "Little Gift")
+        case .neonSign: return String(localized: "Neon Sign")
+        case .glassGarden: return String(localized: "Glass Garden")
+        case .leadlight: return String(localized: "Leadlight")
+        case .paperFold: return String(localized: "Paper Fold")
+        case .desktopEra: return String(localized: "Desktop Era")
+        case .smallOrbit: return String(localized: "Small Orbit")
+        case .woodInlay: return String(localized: "Wood Inlay")
+        case .blueIce: return String(localized: "Blue Ice")
+        }
     }
 }

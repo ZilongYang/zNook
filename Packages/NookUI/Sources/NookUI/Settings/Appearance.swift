@@ -83,7 +83,7 @@ private struct AppIconPicker: View {
         }
     }
 
-    /// Classic has no picture of its own: it is whatever icon the app bundle carries.
+    /// Classic is zNook's own icon: it has no picture in AppIcons, it is whatever the bundle carries.
     private func preview(_ icon: AppIcon) -> NSImage {
         icon.resourceName.flatMap { NSImage(named: $0) }
             ?? NSWorkspace.shared.icon(forFile: Bundle.main.bundlePath)
